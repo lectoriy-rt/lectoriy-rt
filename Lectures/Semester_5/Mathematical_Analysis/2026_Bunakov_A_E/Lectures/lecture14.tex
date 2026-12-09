@@ -1,0 +1,402 @@
+Стоит отметить, что ЛО является частным случаем ДЛО.
+
+\begin{statement}
+ДЛО инъективно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+В точку \(w = \infty\) отображается только точка \(z = -\dfrac{d}{c}\). \(w(\infty) = \dfrac{a}{c}\)
+и при этом \(w(z) \ne \dfrac{a}{c}\) при \(z \ne \infty\). При \(z_1, z_2 \ne -\dfrac{d}{c},
+\infty\) получим, что условие \(w(z_1) = w(z_2)\) верно тогда и только тогда, когда 
+\(\Delta\cdot(z_2 - z_1) = 0\). Так как \(\Delta \ne 0\), то \(z_1 = z_2\).
+\end{proof}
+
+\begin{statement}
+ДЛО сюръективно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+Существует обратное отображение \(z(w) = \dfrac{dw - b}{-cw + a}\), при этом \(z(\infty) = 
+-\dfrac{d}{c}\) и \(z\left(-\dfrac{a}{c}\right) = \infty\).
+\end{proof}
+
+\begin{statement}
+ДЛО непрерывно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+\(\lim\limits{z \to -\dfrac{d}{c}} w(z) = \infty\), \(\lim\limits{z \to \infty} w(z) = \dfrac{a}{c}\).
+В остальных случаях \(w(z)\) непрерывно как отношение непрерывных функций.
+\end{proof}
+
+\begin{statement}
+ДЛО конформно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+Верно, так как:
+\begin{enumerate}
+    \item Если \(z_0 \ne -\dfrac{d}{c}, \infty\), то \(w'(z_0) = \dfrac{\Delta}{(cz_0 + d)^2} \ne 0\).
+    \item \(-\dfrac{d}{c}\)~--- полюс первого порядка.
+    \item \(\infty\)~--- УОТ, при этом \(\res{w(z)} = \dfrac{\Delta}{c^2} \ne 0\).
+\end{enumerate}
+Однолистность достигается за счет инъективности.
+\end{proof}
+
+\begin{statement}
+\textbf{(Групповое свойство ДЛО).} Матрицей, присоединённой к ДЛО \(w(z) = \dfrac{az + b}{cz + d}\), является матрица
+\[
+A = \begin{pmatrix}
+a & b\\
+c & d
+\end{pmatrix}, \quad \Delta = ad - bc \ne 0.
+\]
+Пусть \(w(z) = \dfrac{az + b}{cz + d}\), \(z(\zeta) = \dfrac{a_1\zeta + b_1}{c_1\zeta + d_1}\)~--- ДЛО, тогда \(w(z(\zeta))\)~--- ДЛО, и матрица \(A_2\), присоединённая к \(w(z(\zeta))\), равна
+\[
+A_2 = A \cdot A_1 = \begin{pmatrix}
+a & b\\
+c & d
+\end{pmatrix} \cdot \begin{pmatrix}
+a_1 & b_1\\
+c_1 & d_1
+\end{pmatrix} = \begin{pmatrix}
+aa_1 + bc_1 & ab_1 + bd_1\\
+ca_1 + dc_1 & cb_1 + dd_1
+\end{pmatrix}.
+\]
+Таким образом, все ДЛО относительно операции суперпозиции вормируют группу. При этом \(f(z) \equiv 
+z\) играет роль нейтрального элемента. Также есть свойство ассоциативности: \(w(z(\zeta)) = 
+(w(z))(\zeta)\). При этом группа не абелева, так как \(w(z(\zeta)) \ne z(w(\zeta))\). Стоит отметить,
+что ЛО - подгруппа группы ДЛО и она является абелевой.
+\end{statement}
+
+Здесь и далее будем обозначать через \(\oo\) обобщённую окружность, то есть окружность или прямую,
+дополненную точкой \(\infty\).
+\begin{statement}
+\textbf{(Круговое свойство).} Образом \(\oo\) при ДЛО является \(\oo\).
+\end{statement}
+\begin{proof}
+Будем доказывать для случая, когда ДЛО не является ЛО. Тогда \(w(z) = \dfrac{az + b}{cz + d} = 
+\dfrac{1}{c} \dfrac{acz + bc}{cz + d} = \dfrac{a}{c} - \dfrac{\Delta}{c(cz + d)}\). Тогда всё
+преобразование есть суперпозиция \(z_1 = cz + d\), \(z_2 = \dfrac{1}{z_1}\), \(z_3 = \dfrac{a}{c} -
+\dfrac{\Delta}{c} z_2\). Первое и третье преобазования являются ЛО и переводят окружности в окружности и прямые в прямые.
+Тогда нужно доказать, что отображения вида \(z = \dfrac{1}{w}\) отображает \(\oo\) в \(\oo\).
+
+Пусть \(z = x + iy\), \(w = u + iv\). Из аналитической геометрии известно, что уравнение 
+\begin{equation}
+    A(x^2 + y^2) + Bx + Cy + D = 0 \tag{1} \label{33_eq:circle}
+\end{equation}
+задает окружность или прямую в \(\R^2\) тогда и только тогда, когда \(B^2 +
+C^2 > 4AD\), где \(A, B, C, D \in \R\). \(z = \dfrac{1}{w}\), тогда \(x+iy = \dfrac{1}{u + iv} = 
+\dfrac{u}{u^2 + v^2} + i\dfrac{-v}{u^2 + v^2}\). Подставим это в \eqref{33_eq:circle}:
+\begin{equation*}
+    A((\dfrac{u}{u^2 + v^2})^2 + (\dfrac{-v}{u^2 + v^2})^2) + B\dfrac{u}{u^2 + v^2} + C\dfrac{-v}{u^2 + v^2} + D = 0
+\end{equation*}
+\begin{equation}
+    D(u^2 + v^2) + Bu - Cv + A = 0 \tag{2} \label{33_eq:circle_transformed}
+\end{equation}
+Уравнение \eqref{33_eq:circle_transformed} задаёт окружность или прямую в \(\R^2\) тогда и только
+тогда, когда \(B^2 + (-C)^2 > 4AD\), что эквивалентно условию для \eqref{33_eq:circle}. Таким
+образом, отображение \(z = \dfrac{1}{w}\) переводит точки \(\oo\) в точки \(\oo\). При этом, 
+рассуждая для обратного отображения \(w = \dfrac{1}{z}\), получаем, что оно также переводит точки 
+\(\oo\) в точки \(\oo\). Тогда такие отображения переводят \(\oo\) целиком в \(\oo\).
+Так как ДЛО является суперпозицией таких отображений, то оно также переводит \(\oo\) в \(\oo\).
+\end{proof}
+
+Рассмотрим определения симметрии относительно прямой и окружности. Пусть \(\gamma\)~--- прямая в 
+\(\R^2\), \(z_1, z_2 \in \R^2\). Точки \(z_1, z_2\) называются симметричными относительно
+\(\gamma\), если \(\gamma\) является серединным перпендикуляром к отрезку \(z_1z_2\).
+\begin{center}
+\begin{tikzpicture}
+    % Координаты основных точек (в полярных координатах для точности углов)
+    \coordinate (O) at (0,0);
+    \coordinate (G1) at (218:2.8);
+    \coordinate (G2) at (38:2.8);
+    \coordinate (Z1) at (128:1.3);
+    \coordinate (Z2) at (-52:1.3);
+
+    % Прямая \gamma
+    \draw (G1) -- (G2) node[above left] {\(\gamma\)};
+
+    % Отрезок z_1 z_2
+    \draw (Z1) -- (Z2);
+
+    % Точки z_1 и z_2
+    \fill (Z1) circle (1.5pt) node[left] {\(z_1\)};
+    \fill (Z2) circle (1.5pt) node[right] {\(z_2\)};
+
+    % Знак прямого угла
+    \pic [draw, angle radius=2.5mm] {right angle = G2--O--Z1};
+
+    % Засечки, обозначающие равенство отрезков
+    \draw[shift={(128:0.65)}] (218:1.5mm) -- (38:1.5mm);
+    \draw[shift={(-52:0.65)}] (218:1.5mm) -- (38:1.5mm);
+\end{tikzpicture}
+\end{center}
+
+Пусть \(\gamma\)~--- окружность в \(\R^2\) с центром в точке \(z_0\), \(z_1, z_2 \in \R^2\). Точки 
+\(z_1, z_2\) называются симметричными относительно \(\gamma\), если \(z_1, z_2 \ne z_0\), \(z_1\) и
+\(z_2\) лежат на одном луче, исходящем из \(z_0\), и выполняется условие \(|z_1 - z_0| \cdot |z_2 -
+z_0| = R^2\), где \(R\)~--- радиус окружности \(\gamma\). При этом точке \(z_0\) симметрична точка
+\(\infty\).
+
+\begin{center}
+\begin{tikzpicture}
+    % Параметры окружности и луча
+    \def\R{1.8}       % Радиус окружности
+    \def\rone{1.08}   % Расстояние от центра до z_1 (0.6 * R)
+    \def\rtwo{3.0}    % Расстояние от центра до z_2 (R^2 / r_1 = 3.24 / 1.08)
+    \def\ang{26}      % Угол наклона луча (в градусах)
+
+    % Основные координаты
+    \coordinate (Z0) at (0,0);
+    \coordinate (Z1) at (\ang:\rone);
+    \coordinate (Z2) at (\ang:\rtwo);
+
+    % Окружность \gamma и её подпись
+    \draw (Z0) circle (\R);
+    \node at (135:\R) [above left] {\(\gamma\)};
+
+    % Радиус R (проведён отдельно, чтобы не загромождать луч)
+    \draw[dashed] (Z0) -- (-45:\R) node[midway, below left] {\(R\)};
+
+    % Луч из z_0 через z_1 и z_2
+    \draw (Z0) -- (\ang:3.6);
+
+    % Точки z_0, z_1, z_2
+    \fill (Z0) circle (1.5pt) node[below] {\(z_0\)};
+    \fill (Z1) circle (1.5pt) node[below right] {\(z_1\)};
+    \fill (Z2) circle (1.5pt) node[below right] {\(z_2\)};
+\end{tikzpicture}
+\end{center}
+
+Также рассмотрим общий вариант теоремы о секущей и касательной без доказательства.
+\begin{theorem} \label{33:theorem_tangent_and_secant}
+\(AB\) является касательной к окружности \(\gamma\) в точке \(B\) тогда и только тогда, когда 
+секущая \(ACD\) удовлетворяет условию \(|AB|^2 = |AC| \cdot |CB|\).
+
+\begin{center}
+    \begin{tikzpicture}
+    % Основные координаты (окружность радиуса 1.4 с центром в (0,0))
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-3.38, -1.40);
+    \coordinate (B) at (135:1.4);
+    \coordinate (C) at (-143.62:1.4);
+    \coordinate (D) at (-8:1.4);
+
+    % Окружность
+    \draw (O) circle (1.4);
+
+    % Касательная AB и секущая AD
+    \draw (A) -- (B);
+    \draw (A) -- (D);
+
+    % Точки и подписи
+    \fill (A) circle (1.5pt) node[below] {\(A\)};
+    \fill (B) circle (1.5pt) node[above left] {\(B\)};
+    \fill (C) circle (1.5pt) node[below] {\(C\)};
+    \fill (D) circle (1.5pt) node[below right] {\(D\)};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{statement}
+Пусть \(z_1 \ne z_2\) симметричны относительно окружности \(\oo\) \(\Gamma\). Тогда любая \(oo\)
+\(\gamma\), проходящая через \(z_1\) и \(z_2\), пересекает \(\Gamma\) под прямым углом.
+\end{statement}
+
+\begin{proof}
+Доказательство будем вести для случая, когда \(\Gamma\) является окружностью. Пусть \(z_0\)~--- 
+центр \(\Gamma\), \(R\)~--- радиус \(\Gamma\).
+
+Рассмотрим случай \(z_1 = z_0\), \(z_2 = \infty\). Тогда \(\gamma\)~--- прямая, проходящая через 
+\(z_0\), и она пересекает \(\Gamma\) под прямым углом.
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+Пусть теперь \(z_1, z_2 \ne z_0, \infty\). Если \(\gamma\)~--- прямая, то ясно, что она ортогональна
+\(\Gamma\). Пусть \(\gamma\)~--- окружность и \(z^*\)~--- одна из точек пересечения её с \(\Gamma\).
+Тогда \(|z_1 - z_0| \cdot |z_2 - z_0| = R^2 = |z^* - z_0|^2\). Но тогда из
+\ref{33:theorem_tangent_and_secant} следует, что \(z^*z_0\) является касательной к \(\Gamma\) в
+точке \(z^*\), а значит, \(\gamma\) пересекает \(\Gamma\) под прямым углом.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82]
+        % Параметры окружностей (условие ортогональности выполнено точно)
+        \def\R{1.6}       % Радиус окружности \Gamma
+        \def\r{1.35}      % Радиус окружности \gamma
+        \def\angStar{55}  % Угол точки касания z^*
+        \def\angRay{15}   % Угол секущего луча из z_0
+
+        % Основные координаты
+        \coordinate (Z0) at (0,0);
+        \coordinate (Zstar) at (\angStar:\R);
+        \coordinate (Cg) at ([shift={(\angStar-90:\r)}]Zstar); % Центр окружности \gamma
+        \coordinate (Z1) at (\angRay:0.7434);
+        \coordinate (Z2) at (\angRay:3.4434);
+
+        % Окружности \Gamma и \gamma
+        \draw (Z0) circle (\R);
+        \node at (145:\R) [above left] {\(\Gamma\)};
+
+        \draw (Cg) circle (\r);
+        \node at ([shift={(45:\r)}]Cg) [above right] {\(\gamma\)};
+
+        % Радиус R к точке z^* и знак прямого угла
+        \draw (Z0) -- (Zstar) node[midway, above left] {\(R\)};
+        \draw[shift={(Zstar)}, rotate=\angStar] (-2.2mm, 0) -- (-2.2mm, 2.2mm) -- (0, 2.2mm);
+
+        % Луч из z_0 через z_1 и z_2
+        \draw (Z0) -- (\angRay:3.9);
+
+        % Засечки и подписи точек
+        \fill (Z0) circle (1.3pt) node[below] {\(z_0\)};
+        \node[above=2pt] at (Zstar) {\(z^*\)};
+
+        \draw[shift={(Z1)}, rotate=\angRay] (0,-2.5pt) -- (0,2.5pt);
+        \node[below=2pt] at (Z1) {\(z_1\)};
+
+        \draw[shift={(Z2)}, rotate=\angRay] (0,-2.5pt) -- (0,2.5pt);
+        \node[below=2pt] at (Z2) {\(z_2\)};
+    \end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\begin{statement}
+Пусть любая \(oo\) \(\gamma\), проходящая через \(z_1\) и \(z_2\), пересекает \(\oo\) \(\Gamma\) под
+прямым углом. Тогда точки \(z_1, z_2\) симметричны относительно \(\Gamma\).
+\end{statement}
+
+\begin{proof}
+Рассмотрим только случай \(z_1, z_2 \ne z_0, \infty\). Пусть \(l\)~--- прямая, проходящая через
+\(z_1\) и \(z_2\). Так как по условию \(l\) ортогональна \(\Gamma\) в точке пересечения, то \(l\)
+проходит через центр окружности \(\Gamma\). Можно проверить, что единственный случай, когда любая
+окружность, проходящая через \(z_1\) и \(z_2\), пересекает \(\Gamma\) под прямым углом, это когда 
+\(z_1\) и \(z_2\) лежат на одном луче, исходящем из \(z_0\), и симметричны. 
+Иначе поступаем аналогично прошлому доказательству.
+\end{proof}
+
+\begin{statement}
+\textbf{(Свойство сохранения симметрии при ДЛО).} Пусть образом \(\oo\) \(\Gamma\) при ДЛО
+\(w = f(z)\) является \(\oo\) \(\Gamma_1\) и точки \(z_1, z_2\) симметричны относительно \(\Gamma\).
+Тогда точки \(w_1 = f(z_1)\) и \(w_2 = f(z_2)\) симметричны относительно \(\Gamma_1\).
+\end{statement}
+
+\begin{proof}
+Пусть \(\gamma_1\) произвольная \(oo\), проходящая через \(w_1\) и \(w_2\). По круговому свойству
+ДЛО, образом \(\gamma_1\) при обратном отображении \(z = f^{-1}(w)\) является \(oo\) \(\gamma\),
+проходящая через \(z_1\) и \(z_2\). В силу симметрии \(z_1\) и \(z_2\) относительно \(\Gamma\), 
+\(\gamma\) пересекает \(\Gamma\) под прямым углом. В силу конформности ДЛО в \(\oCo\), \(\gamma_1\) пересекает
+\(\Gamma_1\) под прямым углом. Так как \(\gamma_1\) была выбрана произвольно, то \(w_1\) и \(w_2\)
+симметричны относительно \(\Gamma_1\).
+\end{proof}
+
+\begin{statement}
+Пусть образом \(\oo\) \(\Gamma_1\) при ДЛО \(w = f(z)\) является \(\oo\) \(\Gamma_2\).
+\begin{center}
+\begin{tikzpicture}
+    % Левая окружность и области D_1, D_2, \Gamma_1
+    \coordinate (C1) at (0,0);
+    \draw (C1) circle (0.9);
+    \node at (C1) {\(D_1\)};
+    \node[below] at (-65:0.9) {\(\Gamma_1\)};
+    \node at (1.35, -0.35) {\(D_2\)};
+
+    % Равенство под левой окружностью
+    \node at (0, -1.75) {\(\overline{\mathbb{C}} = D_1 \cup \Gamma_1 \cup D_2\)};
+
+    % Стрелка отображения между окружностями
+    \draw[->] (1.85, 0) -- (3.15, 0) node[midway, above] {\(w = f(z)\)};
+
+    % Правая окружность и области G_1, G_2, \Gamma_2
+    \coordinate (C2) at (4.8,0);
+    \draw (C2) circle (1.1);
+    \node at (C2) {\(G_1\)};
+    \node[below] at ([shift={(-65:1.1)}]C2) {\(\Gamma_2\)};
+    \node at (6.35, -0.45) {\(G_2\)};
+
+    % Равенство под правой окружностью
+    \node at (4.8, -1.75) {\(\overline{\mathbb{C}} = G_1 \cup \Gamma_2 \cup G_2\)};
+\end{tikzpicture}
+\end{center}
+
+Тогда либо \(f(D_1) = G_1\) и \(f(D_2) = G_2\), либо \(f(D_1) = G_2\) и \(f(D_2) = G_1\).
+\end{statement}
+
+\begin{proof}
+Покажем, что если \(z_1, z_2 \in D_1\), то ситуация \(w_1 = f(z_1) \in G_1, w_2 = f(z_2) \in G_2\)
+невозможна. Доказательство будем вести от противного.
+\begin{center}
+\begin{tikzpicture}
+    % Левая окружность и области D_1, D_2, \Gamma_1
+    \coordinate (C1) at (0,0);
+    \draw (C1) circle (1.45);
+    \node at (-0.75, 0.75) {\(D_1\)};
+    \node[below] at (-65:1.45) {\(\Gamma_1\)};
+    \node at (1.85, -0.65) {\(D_2\)};
+
+    % Кривая \gamma и точки z_1, z^*, z_2, -d/c внутри D_1
+    \coordinate (Z1) at (-0.65, -0.65);
+    \coordinate (Zstar) at (-0.1, 0.1);
+    \coordinate (Z2) at (0.65, 0.35);
+    \coordinate (Pole) at (0.25, -0.5);
+
+    \draw (Z1) to[bend left=22] (Zstar) to[bend left=12] (Z2);
+    \node[above left] at (-0.42, -0.18) {\(\gamma\)};
+
+    \fill (Z1) circle (1.4pt) node[below=2pt] {\(z_1\)};
+    \fill (Zstar) circle (1.4pt) node[above=2pt] {\(z^*\)};
+    \fill (Z2) circle (1.4pt) node[right=2pt] {\(z_2\)};
+    \fill (Pole) circle (1.4pt) node[below right=-1pt, font=\footnotesize] {\(-\frac{d}{c}\)};
+
+    % Равенство под левой окружностью
+    \node at (0, -2.35) {\(\overline{\mathbb{C}} = D_1 \cup \Gamma_1 \cup D_2\)};
+
+    % Стрелка отображения между окружностями
+    \draw[->] (2.45, 0) -- (4.35, 0) node[midway, above=3pt] {\(w = f(z)\)};
+
+    % Правая окружность и области G_1, G_2, \Gamma_2
+    \coordinate (C2) at (6.6,0);
+    \draw (C2) circle (1.55);
+    \node at (5.8, 0.8) {\(G_1\)};
+    \node[below] at ([shift={(-65:1.55)}]C2) {\(\Gamma_2\)};
+    \node at (8.7, -0.75) {\(G_2\)};
+
+    % Кривая \gamma_1 = f(\gamma), пересекающая окружность в точке w^*
+    \coordinate (W1) at (6.45, -0.4);
+    \coordinate (Wstar) at ([shift={(18:1.55)}]C2); % Точка пересечения с окружностью
+    \coordinate (W2) at (8.85, 0.2);
+
+    \draw (W1) to[bend left=22] (Wstar) to[bend left=10] (W2);
+    \node[above] at (9.15, 0.42) {\(\gamma_1 = f(\gamma)\)};
+
+    \fill (W1) circle (1.4pt) node[below=2pt] {\(w_1\)};
+    \fill (Wstar) circle (1.4pt) node[above left=2pt] {\(w^*\)};
+    \fill (W2) circle (1.4pt) node[below right=2pt] {\(w_2\)};
+
+    % Равенство под правой окружностью
+    \node at (6.6, -2.35) {\(\overline{\mathbb{C}} = G_1 \cup \Gamma_2 \cup G_2\)};
+\end{tikzpicture}
+\end{center}
+
+Рассмотрим дугу окружности \(\gamma\), соединяющую \(z_1\) и \(z_2\) внутри \(D_1\) и не проходящую через
+точку \(-\dfrac{d}{c}\). Тогда образом \(\gamma\) при \(w = f(z)\) является кривая \(\gamma_1\).
+Тогда \(\gamma_1\) соединяет \(w_1\) и \(w_2\) и пересекает \(\Gamma_2\) в точке \(w^*\). Так как
+\(w^* \in \Gamma_2\), то \(\exists z^* = f^{-1}(w^*) \in \gamma \cap \Gamma\), что невозможно.
+Аналогично для точек вне окружности. Таким образом получаем либо \(f(D_1) \subset G_1\) и \(f(D_2) 
+\subset G_2\), либо \(f(D_1) \subset G_2\) и \(f(D_2) \subset G_1\). В силу однозначности 
+отображения \(f\), получаем, что либо \(f(D_1) = G_1\) и \(f(D_2) = G_2\), либо \(f(D_1) = G_2\) и 
+\(f(D_2) = G_1\).
+\end{proof}
+
+Введём специальные классы ДЛО.
+
+\begin{statement}
+Всякое Конформное отображение полуплоскости \(\im z > 0\) на круг \(|w| < 1\) имеет вид
+\begin{equation}
+    w = e^{i\alpha} \dfrac{z - z_0}{z - \overline{z_0}}, \quad \im z_0 > 0, \alpha \in \R. \tag{3}
+    \label{33_eq:dlo_hp_to_circ}
+\end{equation}
+\end{statement}
