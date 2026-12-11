@@ -3,13 +3,13 @@
 \setlength{\parindent}{0cm}
 \setlength{\parskip}{0cm}
 
-\AddToHook{shipout/background}{
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[opacity=0.1] at (current page.center) {
-      \includegraphics[width=0.8\paperwidth]{Images/lectoriy-rt-logo.pdf}
-    };
-  \end{tikzpicture}
-}
+% \AddToHook{shipout/background}{
+  % \begin{tikzpicture}[remember picture, overlay]
+    % \node[opacity=0.1] at (current page.center) {
+      % \includegraphics[width=0.8\paperwidth]{Images/lectoriy-rt-logo.pdf}
+    % };
+  % \end{tikzpicture}
+% }
 
 \begin{document}
 
@@ -188,5 +188,94 @@
   \end{tabular}
 
 \end{itemize*}
+
+\Subsection{Геометрия масс}
+
+\begin{itemize*}
+  \item \textbf{Момент инерции:} \(J_e = \int \rho^2dm\), \textbf{тензор инерции:} \(J_O = \int 
+  \begin{pmatrix} y^2 + z^2 & -xy & -xz \\ -xy & x^2 + z^2 & -yz \\ -xz & -yz & x^2 + y^2 \end{pmatrix} dm\) \\
+
+  \item \textbf{Теорема Гюйгенса-Штейнера:} вектор переноса из \(C\) в \(O'\): \(\vec{s} = \begin{pmatrix} a & b & c 
+  \end{pmatrix}^T\), тензор инерции относительно центра масс \(J_C\), тогда \(J_{O'} = J_C + S^TSm\), где 
+  \(S^TS = \begin{pmatrix} b^2 + c^2 & -ab & -ac \\ -ab & a^2 + c^2 & -bc \\ -ac & -bc & a^2 + b^2 \end{pmatrix}\) \\
+
+  \item \(A\)~--- матрица поворота базиса, \(J' = A^TJA\)~--- тензор инерции в новом базисе \\
+  
+  \item\(\vec{K_0} = J_O \vec{\omega}\), \(T = \frac{1}{2}m{v^2_C} + \frac{1}{2}\omega^TJ_C\omega\) \\
+\end{itemize*}
+
+\Subsection{Динамика вращательного движения твёрдого тела с одной неподвижной точкой}
+
+\begin{itemize*}
+  \item \(O\xi\eta\zeta\)~--- система координат из главных осей инерции тела, все повороты заданы в этой системе \\
+  
+  \item \(\psi\)~--- угол прецессии (поворот относительно неподвижной вертикальной оси \(Oz\)), \(\theta\)~--- угол нутации 
+  (угол между неподвижной вертикальной осью \(Oz\) и осью симметрии тела \(\zeta\)), \(\phi\)~--- угол собственного вращения 
+  (поворот вокруг связанной с телом оси \(\zeta\)) \\
+
+  \item \textbf{Кинематические уравнения Эйлера: } \(\vec{\omega}_{O\xi\eta\zeta} = \begin{pmatrix} p \\ q \\ r \end{pmatrix} = 
+  \begin{pmatrix} \dot{\psi}\sin\theta\sin\phi + \dot{\theta}\cos\phi \\ \dot{\psi}\sin\theta\cos\phi - \dot{\theta}\sin\phi \\ 
+  \dot{\psi}\cos\phi + \dot{\phi} \end{pmatrix}\) \\
+
+  \item \textbf{Динамические уравнения Эйлера: } \(\begin{pmatrix} A\dot{p} + (C - B)qr \\ B\dot{q} + (A - C)pr \\ C\dot{r} + (B - A)pq \end{pmatrix} = 
+  \begin{pmatrix} M_\xi \\ M_\eta \\ M_\zeta \end{pmatrix}\), где \(A\), \(B\) и \(C\)~--- моменты инерции относительно главных осей тела \\
+
+  \item \(\vec{K} = \begin{pmatrix} Ap \\ Bq \\ Cr \end{pmatrix}\) \\
+  
+  \item \textbf{Случай Эйлера: } \(A = B \neq C\), тогда движение~--- регулярная прецессия, \(K_\zeta = K\cos\theta\), \(\theta = \text{const}\), \(\dot{\psi} = \frac{K}{A}\), 
+  \(\dot{\phi} = \left(1 - \frac{C}{A}\right)r\)
+
+  \item \textbf{Уравнение гироскопии: } \(\vec{M_O} = \left[\vec{\dot{\psi}} \times \vec{\dot{\phi}}\right]
+  \left(C +  (C - A)\frac{\dot{\psi}}{\dot{\phi}}\cos\theta\right)\)
+\end{itemize*}
+
+\Subsection{Уравнения Лагранжа}
+
+\begin{itemize*}
+  \item \(q_i\)~--- обобщённые координаты, \(\dot{q_i}\)~--- обобщённые скорости, \(Q_i = -\dfrac{\partial \Pi}{\partial q_i}\)~--- обобщённые потенциальные силы, \\ \(Q^*_i\)~--- 
+  обобщённые непотенциальные силы \\
+  
+  \item \(\dfrac{d}{dt}\left(\dfrac{\partial T}{\partial \dot{q_i}}\right) - \dfrac{\partial T}{\partial q_i} = Q_i = Q_{\Pi_i} + Q^*_i\) \\ 
+
+  \item \(L = T - \Pi\), тогда уравнение Лагранжа запишется в виде \(\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{q_i}}\right) - \dfrac{\partial L}{\partial q_i} = Q^*_i\) \\
+  
+  \item \textbf{В НеИСО: } \(\dfrac{d}{dt}\left(\dfrac{\partial T^\text{абс}}{\partial \dot{q_i}}\right) - \dfrac{\partial T^\text{абс}}{\partial q_i} = Q^\text{внеш}_i \Leftrightarrow 
+  \dfrac{d}{dt}\left(\dfrac{\partial T^\text{отн}}{\partial \dot{q_i}}\right) - \dfrac{\partial T^\text{отн}}{\partial q_i} = Q_i + Q^\text{пер}_i + Q^\text{кор}_i\) \\
+
+  \item \textbf{Циклические координаты: } если \(L(q_1, \dots, q_n)\) не является функцией от некоторой \(q_k\), тогда \(\dfrac{\partial L}{\partial q_k} = 0 \Rightarrow 
+  \dfrac{\partial L}{\partial \dot{q_k}} = \text{const}\)~--- является первым интегралом \\
+
+  \item \textbf{Обобщённый импульс: } \(P_i = \dfrac{\partial L}{\partial \dot{q_i}}\)
+\end{itemize*}
+
+\newpage
+
+\Subsection{Часто используемые тензоры инерции} 
+
+\begin{itemize*}
+  
+  \item В главных осях матрица тензора инерции имеет диагональный вид \(J = \diag\left(I_x, I_y, I_z\right)\) \\
+  
+  \item \textbf{Сплошной шар} (радиус \(R\)): \(J = \diag\left(\dfrac{2}{5}mR^2, \dfrac{2}{5}mR^2, \dfrac{2}{5}mR^2\right)\), любые три взаимно перпендикулярные оси через центр масс. \\
+  
+  \item \textbf{Тонкая сфера} (радиус \(R\)): \(J = \diag\left(\dfrac{2}{3}mR^2, \dfrac{2}{3}mR^2, \dfrac{2}{3}mR^2\right)\), любые три взаимно перпендикулярные оси через центр масс. \\
+  
+  \item \textbf{Сплошной цилиндр} (радиус \(R\), высота \(h\)): \(J = \diag\left(\dfrac{1}{12}m(3R^2 + h^2), \dfrac{1}{12}m(3R^2 + h^2), \dfrac{1}{2}mR^2\right)\), ось \(z\) направлена вдоль оси симметрии цилиндра.\\ 
+  
+  \item \textbf{Тонкий диск} (радиус \(R\)): \(J = \diag\left(\dfrac{1}{4}mR^2, \dfrac{1}{4}mR^2, \dfrac{1}{2}mR^2\right)\), ось \(z\) перпендикулярна плоскости диска. \\
+  
+  \item \textbf{Тонкая труба} (радиус \(R\), высота \(h\)): \(J = \diag\left(\dfrac{1}{12}m(6R^2 + h^2), \dfrac{1}{12}m(6R^2 + h^2), mR^2\right)\), ось \(z\) направлена вдоль оси симметрии трубы. \\
+  
+  \item \textbf{Тонкое плоское кольцо} (радиус \(R\)): \(J = \diag\left(\dfrac{1}{2}mR^2, \dfrac{1}{2}mR^2, mR^2\right)\), ось \(z\) перпендикулярна плоскости кольца. \\
+  
+  \item \textbf{Прямоугольный параллелепипед} (стороны \(a, b, c\)): \(J = \diag\left(\dfrac{1}{12}m(b^2 + c^2), \dfrac{1}{12}m(a^2 + c^2), \dfrac{1}{12}m(a^2 + b^2)\right)\), оси \(x, y, z\) параллельны рёбрам \(a, b, c\) соответственно. \\
+  
+  \item \textbf{Куб} (сторона \(a\)): \(J = \diag\left(\dfrac{1}{6}ma^2, \dfrac{1}{6}ma^2, \dfrac{1}{6}ma^2\right)\), оси параллельны рёбрам куба. \\
+  
+  \item \textbf{Тонкий стержень} (длина \(L\)): \(J = \diag\left(\dfrac{1}{12}mL^2, \dfrac{1}{12}mL^2, 0\right)\), ось \(z\) направлена вдоль стержня. \\
+  
+  \item \textbf{Сплошной конус} (радиус \(R\), высота \(h\)): \(J = \diag\left(\dfrac{3}{20}m\left(R^2 + \dfrac{1}{4}h^2\right), \dfrac{3}{20}m\left(R^2 + \dfrac{1}{4}h^2\right), \dfrac{3}{10}mR^2\right)\), ось \(z\) — ось симметрии, начало координат в центре масс (на высоте \(h/4\) от основания). \\
+\end{itemize*}
+
 
 \end{document}
