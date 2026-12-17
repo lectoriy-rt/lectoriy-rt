@@ -1,0 +1,540 @@
+\Section{Производная функции одного переменного. Односторонние производные. Непрерывность функции,
+имеющей производную. Дифференцируемость функции в точке, дифференциал.
+Геометрический смысл производной и дифференциала.
+Производная суммы, произведения и частного двух функций. Производная сложной функции.
+Производная обратной функции. Производные элементарных функций.
+Инвариантность формы первого дифференциала относительно замены переменного.
+Функции, заданные параметрически, их дифференцирование}
+
+\Subsection{Производная функции одного переменного. Односторонние производные.
+Непрерывность функции, имеющей производную. Дифференцируемость функции в точке, дифференциал.}
+
+\begin{definition}
+Если для функции \(f(x)\), определенной в некоторой окрестности точки \(x_{0}\),
+существует и конечен предел
+\[
+\lim_{ \Delta x \to 0 } \frac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x},
+\]
+то этот предел называют \textit{производной} функции \(f(x)\) в точке \(x_{0}\).
+
+Производную обозначают следующим образом:
+\[
+f'(x_{0}) = \lim_{ \Delta x \to 0 } \frac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x}
+\]
+\end{definition}
+
+\begin{definition}
+Если заменить предел в определении производной на предел справа (слева),
+иначе говоря, заменить \(\Delta x \to 0\) на \(\Delta x \to +0\) (\(\Delta x \to -0\)),
+то получится определение \textit{производной справа (слева)} функции \(f(x)\) в точке \(x_{0}\).
+
+Односторонние производные обозначают следующим образом:
+\[
+f'(x_{0} \pm 0) = \lim_{ \Delta x \to \pm 0 } \frac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x}
+\]
+\end{definition}
+
+\begin{note}
+Если предел \(\lim\limits_{\Delta x \to 0} \dfrac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x}\)
+равен бесконечности определенного знака, то говорят о \textit{бесконечной производной}:
+\[
+f'(x_{0}) = \lim_{ \Delta x \to 0 } \frac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x} = \pm \infty
+\]
+\end{note}
+
+\begin{statement}
+Если существуют и равны односторонние производные функции \(f(x)\) в точке \(x_{0}\),
+то существует также и производная \(f(x)\) в точке \(x_{0}\), равная односторонним производным.
+
+\begin{proof}
+По определению существуют левый и правый предел выражения
+\(\dfrac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x}\).
+Тогда по Предложению \ref{statement_side_lims} существует также предел,
+равный односторонним пределам. Тогда по определению производная существует
+и равна односторонним производным.
+\end{proof}
+\end{statement}
+
+\begin{definition}
+Функция \(f(x)\) называется \textit{дифференцируемой в точке \(x_{0}\)},
+если ее приращение в этой точке, соответствующее приращению аргумента \(\Delta x\),
+представляется в виде:
+\[
+\Delta f(x_{0}, \Delta x) = A \Delta x + \alpha(\Delta x) \Delta x,
+\]
+где \(A\)~--- константа, не зависящая от \(\Delta x\), а \(\alpha(\Delta x)\)~--- бесконечно малая
+функция при \(\Delta x \to 0\).
+\end{definition}
+
+\begin{note}
+Вместо \(\alpha(\Delta x) \Delta x\) можно написать \(o(\Delta x)\)~--- смысл не поменяется.
+\end{note}
+
+\begin{definition}
+Функция \(f(x)\) называется дифференцируемой на интервале \((a, \, b)\), если она дифференцируема
+в каждой точке этого интервала. \\
+Функция \(f(x)\) называется дифференцируемой на отрезке \([a, \, b]\), если она дифференцируема
+в каждой точке интервала \((a, \, b)\), имеет правую производную в точке \(a\) и левую в точке \(b\).
+\end{definition}
+
+\begin{theorem}
+Функция \(f(x)\) дифференцируема в точке \(x_{0}\) тогда и только тогда,
+когда она имеет в этой точке конечную производную.
+
+\begin{proof}
+\textit{Необходимость.} Пусть \(f(x)\) дифференцируема в точке \(x_{0}\).
+Тогда по определению дифференцируемости:
+\[
+\begin{gathered}
+\Delta f(x_{0}, \Delta x) = A \Delta x + \alpha(\Delta x) \Delta x \\[3pt]
+\frac{\Delta f(x_{0}, \Delta x)}{\Delta x} = A + \alpha(\Delta x).
+\end{gathered}
+\]
+Перейдем к пределу в обеих частях равенства:
+\[
+f'(x_{0}) = \lim_{ \Delta x \to 0 } \frac{\Delta f(x_{0}, \Delta x)}{\Delta x} = A + 0 = A
+\]
+То есть производная действительно существует. \\ \smallskip
+
+\textit{Достаточность.} Пусть функция \(f(x)\) имеет в точке \(x_{0}\) производную
+\(f'(x_{0}) = \lim\limits_{\Delta x \to 0} \dfrac{\Delta f(x_{0}, \Delta x)}{\Delta x}\).
+По определению предела:
+\[
+\frac{\Delta f(x_{0}, \Delta x)}{\Delta x} - f'(x_{0}) = \alpha(\Delta x),
+\]
+где \(\alpha(\Delta x) \to 0\) при \(\Delta x \to 0\). Но тогда отсюда сразу следует
+\[
+\Delta f(x_{0}, \Delta x) = f'(x_{0}) \Delta x + \alpha(\Delta x) \Delta x,
+\]
+что и означает дифференцируемость функции в \(x_{0}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}
+Если функция \(f(x)\) дифференцируема в точке \(x_{0}\), то она непрерывна в этой точке.
+
+\begin{note}
+Из вышедоказанной теоремы следует, что в определении дифференцируемости вместо \(A\)
+должна стоять производная функции в точке \(x_{0}\):
+\[
+\Delta f(x_{0}, \Delta x) = f'(x_{0}) \Delta x + \alpha(\Delta x) \Delta x;
+\]
+\end{note}
+
+\begin{proof}
+По определению дифференцируемости:
+\[
+\lim_{ \Delta x \to 0 } \Delta f(x_{0}, \Delta x) = \lim_{ \Delta x \to 0 }
+(f'(x_{0}) \Delta x + \alpha(\Delta x)\Delta x) = 0
+\]
+Отсюда:
+\[
+\lim_{ x \to x_{0} } f(x) = \lim_{ \Delta x \to 0 } f(x_{0} + \Delta x) =
+\lim_{ \Delta x \to 0 } (f(x_{0}) + \Delta f(x_{0}, \Delta x)) = f(x_{0}),
+\]
+то есть по определению \(f(x)\) непрерывна в точке \(x_{0}\).
+\end{proof}
+\end{theorem}
+
+\begin{definition}
+\textit{Дифференциалом функции \(f(x)\)} в точке \(x_{0}\) называется главная линейная
+относительно приращения аргумента \(\Delta x\) часть приращения \(\Delta f(x_{0}, \Delta x)\)
+функции \(f(x)\) в точке \(x_{0}\), соответствующего приращению аргумента \(\Delta x\):
+\[
+df(x_{0}) = f'(x_{0}) \Delta x
+\]
+\end{definition}
+
+\begin{definition}
+\textit{Дифференциалом \(dx\) независимой переменной \(x\)} назовем любое число,
+и в дальнейшем будем полагать его равным приращению аргумента \(\Delta x\).
+\end{definition}
+
+Отсюда следует, что производную функции можно кратко записать в виде:
+\[
+f'(x_{0}) = \frac{df(x_{0})}{dx}.
+\]
+
+\Subsection{Геометрический смысл производной и дифференциала.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=stealth]
+
+% Оси координат
+\draw[->, black] (-0.8,0) -- (4,0) node[right] {$x$};
+\draw[->, black] (0,-0.4) -- (0,7) node[above] {$y$};
+\node[below left] at (0,0) {$0$};
+
+% График функции
+\draw[red, thick, domain=-0.6:3.1, samples=150, smooth]
+    plot (\x, {\x^2-2*\x+3});
+\node[red, right] at (3.1,6.41) {$f(x)$};
+
+% Касательная: y = x + 3/4
+\draw[blue, thick] (0.1,0.85) -- (3.3,4.05);
+\node[blue, right] at (3.3,4.05) {Касательная};
+
+% Точка касания
+\coordinate (P) at (1.5,2.25);
+\coordinate (Q) at (2.4,2.25);
+\coordinate (R) at (2.4,3.15);
+
+\fill[black] (P) circle (1.8pt);
+\node at (1.0,2.7){$(x_0,f(x_0))$};
+
+% Проекция точки касания на ось x
+\draw[dashed, black] (P) -- (1.5,0);
+\draw[black] (1.5,-0.1) -- (1.5,0.1);
+\node[below] at (1.5,-0.1) {$x_0$};
+
+% Приращение аргумента
+\draw[->, black, thick] (P) -- (Q)
+    node[midway, below] {$\mathrm{d}x$};
+
+% Дифференциал функции
+\draw[->, black, thick] (Q) -- (R)
+    node[midway, right] {$\mathrm{d}f$};
+
+% Угол наклона касательной
+\draw[black] (1.9,2.25)
+    arc[start angle=0, end angle=45, radius=0.4];
+\node at (2.07,2.49) {$\alpha$};
+
+\end{tikzpicture}
+\end{center}
+
+На рисунке изображен график функции \(f(x)\) и касательная к нему в точке \(x_{0}\)
+(\(\alpha\)~--- угол наклона прямой). Заметим, что касательная представляет собой предельное
+положение секущей, поэтому выполняется равенство
+\[
+\tg \alpha = \lim_{\Delta x \to 0} \frac{\Delta f(x_{0}, \Delta x)}{\Delta x} = f'(x_{0}).
+\]
+Но тогда эта запись означает, что \(tg \, \alpha = f'(x_{0}) = \dfrac{df(x_{0})}{dx}\).
+Отсюда можно сделать следующие выводы:
+\begin{enumerate}
+\item Производная функции в точке равна коэффициенту
+наклона касательной к графику функции в этой точке;
+\item Дифференциал функции в точке \(df(x_{0})\) представляет собой
+приращение функции касательной в этой точке.
+\end{enumerate}
+
+\Subsection{Производная суммы, произведения и частного двух функций.}
+\begin{theorem}
+Если функции \(f(x)\) и \(g(x)\) имеют производные в точке \(x_{0}\), то функции
+\(f(x) \pm g(x), f(x) \cdot g(x), \dfrac{f(x)}{g(x)}\) также имеют производные в точке \(x_{0}\),
+причем справедливы следующие равенства:
+\[
+\begin{aligned}
+& (f \pm g)'(x_{0}) = f'(x_{0}) \pm g'(x_{0}); \\[4 pt]
+& (f \cdot g)'(x_{0}) = f'(x_{0}) \cdot g(x_{0}) + f(x_{0}) \cdot g'(x_{0}); \\[4 pt]
+& \left( \frac{f}{g} \right)'(x_{0}) = \frac{f'(x_{0}) \cdot g(x_{0}) - f(x_{0}) \cdot g'(x_{0})}
+{g^2(x_{0})}, g(x_{0}) \neq 0.
+\end{aligned}
+\]
+
+\begin{proof}
+\begin{enumerate}
+\item Докажем для суммы (разности). Приращение функции при \(\Delta x \neq 0\):
+\[
+\Delta (f \pm g)(x_{0}, \Delta x) = \Delta f(x_{0}, \Delta x) \pm \Delta g(x_{0}, \Delta x).
+\]
+Разделим обе части равенства на \(\Delta x\) и перейдем к пределам:
+\[
+\begin{aligned}
+(f \pm g)'(x_{0}) = &\lim_{\Delta x \to 0} \frac{\Delta (f \pm g)(x_{0}, \Delta x)}{\Delta x} =
+\\[4 pt] \lim_{\Delta x \to 0} &\frac{\Delta f(x_{0}, \Delta x)}{\Delta x} \pm
+\lim_{\Delta x \to 0} \frac{\Delta g(x_{0}, \Delta x)}{\Delta x} = f'(x_{0}) \pm g'(x_{0}).
+\end{aligned}
+\]
+
+\item Теперь докажем для произведения. Распишем приращение произведения функций:
+\[
+\begin{gathered}
+\Delta (f \cdot g)(x_{0}, \Delta x) =
+f(x_{0} + \Delta x) \cdot g(x_{0} + \Delta x) - f(x_{0}) \cdot g(x_{0}) = \\[4pt]
+[f(x_{0} + \Delta x) - f(x_{0})] \cdot g(x_{0} + \Delta x) +
+f(x_{0}) \cdot [g(x_{0} + \Delta x) - g(x_{0})] = \\[4pt]
+\Delta f(x_{0}, \Delta x) \cdot g(x_{0} + \Delta x) + f(x_{0}) \cdot \Delta g(x_{0}, \Delta x)
+\end{gathered}
+\]
+А теперь перейдем к пределам, поделив на \(\Delta x\):
+\[
+\begin{gathered}
+(f \cdot g)'(x_{0}) = \lim_{\Delta x \to 0} \frac{\Delta f(x_{0}, \Delta x)}{\Delta x} \cdot
+\lim_{\Delta x \to 0} g(x_{0} + \Delta x) + f(x_{0}) \cdot \lim_{\Delta x \to 0}
+\frac{\Delta g(x_{0}, \Delta x)}{\Delta x} = \\[4pt]
+f'(x_{0}) \cdot g(x_{0}) + f(x_{0}) \cdot g'(x_{0})
+\end{gathered}
+\]
+
+\item Наконец, докажем для случая частного функций. Распишем приращение частного:
+\[
+\Delta \left( \frac{f}{g} \right) (x_{0}, \Delta x) =
+\frac{f(x_{0} + \Delta x)}{g(x_{0} + \Delta x)} - \frac{f(x_{0})}{g(x_{0})} =
+\frac{\Delta f(x_{0}, \Delta x) \cdot g(x_{0}) - f(x_{0}) \cdot \Delta g(x_{0}, \Delta x)}
+{g(x_{0}) \cdot g(x_{0} + \Delta x)}
+\]
+Разделим на \(\Delta x\) и перейдем к пределам:
+\[
+\begin{gathered}
+\left( \frac{f}{g} \right)' (x_{0}) =
+\frac{\lim\limits_{\Delta x \to 0} \frac{\Delta f(x_{0}, \Delta x)}
+{\Delta x} \cdot g(x_{0}) - f(x_{0}) \cdot \lim\limits_{\Delta x \to 0}
+\frac{\Delta g(x_{0}, \Delta x)}{\Delta x}}{g(x_{0})
+\cdot \lim\limits_{\Delta x \to 0} g(x_{0} + \Delta x)} = \\[4pt]
+\frac{f'(x_{0}) \cdot g(x_{0}) - f(x_{0}) \cdot g'(x_{0})}{g^2 (x_{0})}
+\end{gathered}
+\]
+\end{enumerate}
+\end{proof}
+\end{theorem}
+
+\Subsection{Производная сложной функции. Производная обратной функции.}
+\begin{theorem}[Теорема о производной сложной функции.] \label{8:theorem_complex_function}
+Если функция \(y = f(x)\) дифференцируема в точке \(x_{0}\), а функция \(z = g(y)\)
+дифференцируема в точке \(y_{0} = f(x_{0})\), то суперпозиция функций \(h = g \circ f\)
+дифференцируема в точке \(x_{0}\), причем справедлива следующая формула:
+\[
+h'(x_{0}) = g'(y_{0}) \cdot f'(x_{0}).
+\]
+
+\begin{proof}
+Пусть \(\Delta y = \Delta y(x_{0}, \Delta x)\) и \(\Delta z = \Delta z(y_{0}, \Delta y)\)~---
+соответственно приращения функций \(y(x)\) и \(z(y)\). По определению дифференцируемости:
+\[
+\begin{aligned}
+&\Delta z = g'(y_{0}) \Delta y + \alpha(\Delta y) \Delta y, \\[3pt]
+&\frac{\Delta z}{\Delta x} = g'(y_{0}) \frac{\Delta y}{\Delta x} +
+\alpha(\Delta y) \frac{\Delta y}{\Delta x}.
+\end{aligned}
+\]
+Из определения дифференцируемости также следует, что \(\Delta y \to 0\) при \(\Delta x \to 0\),
+откуда \(\alpha(\Delta y) \to 0\) при \(\Delta x \to 0\).
+Тогда для найденного выше равенства перейдем к пределу:
+\[
+h'(x_{0}) = \lim_{\Delta x \to 0} \frac{\Delta z}{\Delta x} = (g'(y_{0}) + 0) \cdot
+\lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = g'(y_{0}) \cdot f'(x_{0}),
+\]
+что и требовалось доказать.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Теорема о производной обратной функции.] \label{8:theorem_inverse_derivative}
+Пусть функция \(y = f(x)\) непрерывна и строго монотонна в некоторой \(\delta\)-окрестности
+точки \(x_{0}\), а также имеет в этой точке ненулевую производную.
+Тогда обратная функция \(x = f^{-1}(y)\) имеет производную в точке \(y_{0} = f(x_{0})\),
+причем \((f^{-1})'(y_{0}) = \dfrac{1}{f'(x_{0})}\).
+
+\begin{proof}
+По Теореме \ref{6:theorem_inverse_function} обратная функция существует и непрерывна в некоторой
+окрестности точки \(y_{0}\). Введем обозначения: \(\Delta y = \Delta f(x_{0}, \Delta x)\) и
+\(\Delta x = \Delta f^{-1}(y_{0}, \Delta y)\). Тогда:
+\[
+\frac{\Delta x}{\Delta y} = \frac{1}{\frac{\Delta y}{\Delta x}}.
+\]
+В силу непрерывности функций очевидно, что \(\Delta y \to 0\) при \(\Delta x \to 0\) и, наоборот,
+\(\Delta x \to 0\) при \(\Delta y \to 0\).
+Тогда по определению дифференцируемости:
+\[
+\begin{gathered}
+\lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = f'(x_{0}), \\[3pt]
+\lim_{\Delta y \to 0} \frac{\Delta x}{\Delta y} = (f^{-1})'(y_{0})
+\end{gathered}
+\]
+Отсюда, учитывая вышенаписанное равенство:
+\[
+(f^{-1})(y_{0})' = \frac{1}{f'(x_{0})}.
+\]
+\end{proof}
+\end{theorem}
+
+\Subsection{Производные элементарных функций.}
+\begin{enumerate}
+\item \textit{Константа.}
+\[
+(C)' = \lim_{\Delta x \to 0} \frac{C - C}{\Delta x} = 0.
+\]
+
+Для нахождения следующих трех производных нам поможет несколько модификаций второго замечательного
+предела, которые мы представим в виде цепочки пределов, в которой каждый предел следует из предыдущего:
+\[
+\begin {gathered}
+\lim_{x \to \infty} \left( 1 + \frac{1}{x} \right)^{x} =
+\lim_{t \to 0} (1 + t)^{\frac{1}{t}} = e \, \Rightarrow \,
+\lim_{t \to 0} \frac{\ln(1 + t)}{t} = 1\, \Rightarrow \,
+\lim_{y \to 1} \frac{y - 1}{\ln y} = 1 \, \Rightarrow \\[4pt]
+\Rightarrow \lim_{x \to 0} \frac{a^x - 1}{x} =
+\lim_{y \to 1} \frac{y - 1}{\ln y / \ln a} =
+\ln a \cdot \lim_{y \to 1} \frac{y - 1}{\ln y} = \ln a \, \Rightarrow \\[4pt]
+\lim_{x \to 0} \frac{(1 + x)^{\beta} - 1}{x} =
+\lim_{x \to 0} \frac{e^{\beta \ln(1 + x)} - 1}{x} =
+\lim_{x \to 0} \frac{e^{\beta \ln(1 + x)} - 1}{\beta \ln(1 + x)} \cdot
+\beta \frac{\ln(1 + x)}{x} = 1 \cdot \beta \cdot 1 = \beta.
+\end{gathered}
+\]
+Здесь мы последовательно сделали замену \(t = \dfrac{1}{x}\) (1), затем, пользуясь непрерывностью
+функции \(\ln x\), прологарифмировали обе части равенства (2). Затем мы сделали замену
+\(y = 1 + t\) и перевернули дроби в обеих частях равенства (3). На средней строчке
+мы сделали замену \(y = a^x \, (a \neq 1)\), что равносильно \(x = \dfrac{\ln y}{\ln a}\) (4). Наконец,
+на последней строчке мы перешли от числа к экспоненте (5), а затем разделили и умножили
+выражение на одно и то же число, получив прежде найденные пределы (6).
+
+\item \textit{Степенная функция.} \(x > 0, \, \beta \neq 0\)
+\[
+(x^{\beta})' = \lim_{\Delta x \to 0} \frac{(x + \Delta x)^{\beta} - x^{\beta}}{\Delta x} =
+\lim_{\Delta x \to 0} \frac{\left( 1 + \Delta x / x \right)^{\beta} - 1}{\Delta x / x}
+\cdot x^{\beta - 1} = \beta x^{\beta - 1}.
+\]
+
+\item \textit{Логарифмическая функция.} \(a > 0, \, a \neq 1, \, x > 0\)
+\[
+(\log_{a} x)' = \lim_{\Delta x \to 0} \frac{\log_{a}(x + \Delta x) - \log_{a} x}{\Delta x} =
+\lim_{\Delta x \to 0} \frac{\log_{a} (1 + \Delta x / x)}{\Delta x / x} \frac{1}{x} =
+\frac{1}{x \ln a}.
+\]
+
+\item \textit{Показательная функция.} \(a > 0\)
+\[
+(a^x)' = \lim_{\Delta x \to 0} \frac{a^{x + \Delta x} - a^x}{\Delta x} =
+a^x \cdot \lim_{\Delta x \to 0} \frac{a^{\Delta x} - 1}{\Delta x} = a^x \ln a.
+\]
+
+\item \textit{Тригонометрические функции.} Напомним две необходимые здесь школьные формулы:
+\[
+\begin{aligned}
+&\sin(a) - \sin(b) = 2 \sin\left(\frac{a - b}{2}\right) \cos\left(\frac{a + b}{2}\right), \\[3pt]
+&\cos(a) - \cos(b) = -2 \sin\left(\frac{a + b}{2}\right) \sin\left(\frac{a - b}{2}\right).
+\end{aligned}
+\]
+Тогда:
+\[
+\begin{aligned}
+(\sin x)' = \lim_{\Delta x \to 0} \frac{\sin(x + \Delta x) - \sin x}{\Delta x}& =
+\lim_{\Delta x \to 0} \frac{\sin (\Delta x / 2)}{\Delta x / 2} \cos(x + \Delta x / 2) =
+1 \cdot \cos x = \cos x, \\[3 pt]
+(\cos x)' = \lim_{\Delta x \to 0} \frac{\cos(x + \Delta x) - \cos x}{\Delta x}& = \\
+\lim_{\Delta x \to 0} (&-\sin(x + \Delta x / 2)) \cdot \frac{\sin (\Delta x / 2)}{\Delta x / 2} =
+(-\sin x) \cdot 1 = -\sin x,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+&(\tg x)' = \left( \frac{\sin x}{\cos x} \right)' = \frac{\cos x \cdot \cos x -
+\sin x \cdot (-\sin x)}{\cos^2 x} = \frac{1}{\cos^2 x}, \\[3pt]
+&(\ctg x)' = \left( \frac{\cos x}{\sin x} \right)' = \frac{(-\sin x) \cdot \sin x -
+\cos x \cdot \cos x}{\sin^2 x} = - \frac{1}{\sin^2 x}.
+\end{aligned}
+\]
+
+\item \textit{Обратные тригонометрические функции.}
+\(|x| < 1\) (для \(\arcsin x\) и \(\arccos x\)) \\
+Здесь будем пользоваться Теоремой о производной обратной функции (\ref{8:theorem_inverse_derivative}).
+\[
+\begin{aligned}
+&(\arcsin x)' = \frac{1}{(\sin y)'} = \frac{1}{\cos y} = \frac{1}{\sqrt{1 - \sin^2 y}} =
+\frac{1}{\sqrt{1 - x^2}}, \quad y = \arcsin x, \\[3pt]
+&(\arccos x)' = \frac{1}{(\cos y)'} = -\frac{1}{\sin y} = -\frac{1}{\sqrt{1 - \cos^2 y}} =
+-\frac{1}{\sqrt{1 - x^2}}, \quad y = \arccos x, \\[3pt]
+&(\arctg x)' = \frac{1}{(\tg y)'} = \frac{1}{\frac{1}{\cos^2 y}} = \frac{1}{1 + \tg^2 y} =
+\frac{1}{1 + x^2}, \quad y = \arctg x, \\[3pt]
+&(\arcctg x)' = \frac{1}{(\ctg y)'} = \frac{1}{-\frac{1}{\sin^2 y}} = -\frac{1}{1 + \ctg^2 y} =
+-\frac{1}{1 + x^2}, \quad y = \arcctg x.
+\end{aligned}
+\]
+
+\item \textit{Гиперболические функции.}
+\[
+\begin{aligned}
+&(\sh x)' = \left( \frac{e^x - e^{-x}}{2} \right)' = \frac{e^x + e^{-x}}{2} = \ch x, \\[3pt]
+&(\ch x)' = \left( \frac{e^x + e^{-x}}{2} \right)' = \frac{e^x - e^{-x}}{2} = \sh x, \\[3pt]
+&(\th x)' = \left( \frac{\sh x}{\ch x} \right)' = \frac{\ch x \cdot \ch x - \sh x \cdot \sh x}
+{\ch^2 x} = \frac{1}{\ch^2 x}, \\[3pt]
+&(\cth x)' = \left( \frac{\ch x}{\sh x} \right)' = \frac{\sh x \cdot \sh x - \ch x \cdot \ch x}
+{\sh^2 x} = -\frac{1}{\sh^2 x}.
+\end{aligned}
+\]
+
+\begin{center}
+\begingroup
+\setlength{\tabcolsep}{0pt}
+\newcommand{\derivativecell}[1]{%
+    \parbox[c][1.1cm][c]{3cm}{\centering $\displaystyle #1$}%
+}
+\begin{tabular}{|c|c|}
+    \hline
+    \derivativecell{f(x)} & \derivativecell{f'(x)} \\ \hline
+    \derivativecell{C} & \derivativecell{0} \\ \hline
+    \derivativecell{x^{\beta}} & \derivativecell{\beta x^{\beta-1}} \\ \hline
+    \derivativecell{a^x} & \derivativecell{a^x \ln a} \\ \hline
+    \derivativecell{\log_a x} & \derivativecell{\frac{1}{x \ln a}} \\ \hline
+    \derivativecell{\sin x} & \derivativecell{\cos x} \\ \hline
+    \derivativecell{\cos x} & \derivativecell{-\sin x} \\ \hline
+    \derivativecell{\tg x} & \derivativecell{\frac{1}{\cos^2 x}} \\ \hline
+    \derivativecell{\ctg x} & \derivativecell{-\frac{1}{\sin^2 x}} \\ \hline
+    \derivativecell{\arcsin x} & \derivativecell{\frac{1}{\sqrt{1-x^2}}} \\ \hline
+    \derivativecell{\arccos x} & \derivativecell{-\frac{1}{\sqrt{1-x^2}}} \\ \hline
+    \derivativecell{\arctg x} & \derivativecell{\frac{1}{1+x^2}} \\ \hline
+    \derivativecell{\arcctg x} & \derivativecell{-\frac{1}{1+x^2}} \\ \hline
+    \derivativecell{\sh x} & \derivativecell{\ch x} \\ \hline
+    \derivativecell{\ch x} & \derivativecell{\sh x} \\ \hline
+    \derivativecell{\th x} & \derivativecell{\frac{1}{\ch^2 x}} \\ \hline
+    \derivativecell{\cth x} & \derivativecell{-\frac{1}{\sh^2 x}} \\ \hline
+\end{tabular}
+\endgroup
+\end{center}
+
+\end{enumerate}
+
+\Subsection{Инвариантность формы первого дифференциала относительно замены переменного.
+Функции, заданные параметрически, их дифференцирование.}
+
+\begin{theorem}[Теорема об инвариантности формы первого дифференциала.]
+Независимо от того, является ли \(y\) независимой переменной или функцией другой переменной,
+дифференциал \(dz\) функции \(z = g(y)\), дифференцируемой в точке \(y_{0}\),
+в этой точке определяется как \(dz = g'(y_{0})dy\).
+
+\begin{proof}
+Если \(y\)~--- независимая переменная, то из равенства \(g'(y_{0}) = \dfrac{dz}{dy}\) сразу следует
+доказываемое равенство. \\
+Теперь пусть \(y = f(x)\), \(y_{0} = f(x_{0})\) и \(f(x)\) дифференцируема в\(x_{0}\)
+(то есть \(y\) является функцией другой независимой переменной).
+Тогда функция \(z = g(y) = g(f(x))\) является суперпозицией функций \(f\) и \(g\),
+а отсюда по Теореме о производной сложной функции (\ref{8:theorem_complex_function}) получаем:
+\[
+\begin{gathered}
+\frac{dz}{dx} = g'(y_{0}) \cdot \frac{dy}{dx}, \\[3pt]
+dz = g'(y_{0})dy,
+\end{gathered}
+\]
+что и требовалось доказать.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}
+Пусть функции \(x = u(t)\) и \(y = v(t)\) непрерывны в некоторой \text{\(\delta\)-окрестности}
+точки \(t_{0}\), а также дифференцируемы в ней, причем \(u'(t_{0}) \neq 0\). Кроме того, пусть
+функция \(x = u(t)\) строго монотонна в указанной окрестности. Тогда в точке
+\(x_{0} = u(t_{0})\) существует производная функции \(y\) как функции от \(x\), причем выполняется
+\[
+\frac{dy(x_{0})}{dx} = \frac{v'(t_{0})}{u'(t_{0})}.
+\]
+
+\begin{proof}
+В силу указанных условий по Теореме \ref{6:theorem_inverse_function} существует и строго монотонна
+обратная функция \(t = u^{-1}(x)\). Следовательно, мы можем представить \(y\) как функцию от \(x\):
+\[
+y(x) = v(u^{-1}(x)).
+\]
+Рассмотрим суперпозицию функций
+\(y = v \circ u^{-1} = v(u^{-1}(x))\).
+По Теоремам \ref{8:theorem_complex_function} и \ref{8:theorem_inverse_derivative}:
+\[
+y'(x_{0}) = v'(t_{0}) \cdot (u^{-1})'(x_{0}) = \frac{v'(t_{0})}{u'(t_{0})}.
+\]
+\end{proof}
+\end{theorem}
+
+\begin{anote}
+\textit{Вообще говоря, для функции \(y = v(t)\) непрерывность в \text{\(\delta\)-окрестности}
+необязательна, но мы все же будем придерживаться формулировок \text{Людмилы Николаевны.}}
+\end{anote}
