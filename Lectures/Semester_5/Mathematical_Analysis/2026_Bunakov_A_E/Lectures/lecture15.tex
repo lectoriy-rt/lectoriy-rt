@@ -1,0 +1,268 @@
+\begin{proof}
+Граница верхней полуплоскости задаётся параметрически: \(\partial D\colon z = t, t \in \R\). Тогда
+подставив в \(\eqref{33_eq:dlo_hp_to_circ}\) получим границу преобразованной области: \(\partial G
+\colon w(t) = e^{i\alpha} \dfrac{t - z_0}{t - \overline{z_0}}\). При этом \(|w(t)| = |e^{i\alpha}|
+\cdot \left|\dfrac{t - z_0}{t - \overline{z_0}}\right|\). Так как \(t - z_0\) и 
+\(t - \overline{z_0}\) — комплексно-сопряженные величины, то \(|w(t)| = 1 \cdot 1 = 1\). Таким
+образом получено, что образ границы верхней полуплоскости при отображении 
+\(\eqref{33_eq:dlo_hp_to_circ}\) — единичная окружность. Так как  \(w(z_0) = 0\), то \(z_0\)
+отображается в центр окружности. Используя \ref{33:image_to_image}, получаем, что верхняя
+полуплоскость отображается на круг \(|w| < 1\).
+
+Посчитаем \(w'(z) = e^{i\alpha} \dfrac{z - \overline{z_0} - z + z_0}{(z - \overline{z_0})^2} =
+e^{i\alpha} \dfrac{z_0 - \overline{z_0}}{(z - \overline{z_0})^2}\). Таким образом \(w'(z_0) = 
+e^{i\alpha} \dfrac{1}{z_0 - \overline{z_0}} = \dfrac{e^{i\alpha}}{2i \im z_0} = \dfrac{1}{2\im z_0}
+e^{i(\alpha - \pi/2)}\). Получили, что \(\arg w'(z_0) = \alpha - \frac{\pi}{2}\).
+
+Теперь пусть \(w = f(z)\) некоторое конформное отображение верхней полуплоскости на круг \(|w| < 1\).
+Пусть \(z_0\colon \im z_0 > 0, f(z_0) = 0\). Пусть \(\arg f'(z_0) = \alpha\). Возьмём изменённое
+преобразование вида \eqref{33_eq:dlo_hp_to_circ} \(w = e^{i\beta} \cdot \dfrac{z - z_0}{z -
+\overline{z_0}}\), где \(\beta = \alpha + \dfrac{\pi}{2}\). Тогда \(\arg w'(z_0) = \beta -
+\frac{\pi}{2} = \alpha\) и \(w(z_0) = 0\). По теореме Римана \(f(z)\) совпадает с \(w(z)\).
+\end{proof}
+
+\begin{statement}
+Пусть \(|z_0| < 1, \alpha \in \R\). Тогда:
+\begin{enumerate}
+\item Любое ДЛО вида
+\begin{equation}
+    w = e^{i\alpha} \dfrac{z - z_0}{1 - z\overline{z_0}} \tag{4} \label{33_eq:dlo_circ_to_circ}
+\end{equation}
+    отображает область \(D\) \(|z| < 1\) на \(G\) \(|w|<1\);
+\item Любое конформное отображение круга \(D\) на \(G\) Записывается в виде \eqref{33_eq:dlo_circ_to_circ}.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Граница \(\partial D\colon z = e^{it}\), где \(t \in [0; 2\pi]\). Подставляя в
+\eqref{33_eq:dlo_circ_to_circ} получим \(w(t) = e^{i\alpha} \dfrac{e^{it} - z_0}{1 - e^{it} \overline{z_0}} =
+e^{i(\alpha - t)} \cdot \dfrac{e^{it} - z_0}{e^{-it} - \overline{z_0}}\). Получаем, что \(|w| = 1\),
+при этом \(w(z_0) = 0\), то есть первая часть утверждения доказана.
+
+Для отображения вида \eqref{33_eq:dlo_circ_to_circ} \(w(z_0) = 0\), \(\arg w'(z_0) = \alpha\). Пусть
+\(f(z)\) некоторое конформное отображение круга \(D\) на \(G\). Пусть \(|z_0|< 1, f(z_0) = 0\), 
+\(\arg f'(z_0) = \alpha\). Тогда возьмём отображение вида 4 с исходными параметрами. Выполняются
+условия теормы Римана, а значит отображения совпадают.
+\end{proof}
+
+\begin{statement}
+Пусть \(z_1. z_2, z_3 \in \oCo\)~--- попарно различные точки, \(w_1, w_2, w_3 \in \oCo\) тоже попарно
+различные точки. Тогда \(\exists!\) ДЛО \(w = f(z)\colon w_n = f(z_n), n \in \{1, 2, 3\}\).
+\end{statement}
+
+\begin{proof}
+Пусть все точки конечны. Рассмотрим ДЛО \(\zeta = g(z) = \dfrac{z - z_1}{z - z_2} \cdot \dfrac{z_3 - z_1}{z_3 - z_2}\).
+Также рассмотрим \(\zeta = h(w) = \dfrac{w - w_1}{w - w_2} \cdot \dfrac{w_3 - w_1}{w_3 - w_2}\).
+
+\[
+\begin{tikzcd}[row sep=small, column sep=large]
+z \arrow[r, "g"] & \zeta & w \arrow[l, "h"'] \\
+z_1 & 0 & w_1 \\
+z_2 & \infty & w_2 \\
+z_3 & 1 & w_3
+\end{tikzcd}
+\]
+
+В силу группового свойства \(w = f(z) = h^{-1}(g(z))\) есть ДЛО, удовлетворяющее условиям утверждения.
+Оно записывается в виде:
+
+\begin{equation*}
+    \dfrac{z - z_1}{z - z_2} \cdot \dfrac{z_3 - z_1}{z_3 - z_2} = \dfrac{w - w_1}{w - w_2} \cdot \dfrac{w_3 - w_1}{w_3 - w_2}
+\end{equation*}
+
+Пусть два ДЛО \(f_1, f_2\colon w_n = f_1(z_n) = f_2(z_n)\). Рассмотрим отображение \(f(z) = f_2^{-1}(f_1(z))\),
+при котором \(f(z_k) = z_k\). Так как выполняется групповое свойство ДЛО, то \(f(z_k) = \dfrac{az_k + b}{cz_k + d} = z_k\)
+или \(cz_k^2 + (d-a)z_k - b = 0\). Так как это равенство выполняется в 3 узлах, то оно тождественно
+равно нулю, то есть \(c = 0, d = a, -b = 0\). Получаем, что \(f \equiv z\), а значит \(f_1\) и \(f_2\)
+совпадают.
+
+Теперь рассмотрим случай когда одна из точек (для определённости \(z_3\)) бесконечна. Вручную
+рассматриваем что преобразование \(\dfrac{z - z_1}{z - z_2} = \dfrac{w - w_1}{w - w_2} \cdot \dfrac{w_3 - w_1}{w_3 - w_2}\) существует.
+Аналогично для других случаев (\(w_3 = \infty\) или одновременно \(z_3 = w_3 = \infty\)). Для запоминания
+таких преобразований можно использовать мнемоническое правило, что \(\dfrac{x_3 - x_1}{x_3 - x_2} \sim 1\)
+для \(x_3 = \infty\), \(x_1, x_2 \ne \infty\), \(x\) - либо \(z\), либо \(w\) во всех случаях.
+\end{proof}
+
+
+\Section{Принцип сохранения границ при ДЛО}
+
+\begin{statement}
+Пусть:
+\begin{enumerate}
+    \item \(D\), \(G\)~--- ограниченные односвязные ОСПГ в \(\Co\);
+    \item \(w = f(z)\) регулярно в \(\overline{D}\);
+    \item \(f(z)\) взаимно однозначно отображает \(\partial D\) на \(\partial G\) с сохранением ориентации.
+\end{enumerate}
+Тогда \(w = f(z)\)~--- конформное отображение \(D\) на \(G\).
+\end{statement}
+
+\begin{proof}
+Докажем, что \(f(z)\) однолистна в \(D\) и \(f(D) = G\).
+
+\begin{center}
+    \begin{tikzpicture}[
+    >=stealth,
+    thick,
+    % Стиль для стрелки обхода против часовой стрелки на контуре
+    contour arrow/.style={
+        postaction={decorate},
+        decoration={
+            markings,
+            mark=at position 0.08 with {\arrow{>}}
+        }
+    }
+]
+
+    % --- Левая область D ---
+    \begin{scope}[shift={(0,0)}]
+        \draw[contour arrow] plot[smooth cycle, tension=0.7] coordinates {
+            (1.6, 0)
+            (1.1, 1.2)
+            (-0.3, 1.5)
+            (-1.5, 1.0)
+            (-1.7, -0.2)
+            (-0.9, -1.2)
+            (0.3, -1.4)
+            (1.3, -0.8)
+        };
+        
+        % Подписи для D и \partial D
+        \node at (1.1, -1.5) {$D$};
+        \node at (2.1, 0.7) {$\partial D$};
+    \end{scope}
+
+    % --- Правая область G ---
+    \begin{scope}[shift={(6.2,0)}]
+        \draw[contour arrow] plot[smooth cycle, tension=0.75] coordinates {
+            (1.6, 0)
+            (1.2, 1.1)
+            (0.4, 1.0)
+            (-0.4, 1.4)
+            (-1.4, 0.8)
+            (-1.8, -0.3)
+            (-1.0, -1.3)
+            (0.4, -1.5)
+            (1.5, -0.8)
+        };
+        
+        % Подписи для G и \partial G
+        \node at (1.5, -1.5) {$G$};
+        \node at (2.0, 0.8) {$\partial G$};
+        
+        % Точка w_0 внутри области G
+        \fill (0.2, -0.1) circle (1.2pt) node[below] {$w_0$};
+        
+        % Точка w_\infty вне области G
+        \fill (2.5, 0.6) circle (1.2pt) node[below right] {$w_{00}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Докажем, что \(\forall w_0 \in G f(z) = w_0\) имеет ровно один корень в \(D\). В силу принципа аргумента
+\(\darg{\partial D}{f(z) - w_0} = 2\pi N\), где \(N\)~--- число корней \(f(z) - w_0 = 0\) в \(D\).
+Тогда \(\darg{\partial D}{f(z) - w_0} = \darg{\partial G}{w - w_0} = 2\pi\). Аналогично доказывается,
+что \(\forall w_{00} \in \Co \setminus \overline{G} f(z) = w_{00}\) не имеет корней в \(D\). Отсюда
+получаем однолистность.
+
+Конформность следует из глобального варианта теоремы об обратной функции (а именно то, что \(f'(z) \ne 0\)).
+\end{proof}
+
+
+\Section{Главные регулярные ветви многозначных функций \(\Ln z\), \(\sqrt[n]{z}\)}
+
+\begin{definition}
+Отображение \(w = F(z)\) сопоставляющее любому \(z \in D \subset \Co\), где \(D\)~--- область, некоторое
+непустое множество \(F(z) \subset \Co\) называется многозначной функцией, заданной в \(D\).
+\end{definition}
+
+\begin{example}
+    \(F(z) = \Ln z\) является многозначной функцией, заданной в \(\Co \setminus \{0\}\). \(F(z) =
+    \sqrt[n]{z}\) является многозначной функцией, заданной в \(\Co\).
+\end{example}
+
+\begin{definition}
+Функция \(w = g(z)\) называется регулярной вевтью многозначной функции \(F(z)\) в области \(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in F(z)\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Функция \(w = g(z)\) называется регулярной вевтью многозначной функции \(\Ln(z)\) в области \(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in F(z)\), что эквивалентно \(e^{g(z)} \equiv z\) в \(D\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Функция \(w = g(z)\) называется регулярной вевтью многозначной функции \(\sqrt[n]{z}\) в области \(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in F(z)\), что эквивалентно \((g(z))^n \equiv z\) в \(D\).
+\end{enumerate}
+\end{definition}
+
+Рассмотрим главную регулярную ветвь \(\Ln z\).
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, thick]
+
+    % --- Левая плоскость (w): полоса между -i\pi и i\pi ---
+    \begin{scope}[shift={(0,0)}]
+        % Оси координат (без стрелок на концах, как на рисунке)
+        \draw (-2.2, 0) -- (2.2, 0);
+        \draw (0, -2.3) -- (0, 2.3);
+
+        % Границы полосы y = \pi и y = -\pi
+        \draw (-2.2, 1.3) -- (2.2, 1.3);
+        \draw (-2.2, -1.3) -- (2.2, -1.3);
+
+        % Штриховка внешних областей (сверху и снизу от полосы)
+        \fill[pattern={Lines[angle=45, distance=6pt, line width=0.5pt]}] (-2.2, 1.3) rectangle (2.2, 1.7);
+        \fill[pattern={Lines[angle=45, distance=6pt, line width=0.5pt]}] (-2.2, -1.7) rectangle (2.2, -1.3);
+
+        % Подписи точек i\pi и -i\pi
+        \node[below right] at (0, 1.3) {$i\pi$};
+        \node[below right] at (0, -1.3) {$-i\pi$};
+    \end{scope}
+
+    % --- Стрелка отображения по центру ---
+    \draw[->] (2.9, 0) -- node[above] {$z = f(w) = e^w$} (5.3, 0);
+
+    % --- Правая плоскость (z): плоскость с разрезом ---
+    \begin{scope}[shift={(8.2,0)}]
+        % Оси координат
+        \draw (-2.2, 0) -- (2.2, 0);
+        \draw (0, -2.3) -- (0, 2.3);
+
+        % Выделенный разрез вдоль отрицательной вещественной полуоси
+        \draw[very thick] (-2.2, 0) -- (0, 0);
+        \fill[pattern={Lines[angle=45, distance=5pt, line width=0.5pt]}] (-2.2, -0.1) rectangle (0, 0.1);
+        \draw (-2.2, 0.1) -- (0, 0.1);
+        \draw (-2.2, -0.1) -- (0, -0.1);
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+Исходная область \(G = \{w\colon |\im z|< \pi\}\). Её гранциа параметризуется \(w = t + iy_0\), а
+значит \(z = e^te^{iy_0}\). По глобальному варианту теоремы об обратной функции обратное преобразование
+\(w = g(z)\) регулярно и конформно в \(D\). Проверим, что \(\forall z \in D\colon g(z) \in \Ln z\).
+Так как \(f(g(z)) \equiv z\), то в силу \(f(w) = e^w\) выполняется \(e^{g(z)} \equiv z\) в \(D\).
+Эта \(g\) и называется главной регулярной ветвью \(\Ln z\) и обозначается \(g_0(z) = \ln |z| + i(\arg_0z +2\pi k(z))\).
+В силу определения \(G\) и того, что \(|\arg_0 z| < \pi\) \(k(z) \equiv 0\). Итак \(g_0(z) = \ln |z| + i\arg_0z\).
+Из выражения \(e^{g_0(z)} \equiv z\) путём дифференцирования, находим, что \(1 \equiv g'_0(z) \cdot e^{g_0(z)} = g'_0(z) \cdot z\),
+или \(g'_0(z) \equiv \dfrac{1}{z}\).
+
+Теперь рассмотрим главную регулярную ветвь корня.
+
+\begin{definition}
+Функция \(g_n(z) = e^{\frac{1}{n} \cdot g_0(z)}\) называется главной регулярной ветвью корня \(\sqrt[n]{z}\).
+\end{definition}
+
+Функция \(g_n(z)\) регулярна в следствие суперпозиции регулярных в \(D\) функций. \((g_n(z))^n \equiv
+e^{\frac{1}{n} \cdot g_0(z) \cdot n} \equiv e^{g_0(z)} \equiv z\) в \(D\), то есть \(g_n(z) \in \sqrt[n]{z}\).
+Таким образом, данное определение корректно. Найдём производную \(g'_n(z)\). Продифференцируем \((g_n(z))^n \equiv z\):
+\(z(g_n(z))^{n - 1}\cdot g'_n(z) \equiv 1\). Тогда \(g'_n(z) = \dfrac{1}{n (g_n(z))^{n-1}} = \dfrac{g_n(z)}{nz}\)
