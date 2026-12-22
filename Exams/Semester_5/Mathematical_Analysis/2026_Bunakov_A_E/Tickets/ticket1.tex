@@ -1,0 +1,172 @@
+\Section{Дифференцирование функции по комплексному переменному. Критерий дифференцируемости в точке.
+Регулярные функции, их связь с гармоническими функциями}
+
+\begin{definition}\label{6:eps_nbhd}
+\textit{\(\epsilon\)-окрестностью точки \(z_0\)} будем называть множество \(B_\epsilon(z_0) \hm= \{z
+\in \Co \colon |z - z_0| < \epsilon\}\).
+\end{definition}
+
+\begin{definition}\label{6:extended_C}
+\textit{Бесконечно удалённую точку на комплексной плоскости} будем обозначать знаком \(\infty\).
+\(\overline{\Co} = \Co \cup \{\infty\}\)~--- \textit{расширенная комплексная плоскость}.
+\end{definition}
+
+В случае \(\epsilon\)-окрестности бесконечно удалённой точки имеем дело с множеством \(B_\epsilon
+(\infty) \hm= \{z \in \Co \colon |z| > \epsilon\} \cup \{\infty\}\).
+
+\begin{definition}\label{6:punctured_nbhd}
+\textit{Проколотой \(\epsilon\)-окрестностью точки \(z_0 \in \overline{\Co}\)} будем называть
+множество \(\mathring{B}_\epsilon(z_0) = B_\epsilon(z_0) \setminus \{z_0\}\).
+\end{definition}
+
+\begin{definition}\label{6:open_set}
+Множество \(D \subset \oCo\) называется \textit{открытым}, если \(\forall z_0 \in D \ \exists
+\epsilon \hm> 0 \colon B_\epsilon(z_0) \subset D\).
+\end{definition}
+
+\begin{definition}\label{6:domain}
+Открытое множество \(D \subset \oCo\) будем называть \textit{областью}, если множество \(D \setminus
+\{\infty\}\) линейно связно, то есть любые две точки \(z_1, z_2 \in D \setminus \{\infty\}\) можно
+соединить конечнозвенной ломаной \(\gamma \subset D \setminus \{\infty\}\).
+\end{definition}
+
+\begin{definition}\label{9:def_dif}
+Пусть \(f(z)\) определена в некоторой окрестности точки \(z_0\). Функцию \(f\) будем называть
+\textit{дифференцируемой}, если существует \(\lim\limits_{\Delta z \to 0}
+\dfrac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} = A \in \Co\). Число \(A = f'(z_0)\) будем называть
+\textit{производной функции \(f\) в точке \(z_0\)}. Обозначать будем \(f \in D(z_0)\).
+\end{definition}
+
+\begin{definition}\label{9:alt_dif}
+Функцию \(f\) будем называть \textit{дифференцируемой}, если существуют такое число \(A\) и функции
+\(\alpha(\Delta z)\), \(\hat{\alpha}(\Delta z)\), определённые в некоторой окрестности нуля и
+непрерывные в нём, причём \(\alpha (0) = \hat{\alpha} (0) = 0\), и выполняется: \(f(z_0 + \Delta z)
+- f(z_0) \hm= A\Delta z + \alpha (\Delta z) |\Delta z| = A\Delta z + \hat{\alpha}(\Delta z) \cdot
+\Delta z\).
+\end{definition}
+
+\begin{note}
+Из определения \ref{9:alt_dif} видно, что если функция дифференцируема, то она непрерывна. Обратное
+неверно.
+\end{note}
+
+\begin{statement}\label{9:Koshi_Riman} \leavevmode
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=1ex]
+    \item Пусть \(f(z) = u(x, y) + iv(x, y)\) определена в некоторой окрестности точки \(z_0\).
+    Тогда дифференцируемость функции \(f\) в точке \(z_0\) эквивалентна условию Коши--Римана:
+    \begin{equation*}
+    \begin{cases}
+    u(x, y), \ v(x,y) \in D(x_0, y_0), \\
+    u_x (x_0, y_0) = v_y (x_0, y_0), \\
+    u_y (x_0, y_0) = - v_x (x_0, y_0),
+    \end{cases}
+    \end{equation*}
+    где \(f_t\)~--- обозначение частной производной функции \(f\) (\(u\) или \(v\)) по переменной
+    \(t\) (\(x\) или \(y\)).
+
+    \item Если \(f(z)\) дифференцируема в точке \(z_0\), то её производную можно вычислить по
+    формуле \(f'(z_0) = u_x(x_0, y_0) + iv_x(x_0, y_0)\), а также ещё по трём, которые вытекают из
+    условий Коши--Римана.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+    Докажем первую часть утверждения. Для доказательства того, что из дифференцируемости \(f\) в
+    точке \(z_0\) следует условие Коши--Римана, воспользуемся определением производной через
+    \(\alpha\). Пусть \(A = B + iC\), где \(B, C \in \R\), и \(\alpha(\Delta z) = \beta(\Delta x,
+    \Delta y) + i\gamma(\Delta x, \Delta y)\), где \(\beta, \gamma \to 0\) при \((\Delta x,
+    \Delta y) \to (0, 0)\). Тогда определение перезаписывается в следующее выражение:
+    \begin{align}
+        [u(x_0 + \Delta x, y_0 + \Delta y) &+ iv(x_0 + \Delta x, y_0 + \Delta y)] -
+        [u(x_0, y_0) + iv(x_0, y_0)] = \nonumber \\
+        &= (B + iC)(\Delta x + i\Delta y) + (\beta (\Delta x, \Delta y) + i \gamma
+        (\Delta x, \Delta y)) \sqrt{(\Delta x)^2 + (\Delta y)^2}. \label{9_eq:dif_split}
+    \end{align}
+
+    Отдельно напишем вещественную и мнимую части:
+    \[
+        u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) = B \Delta x - C \Delta y + \beta(\Delta x,
+        \Delta y)\sqrt{(\Delta x)^2 + (\Delta y)^2};
+    \]
+    \[
+        v(x_0 + \Delta x, y_0 + \Delta y) - v(x_0, y_0) = C \Delta x + B \Delta y + \gamma(\Delta x,
+        \Delta y)\sqrt{(\Delta x)^2 + (\Delta y)^2}.
+    \]
+
+    Из многомерного анализа следует, что \(u_x(x_0, y_0) = B\), \(u_y(x_0, y_0) = -C\),
+    \(v_x(x_0, y_0) = C\), \(v_y(x_0, y_0) = B\), а также то, что \(u, v\) дифференцируемы в точке
+    \((x_0, y_0)\).
+
+    Теперь докажем в обратную сторону. Из условий Коши--Римана следуют записи, сделанные при
+    доказательстве прошлого пункта при разделении на вещественную и мнимую части. Сложив их,
+    получим определение дифференцируемости функции \(f(z)\) в \(z_0\).
+
+    Доказательство второго пункта утверждения следует из доказательства первого, ведь производная
+    равна \(A = B + iC = u_x(x_0, y_0) + i v_x(x_0, y_0)\).
+\end{proof}
+
+\begin{note}
+    Как и в вещественном анализе, верны теоремы об арифметических свойствах дифференцируемых
+    функций и о суперпозиции дифференцируемых функций.
+\end{note}
+
+\begin{example}
+    \(e^z\) дифференцируема всюду в \(\Co\). \(|z|^2\) дифференцируема лишь в нуле.
+\end{example}
+
+\begin{definition}\label{9:def_reg}
+    Функция \(f(z)\) называется \textit{регулярной на непустом открытом множестве \(A\)}, если
+    \(f(z)\) дифференцируема в любой точке \(A\). Функция \(f(z)\) называется \textit{регулярной на
+    непустом множестве \(E\)}, если \(f(z)\) регулярна на некотором открытом множестве \(A\) таком,
+    что \(E \subset A\).
+\end{definition}
+
+\begin{note}
+    Для регулярных функций справедливы арифметические свойства, аналогичные свойствам
+    дифференцируемых функций (сумма, произведение и частное при ненулевом знаменателе регулярных
+    функций~--- регулярны).
+\end{note}
+
+\begin{definition}\label{19:def_harmonic}
+    Пусть \(G \subset \R^2\)~--- область. Функция \(u(x, y) \colon G\rightarrow\R\) называется
+    \textit{гармонической в \(G\)}, если \(u(x, y) \in C^2(G)\) и \(u_{xx} + u_{yy} = \Delta u
+    \equiv 0\).
+\end{definition}
+
+\begin{statement}\label{19:reg_to_harmonic}
+    Пусть \(f(z) = u(x, y) + iv(x, y)\) регулярна в \(G\). Тогда \(u, v\)~--- гармонические в \(G\).
+\end{statement}
+
+\begin{proof}
+    Пусть \(f\) регулярна в \(G\), тогда \(f \in C^\infty(G)\) (по следствию
+    \ref{16:inf_dif_reg_func}). Тогда \(u, v \in C^\infty(G)\). Из утверждения \ref{9:Koshi_Riman}
+    имеем \(u_x = v_y\) и \(u_y = -v_x\), а значит, \(u_{xx} = v_{yx}\) и \(u_{yy} = -v_{xy}\).
+    Из равенства \(v_{xy} = v_{yx}\) получаем, что \(u_{xx} + u_{yy} = 0\), что совпадает с
+    определением гармоничности \(u\). Аналогично доказывается для \(v\).
+\end{proof}
+
+\begin{statement}\label{19:harmonic_to_reg}
+    Пусть \(u(x, y)\)~--- гармоническая функция в односвязной (определение \ref{6:simply_connected})
+    области \(G \subset \R^2\). Тогда существует \(f(z) = u(x, y) + iv(x, y)\), регулярная в \(G\).
+\end{statement}
+
+\begin{proof}
+    Для доказательства воспользуемся дополнением к теореме \ref{17:ma}: для \(\omega(x, y) \hm=
+    \int\limits_{(x_0, y_0)}^{(x, y)} P\,dx + Q\,dy\) при \(P, Q \in C^1(G)\) и \(P_y \equiv Q_x\)
+    справедливо \(P = \dfrac{\partial \omega}{\partial x}\) и \(Q = \dfrac{\partial \omega}
+    {\partial y}\). Положим \(P = -u_y\), \(Q = u_x\). Так как \(u\)~--- гармоническая функция в
+    \(G\), то \(u \in C^2(G)\), откуда \(P, Q \in C^1(G)\), и \(P_y = -u_{yy} = u_{xx} = Q_x\) в
+    \(G\). Тогда функция \(v(x, y) = \int\limits_{(x_0, y_0)}^{(x, y)} -u_y\,dx + u_x\,dy\)
+    определена в \(G\) и удовлетворяет условиям \(v_x = -u_y\), \(v_y = u_x\) (восстановить \(v\)
+    удаётся с точностью до константы). Значит, для \(f(z) = u(x, y) + iv(x, y)\) в каждой точке
+    области \(G\) выполняются условия Коши--Римана (утверждение \ref{9:Koshi_Riman}), откуда
+    \(f(z)\) регулярна в \(G\).
+\end{proof}
+
+\begin{note}
+    Односвязность области существенна. \(u = \ln{(x^2 + y^2)}\)~--- гармоническая функция в \(\R^2
+    \setminus \{(0, 0)\}\), однако \(v\) восстановить нельзя. Если бы \(v\) существовала, то
+    \(f'(z) = u_x - iu_y = \dfrac{2}{z}\). Но тогда \(f\)~--- первообразная (определение
+    \ref{12:def_antiderivative}) для \(\dfrac{2}{z}\), получаем противоречие (пример
+    \ref{12:ex_no_antideriv}).
+\end{note}

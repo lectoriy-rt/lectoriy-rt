@@ -1,82 +1,115 @@
 \Section{Принцип максимума модуля регулярной функции. Принцип максимума и минимума гармонической
 функции}
 
-\begin{statement}
-Пусть \(D \in \Co\)~--- ограниченная область, функция \(f(z) \not \equiv \mathrm{const}\) регулярна
-в \(D\) и непрерывна в \(\overline{D}\). Тогда \(\forall z \in D \colon |f(z)| < \max\limits_
-{z \in \partial D}\).
+\begin{statement}[Принцип максимума модуля регулярной функции]\label{31:max_modulus}
+Пусть \(D \subset \Co\)~--- ограниченная область, функция \(f(z) \not\equiv \mathrm{const}\)
+регулярна в \(D\) и непрерывна в \(\overline{D}\). Тогда \(\forall z \in D \colon |f(z)| <
+\max\limits_{\zeta \in \partial D} |f(\zeta)|\).
 \end{statement}
 
 \begin{proof}
 От противного. Пусть \(\exists z_0 \in D\colon |f(z_0)| = \max\limits_{z \in \overline{D}} |f(z)|\).
 Покажем, что это невозможно. Пусть \(w_0 = f(z_0)\). Так как \(f(z) \not\equiv \mathrm{const}\), то
-\(G = f(D)\)~--- область. Тогда \(\exists \epsilon > 0\colon \overline{B_\epsilon(w_0)} \subset G\).
-В случае \(w_0 = 0\) \(|f(z_0)| = 0\). Тогда \(\exists z_1 \in D\colon f(z_1) > 0\), иначе \(f(z)
-\equiv 0\), что противоречит условиям. Пусть \(w_0 \ne 0\). Положим \(\hat{w} = w_0 \cdot
-\dfrac{1+\epsilon}{|w_0|}\). Тогда \(|\hat{w} - w_0| = \epsilon\), а значит \(\hat{w} \in
+по принципу сохранения области (утверждение \ref{30:domain_preservation}) \(G = f(D)\)~--- область.
+Тогда \(\exists \epsilon > 0\colon \overline{B_\epsilon(w_0)} \subset G\). В случае \(w_0 = 0\)
+имеем \(|f(z_0)| = 0\). Тогда \(\exists z_1 \in D\colon |f(z_1)| > 0\), иначе \(f(z) \equiv 0\), что
+противоречит условиям. Пусть \(w_0 \ne 0\). Положим \(\hat{w} = w_0 \cdot
+\dfrac{|w_0| + \epsilon}{|w_0|}\). Тогда \(|\hat{w} - w_0| = \epsilon\), а значит, \(\hat{w} \in
 \overline{B_\epsilon(w_0)}\). Тогда \(\exists \hat{z} \in D\colon f(\hat{z}) = \hat{w}\).
 \(|f(\hat{z})| = |\hat{w}| = |w_0| + \epsilon = |f(z_0)| + \epsilon\), что противоречит выбору
 \(z_0\).
 \end{proof}
 
-\begin{statement} \label{31:principe_of_maximum_garmonic_func}
-Пусть \(u(x, y)\)~--- гармоническая функция в ограниченной области \(D \subset \R^2\) и непрерывна в
-\(\overline{D}\). Тогда \(\forall (x, y) \in D\colon u(x, y) < \max\limits_{(x, y) \in \partial D}
-u(x, y)\).
+\begin{lemma}[Задача 3 из первого задания]\label{31:harmonic_uniqueness}
+Пусть функции \(u(x, y)\) и \(v(x, y)\), гармонические в области \(D\), совпадают в ней в
+окрестности некоторой точки \((x_0, y_0) \in D\). Тогда \(u(x, y) \equiv v(x, y)\) в области \(D\).
+\end{lemma}
+
+\begin{proof}
+Рассмотрим функцию \(w(x, y) = u(x, y) - v(x, y)\). Она гармоническая в области \(D\) (в частности,
+\(w \in C^2(D)\) и \(w_{xx} + w_{yy} = 0\)) и \(w(x, y) \equiv 0\) в некоторой окрестности
+\(B_r(x_0, y_0) \subset D\). Определим в \(D\) комплекснозначную функцию \(g(z) = P(x, y) + i Q(x,
+y)\), где \(z = x + iy\), \(P(x, y) = w_x(x, y)\), \(Q(x, y) = -w_y(x, y)\). Поскольку \(w \in
+C^2(D)\), функции \(P, Q \in C^1(D)\) (а значит, дифференцируемы в каждой точке \(D\)). Проверим
+условия Коши--Римана (утверждение \ref{9:Koshi_Riman}):
+\[
+    P_x = w_{xx} = -w_{yy} = Q_y, \qquad P_y = w_{xy} = w_{yx} = -Q_x
+\]
+(равенство \(w_{xy} = w_{yx}\) выполняется в силу \(w \in C^2(D)\)). Следовательно, \(g(z)\)
+регулярна в области \(D\).
+
+Так как \(w(x, y) \equiv 0\) в \(B_r(x_0, y_0)\), то \(w_x \equiv 0\) и \(w_y \equiv 0\) в
+\(B_r(x_0, y_0)\), откуда \(g(z) \equiv 0\) в \(B_r(z_0)\) (\(z_0 = x_0 + iy_0\)). Поскольку \(z_0\)
+~--- предельная точка для \(B_r(z_0) \subset D\), по теореме единственности (утверждение
+\ref{20:uniqueness}) имеем \(g(z) \equiv 0\) во всей области \(D\), то есть \(w_x \equiv 0\) и
+\(w_y \equiv 0\) в \(D\). Так как \(D\)~--- область, аналогично доказательству утверждения
+\ref{12:antideriv_unique} получаем \(w(x, y) \equiv \mathrm{const}\) в \(D\). Учитывая
+\(w(x_0, y_0) = 0\), заключаем, что \(w(x, y) \equiv 0\), то есть \(u(x, y) \equiv v(x, y)\) в
+\(D\).
+\end{proof}
+
+\begin{statement}[Принцип максимума гармонической функции]\label{31:principe_of_maximum_garmonic_func}
+Пусть \(u(x, y) \not\equiv \mathrm{const}\)~--- гармоническая функция в ограниченной области
+\(D \subset \R^2\) и непрерывна в \(\overline{D}\). Тогда \(\forall (x, y) \in D\colon u(x, y) <
+\max\limits_{(x, y) \in \partial D} u(x, y)\).
 \end{statement}
 
 \begin{proof}
 От противного. Пусть \(\exists (x_0, y_0) \in D\colon \max\limits_{(x, y) \in \overline{D}} u(x, y)
 = u(x_0, y_0)\). Покажем, что это невозможно. Пусть \(B_R(x_0, y_0) \subset D\)~--- односвязная
-область, которую можно обозначит \(B_R(z_0)\). Тогда \(\exists f(z)\) регулярная в \(B_R(z_0)\)
-такая, что \(\Re f(z) = u(x, y)\). Имеем \(u(x, y) \ne \mathrm{const}\) в круге \(B_R(z_0)\) (иначе
-\(u(x, y) = \mathrm{const}\) в \(D\), смотря на задачу 3 из первого задания). Тогда \(f(z) \ne
-\mathrm{const}\) в \(B_R(z_0)\). По принципу сохранения области \(G = f(B_R(z_0))\)~--- область.
-Поэтому для \(w_0 = f(z_0)\) \(\exists \overline{B_\epsilon(w_0)} \subset G\). Обозначим \(z_0 =
-x_0 + iy_0, w_0 = u_0 + iv_0\). Пусть \(\hat{w} = (u_0 + \epsilon, v_0)\). Тогда в \(B_R(z_0)\)
-существует \(\hat{z} = \hat{x} + i\hat{y}\colon f(\hat{z}) = \hat{w} = u_0 + \epsilon + iv_0\).
-Но \(f(\hat{z}) = u(\hat{x}, hat{y}) + iv(\hat{x}, \hat{y})\). Значит в \(B_R(z_0)\) существует
-\(\hat{z}\colon u(\hat{x}, \hat{y}) = u(x_0, y_0) + \epsilon > u(x_0, y_0)\). Получаем противоречие
-с выбором \((x_0, y_0)\).
+область, которую можно обозначить \(B_R(z_0)\). Тогда по утверждению \ref{19:harmonic_to_reg}
+\(\exists f(z)\), регулярная в \(B_R(z_0)\), такая, что \(\re f(z) = u(x, y)\). Имеем \(u(x, y)
+\not\equiv \mathrm{const}\) в круге \(B_R(z_0)\) (иначе по лемме \ref{31:harmonic_uniqueness} для
+гармонических функций \(u(x, y)\) и \(v(x, y) \equiv u(x_0, y_0)\) получаем \(u(x, y) \equiv
+\mathrm{const}\) в \(D\), что противоречит условию). Тогда \(f(z) \not\equiv \mathrm{const}\) в
+\(B_R(z_0)\). По принципу сохранения области (утверждение \ref{30:domain_preservation}) \(G =
+f(B_R(z_0))\)~--- область. Поэтому для \(w_0 = f(z_0)\) \(\exists \overline{B_\epsilon(w_0)}
+\subset G\). Обозначим \(z_0 = x_0 + iy_0\), \(w_0 = u_0 + iv_0\). Пусть \(\hat{w} = (u_0 +
+\epsilon, v_0)\). Тогда в \(B_R(z_0)\) существует \(\hat{z} = \hat{x} + i\hat{y}\colon f(\hat{z})
+= \hat{w} = u_0 + \epsilon + iv_0\). Но \(f(\hat{z}) = u(\hat{x}, \hat{y}) + iv(\hat{x}, \hat{y})\).
+Значит, в \(B_R(z_0)\) существует \(\hat{z}\colon u(\hat{x}, \hat{y}) = u(x_0, y_0) + \epsilon >
+u(x_0, y_0)\). Получаем противоречие с выбором \((x_0, y_0)\).
 \end{proof}
 
-\begin{corollary}
-В условиях \ref{31:principe_of_maximum_garmonic_func} верно \(\forall (x, y) \in D \colon u(x, y)
-> \min\limits_{(x, y) \in \partial D} u(x, y)\).
+\begin{corollary}[Принцип минимума гармонической функции]\label{31:min_harmonic}
+В условиях утверждения \ref{31:principe_of_maximum_garmonic_func} верно \(\forall (x, y) \in D \colon
+u(x, y) > \min\limits_{(x, y) \in \partial D} u(x, y)\).
 \end{corollary}
 
 \begin{proof}
-Достаточно положить \(u_1(x, y) = -u(x, y)\) и применить утверждение 
+Достаточно положить \(u_1(x, y) = -u(x, y)\) и применить утверждение
 \ref{31:principe_of_maximum_garmonic_func}.
 \end{proof}
 
-\begin{corollary} \leavevmode
+\begin{corollary}\label{31:no_local_extrema} \leavevmode
 \begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
-\item Для регулярной функции \(f(z) \not \equiv \mathrm{const}\) не существует даже локального
-    максимума в области \(D\).
-\item Для гармонической функции в \(D\) \(u(x, y) \not \equiv \mathrm{const}\) не существует
-    локальных экстремумов а области \(D\).
+\item Для регулярной функции \(f(z) \not\equiv \mathrm{const}\) не существует даже локального
+    максимума модуля \(|f(z)|\) в области \(D\).
+\item Для гармонической функции в \(D\) \(u(x, y) \not\equiv \mathrm{const}\) не существует
+    локальных экстремумов в области \(D\).
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-Иначе, можно было бы рассмотреть окрестность локального максимума или экстремума и прийти к
-противоречию.
+Иначе можно было бы рассмотреть окрестность локального максимума или экстремума и прийти к
+противоречию (утверждения \ref{31:max_modulus}, \ref{31:principe_of_maximum_garmonic_func} и
+следствие \ref{31:min_harmonic}).
 \end{proof}
 
 
 \Section{Конформные отображения}
 
-Пусть \(w = f(z)\) регулярная функция в \(z_0\) и \(f'(z_0) \ne 0\), \(\gamma\)~--- простая гладкая
-кривая. Тогда и \(f(\gamma)\) тоже гладкая кривая.
+Пусть \(w = f(z)\)~--- регулярная функция в \(z_0\) и \(f'(z_0) \ne 0\), \(\gamma\)~--- простая
+гладкая кривая, проходящая через \(z_0 = z(t_0)\) (\(z'(t_0) \ne 0\)), \(w(t) = f(z(t))\). Тогда и
+\(f(\gamma)\)~--- тоже гладкая кривая.
 
-\begin{definition}
-Число \(k = \lim\limits_{t \to t_0} \dfrac{|w(t) - w(t_0)|}{|z(t) - z(t_0)|}\) (если оно сущесвтует)
-называется линейным растяжением кривой \(\gamma\) в точке \(z_0\).
+\begin{definition}\label{32:def_stretching}
+Число \(k = \lim\limits_{t \to t_0} \dfrac{|w(t) - w(t_0)|}{|z(t) - z(t_0)|}\) (если оно существует)
+называется \textit{линейным растяжением кривой \(\gamma\) в точке \(z_0\)}.
 \end{definition}
 
-\begin{statement}
-При сделанных предположениях существует конечное значение \(k\), не зависящее от углового полодения
+\begin{statement}\label{32:stretching_val}
+При сделанных предположениях существует конечное значение \(k\), не зависящее от углового положения
 кривой.
 \end{statement}
 
@@ -84,36 +117,36 @@ x_0 + iy_0, w_0 = u_0 + iv_0\). Пусть \(\hat{w} = (u_0 + \epsilon, v_0)\). 
 \(k = \left| \lim\limits_{t \to t_0} \dfrac{f(z(t)) - f(z_0)}{z(t) - z(t_0)} \right| = |f'(z_0)|\).
 \end{proof}
 
-\begin{statement}
+\begin{statement}\label{32:angle_preservation}
 При сделанных предположениях о \(f(z)\) отображение \(f\) сохраняет углы между гладкими кривыми,
 проходящими через \(z_0\).
 \end{statement}
 
 \begin{proof}
-Угол первой кривой после преобразования \(f\): \(\tilde{\theta_1} = \arg{f'(z_1(t))} = \arg{(f'(z_0)
-\cdot z_1'(t_0))} = \arg{f'(z_0)} + \arg{z_1'(t_0)} = \arg{f'(z_0)} + \theta_1\), где 
-\(\theta_1\)~--- угол первой кривой до преобразования. Аналогично угло поворота второй кривой после
-преобразования \(\tilde{\theta_1} =  \arg{f'(z_0)} + \arg{z_2'(t_0)} = \arg{f'(z_0)} + \theta_2\),
-где \(\theta_1\)~--- угол второй кривой до преобразования. Тогда вычитая равенства можно получить
+Угол первой кривой после преобразования \(f\): \(\tilde{\theta_1} = \arg{f'(z_1(t_0))} =
+\arg{(f'(z_0) \cdot z_1'(t_0))} = \arg{f'(z_0)} + \arg{z_1'(t_0)} = \arg{f'(z_0)} + \theta_1\), где
+\(\theta_1\)~--- угол первой кривой до преобразования. Аналогично угол поворота второй кривой после
+преобразования \(\tilde{\theta_2} = \arg{f'(z_0)} + \arg{z_2'(t_0)} = \arg{f'(z_0)} + \theta_2\),
+где \(\theta_2\)~--- угол второй кривой до преобразования. Тогда, вычитая равенства, можно получить
 равенство углов между кривыми: \(\tilde{\theta} = \tilde{\theta_2} - \tilde{\theta_1} = \theta_2 -
 \theta_1 = \theta\).
 \end{proof}
 
-\begin{definition}
-Пусть \(w = f(z)\) задано в области \(G \subset \oCo\). Говорим, что \(f(z)\) конформно в \(z_0 \in
-G\) если:
+\begin{definition}\label{32:def_conformal_point}
+Пусть \(w = f(z)\) задано в области \(G \subset \oCo\). Говорим, что \(f(z)\) \textit{конформно в
+\(z_0 \in G\)}, если:
 \begin{itemize}
     \item либо \(f(z)\) регулярна в \(z_0\), при этом \(f'(z_0) \ne 0\);
     \item либо \(z_0\)~--- полюс первого порядка для \(f\);
-    \item либо \(z_0 = \infty\)~--- УОТ и \(\res\limits_{z = z_0} \ne 0\).
+    \item либо \(z_0 = \infty\)~--- УОТ и \(\res\limits_{z = z_0} f(z) \ne 0\).
 \end{itemize}
 
 При этом перечень условий исчерпывающий.
 \end{definition}
 
-\begin{definition}
-\(f(z)\) конформна в области \(G \subset \oCo\), если она однолистна в \(G\) и конформна в любой её
-точке.
+\begin{definition}\label{32:def_conformal_domain}
+Функция \(f(z)\) называется \textit{конформной в области \(G \subset \oCo\)}, если она однолистна в
+\(G\) и конформна в любой её точке.
 \end{definition}
 
 \begin{example}
@@ -121,9 +154,9 @@ G\) если:
 области, так как не однолистна в ней.
 \end{example}
 
-\begin{statement} \label{32:inverse_and_superposition_conformal_map} \leavevmode
+\begin{statement}\label{32:inverse_and_superposition_conformal_map} \leavevmode
 \begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
-\item Если \(f(z)\) регулярна и конформно в области \(D \subset \Co\), то \(G = f(D)\) есть область
+\item Если \(f(z)\) регулярна и конформна в области \(D \subset \Co\), то \(G = f(D)\) есть область
     и обратное к \(f\) отображение \(z = g(w)\) регулярно и конформно в \(G\).
 \item Если \(w = f(z)\) регулярно и конформно в области \(D \subset \Co\), а \(g(w)\) регулярно и
     конформно в \(G = f(D)\), то \(g(f(z))\) регулярно и конформно в \(D\).
@@ -132,9 +165,9 @@ G\) если:
 
 \begin{proof}
 \begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
-\item Напрямую вытекает из \ref{30:global_inverse_func}
-\item Рассмотрим производную \(g(f(z))\): \(\dfrac{d}{dz}[g(f(z))] = g'(f(z)) \cdot f'(z) \ne 0\),
-    в следствие конформности \(f(z)\) и \(g(w)\). Однолистность достигается из этих же условий.
+\item Напрямую вытекает из утверждения \ref{30:global_inverse_func}.
+\item Рассмотрим производную \(g(f(z))\): \(\dfrac{d}{dz}[g(f(z))] = g'(f(z)) \cdot f'(z) \ne 0\)
+    вследствие конформности \(f(z)\) и \(g(w)\). Однолистность достигается из этих же условий.
 \end{enumerate}
 \end{proof}
 
@@ -145,62 +178,61 @@ G\) если:
 
 Рассмотрим определение угла между кривыми в \(\infty\). Рассмотрим отображение \(w = \dfrac{1}{z}\)
 для кривых \(\gamma_1\) и \(\gamma_2\), которые под его действием переходят в гладкие кривые
-\(\Gamma_1 = f(\gamma_1)\) и \(\Gamma_2 = f(\gamma_2)\). Данное преобразование сохраняет углы во
-всех случаях конформности (доказано для регулярной \(f(z)\) в начале параграфа, для других случаев
-доказательство не требуется), а значит угол между \(\gamma_1\) и \(\gamma_2\) в бесконечно удалённой
-точке равен углу между кривыми \(\Gamma_1\) и \(\Gamma_2\) в нуле.
+\(\Gamma_1 = w(\gamma_1)\) и \(\Gamma_2 = w(\gamma_2)\). Данное преобразование сохраняет углы во
+всех случаях конформности (доказано для регулярной \(f(z)\) в начале параграфа, утверждение
+\ref{32:angle_preservation}; для других случаев доказательство не требуется), а значит, угол между
+\(\gamma_1\) и \(\gamma_2\) в бесконечно удалённой точке равен углу между кривыми \(\Gamma_1\) и
+\(\Gamma_2\) в нуле.
 
-\begin{statement}
-\textbf{(Теорема Римана о конформных отображениях).} \textit{(без доказательства).} Пусть
-выполняется:
+\begin{statement}[Теорема Римана о конформных отображениях]\label{32:riemann}
+\textit{(Без доказательства.)} Пусть выполняется:
 \begin{enumerate}[wide=20pt, itemsep=0ex]
-    \item \(D, G\)~--- односвязные области в \(\oCo\), граница каждой из которой состоит более чем
+    \item \(D, G\)~--- односвязные области в \(\oCo\), граница каждой из которых состоит более чем
         из одной точки;
-    \item \(z_0 \in D, w_0 \ne \infty\colon w_0 = G, \alpha \in \R\).
+    \item \(z_0 \in D\), \(z_0 \ne \infty\), \(w_0 \in G\), \(w_0 \ne \infty\), \(\alpha \in \R\).
 \end{enumerate}
-Тогда \(\exists! w = f(z)\colon D \to G\)~--- конформное отображение удовлетворяющее следующим
-условиям: \(w_0 = f(z_0), \arg{f'(z_0)} = \alpha\).
+Тогда \(\exists! \, w = f(z)\colon D \to G\)~--- конформное отображение, удовлетворяющее следующим
+условиям: \(w_0 = f(z_0)\), \(\arg{f'(z_0)} = \alpha\).
 \end{statement}
 
-\begin{note}
+\begin{note}\label{32:no_C_to_bounded}
 Докажем, что если \(G \subset \Co\)~--- ограниченная область, то не существует конформного
 отображения \(\Co\) на \(G\).
 \end{note}
 
 \begin{proof}
 От противного. Если такое отображение \(w = f(z)\) существует, то \(\exists C > 0\colon \forall z
-\in \Co\colon |f(z)| < C\) в силу ограниченности области \(G\), но \(f(z)\) целая, а значит \(f(z)
-\equiv \mathrm{const}\), что противоречит однолистности, а значит и конформности.
+\in \Co \to |f(z)| < C\) в силу ограниченности области \(G\), но \(f(z)\) целая, а значит, по
+теореме Лиувилля (следствие \ref{28:liouville}) \(f(z) \equiv \mathrm{const}\), что противоречит
+однолистности, а значит, и конформности.
 \end{proof}
 
 
 \Section{Линейные и дробно-линейные отображения}
 
-Введём линейное отображение (ЛО):
-
-\begin{equation} \label{33_eq:lo}
-\begin{cases} 
-    w = az + b & a \ne 0\\
-    w(\infty) = \infty
+Введём \textit{линейное отображение (ЛО)}:
+\begin{equation}\label{33_eq:lo}
+\begin{cases}
+    w = az + b, & a \ne 0, \\
+    w(\infty) = \infty.
 \end{cases}
 \end{equation}
 
 Отметим, что \(w'(z) \equiv a \ne 0\) и \(\infty\) является полюсом первого порядка. При этом ЛО
-однолистно. Таким образом мы доказали, что ЛО конформно в \(\Co\). При этом \eqref{33_eq:lo} можно
-разложить, как композицию трём отображений: поворота \(z_1 = ze^{i \arg{a}}\), растяжения 
+однолистно. Таким образом, мы доказали, что ЛО конформно в \(\oCo\). При этом \eqref{33_eq:lo} можно
+разложить как композицию трёх отображений: поворота \(z_1 = ze^{i \arg{a}}\), растяжения
 \(z_2 = z_1 |a|\) и сдвига \(w = z_2 + b\). Из этого следует, что образ окружности есть окружность и
 образ прямой есть прямая.
 
-Введём дробно-линейное отображение (ДЛО):
-
-\begin{equation}
+Введём \textit{дробно-линейное отображение (ДЛО)}:
+\begin{equation}\label{33_eq:dlo}
 \begin{cases}
-    w = \dfrac{az + b}{cz + d} & c \ne 0 \\
-    w(-\dfrac{d}{c}) = \infty\\
-    w(\infty) = \dfrac{a}{c}\\
-    \Delta = \begin{vmatrix} a & b \\ c & d \end{vmatrix} \ne 0
+    w = \dfrac{az + b}{cz + d}, & c \ne 0, \\
+    w\left(-\dfrac{d}{c}\right) = \infty, \\
+    w(\infty) = \dfrac{a}{c}, \\
+    \Delta = \begin{vmatrix} a & b \\ c & d \end{vmatrix} \ne 0.
 \end{cases}
 \end{equation}
 
-Условие \(c \ne 0\) важно, иначе получаем ЛО. Условие \(\Delta \ne 0\) важно, иначе получаем \(w =
-\mathrm{const}\), что является нарушением однолистности.
+Условие \(c \ne 0\) важно, иначе получаем ЛО \eqref{33_eq:lo}. Условие \(\Delta \ne 0\) важно, иначе
+получаем \(w = \mathrm{const}\), что является нарушением однолистности.

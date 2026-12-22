@@ -1,0 +1,216 @@
+\Section{Интеграл по кривой от функции комплексного переменного, его основные свойства. Почленное
+интегрирование функционального ряда}
+
+\(w = f(t) = g(t) + ih(t), \ w \in \Co, t \in [a, b] \subset \R\)~--- комплекснозначная функция
+вещественного переменного.
+
+\begin{definition}\label{5:complex_real_int}
+\textit{Интегралом комплекснозначной функции вещественного переменного} называется
+\(\int\limits_{a}^{b} f(t) \,dt \overset{def}{=} \int\limits_{a}^{b} g(t) \,dt +
+i\int\limits_{a}^{b} h(t) \,dt\), при условии, что интегралы из правой части существуют.
+\end{definition}
+
+\begin{definition}\label{6:def_curve}
+\textit{Кривой \(\gamma\)} будем называть непрерывное отображение некоторого отрезка \([a, b]\) в
+\(\Co\). Выражение \(z = z(t) = x(t) + iy(t)\), где \(x, y\)~--- непрерывные на \([a, b]\) функции,
+будем называть \textit{параметрическим отображением \(\gamma\)}. Кривую с ориентацией, обратной
+ориентации \(\gamma\), будем обозначать \(\gamma^{-1}\), ей характерна параметризация
+\(z = z(-t)\), \(t \in [-b, -a]\).
+Составную кривую \(\gamma\), состоящую из кривых \(\gamma_1, \dots, \gamma_n\), будем обозначать
+\(\gamma = \gamma_1 \gamma_2 \dots \gamma_n\).
+\end{definition}
+
+\begin{definition}\label{6:def_contour}
+Кривую \(\gamma\) будем называть \textit{замкнутой} или \textit{контуром}, если \(z(a) \hm= z(b)\).
+\end{definition}
+
+\begin{definition}\label{6:def_simple_open}
+Незамкнутую кривую \(\gamma\) будем называть \textit{простой (жордановой)}, если отображение
+\(z(t)\) инъективно.
+\end{definition}
+
+\begin{definition}\label{6:def_simple_closed}
+Замкнутую кривую \(\gamma\) будем называть \textit{простой}, если сужение отображения \(z(t)\) на
+\([a, b)\) инъективно.
+\end{definition}
+
+\begin{definition}\label{6:def_smooth_curve}
+Кривую \(\gamma\) будем называть \textit{непрерывно дифференцируемой}, если функции \(x, y\) в
+отображении \(z\) непрерывно дифференцируемы. Если при этом их производные одновременно не
+обращаются в нуль \(\forall t \in [a, b]\), то кривую будем называть \textit{гладкой}.
+\end{definition}
+
+\begin{definition}\label{6:def_curve_dir}
+\textit{Направлением кривой} в точке \(z(t)\) будем называть \(\arg{z'(t)}\).
+\end{definition}
+
+\begin{definition}\label{6:def_knd}
+Составную кривую \(\gamma\) будем называть \textit{кусочно непрерывно дифференцируемой (КНД)}, если
+\(\gamma\) состоит из конечного числа непрерывно дифференцируемых кривых. Аналогично вводится
+определение \textit{кусочно-гладкой кривой}.
+\end{definition}
+
+Пусть кривая \(\gamma\) КНД, а также задана функция \(f(z) = u(x, y) + iv(x, y) \in C(\gamma)\).
+\textit{Интегралом первого рода} будем называть \(\int\limits_{\gamma} f(z) |dz| =
+\int\limits_\alpha^\beta f(z(t)) |z'(t)|\,dt\), где \(z(t)\), \(t \in [\alpha, \beta]\),~---
+параметризация кривой \(\gamma\). Название обусловлено подобием данного интеграла криволинейному
+интегралу первого рода из курса кратных интегралов и теории поля. Действительно,
+\(\int\limits_\alpha^\beta f(z(t)) |z'(t)|\,dt = \int\limits_\alpha^\beta [u(x(t), y(t)) +
+iv(x(t), y(t))] \sqrt{(x'(t))^2 + (y'(t))^2}\,dt = \int\limits_\gamma u\,ds + i\int\limits_\gamma
+v\,ds\). Введём свойства интеграла первого рода.
+
+\begin{properties}
+    \item \(\int\limits_{\gamma} |dz| = l(\gamma)\)~--- длина кривой.
+    \item \(\int\limits_{\gamma} (af + bg) |dz| = a \int\limits_{\gamma} f |dz| + b
+    \int\limits_{\gamma} g |dz|\)~--- свойство линейности.
+    \item Пусть \(\gamma = \gamma_1 \gamma_2\). Тогда \(\int\limits_{\gamma} f |dz| =
+    \int\limits_{\gamma_1} f |dz| + \int\limits_{\gamma_2} f |dz|\).
+    \item \(\int\limits_{\gamma} f |dz| = \int\limits_{\gamma^{-1}} f |dz|\).
+\end{properties}
+
+Теперь введём \textit{интеграл второго рода} \(\int\limits_{\gamma} f(z) dz =
+\int\limits_\alpha^\beta f(z(t)) z'(t)\,dt\). Введём его свойства.
+
+\begin{properties}
+    \item \(\int\limits_{\gamma} (af + bg) dz = a \int\limits_{\gamma} f dz + b
+    \int\limits_{\gamma} g dz\)~--- свойство линейности.
+    \item Пусть \(\gamma = \gamma_1 \gamma_2\). Тогда \(\int\limits_{\gamma} f dz =
+    \int\limits_{\gamma_1} f dz + \int\limits_{\gamma_2} f dz\).
+    \item \(\int\limits_{\gamma} f dz = -\int\limits_{\gamma^{-1}} f dz\).
+\end{properties}
+
+Выведем оценку для интегралов первого и второго рода функции \(f \in C(\gamma)\) (также можно
+называть функцию \(f\) непрерывной на своём носителе):
+\begin{equation}\label{11_eq:int_estimate}
+    \left|\int\limits_{\gamma} f(z) dz\right| \le \int\limits_{\gamma} |f(z)| |dz| \le l(\gamma)
+    \cdot \max\limits_{\gamma}{|f(z)|}.
+\end{equation}
+
+\begin{proof}
+    Докажем первое неравенство. Обозначим \(I = \int\limits_{\gamma} f(z) dz\). При \(I = 0\)
+    неравенство верно. При \(I \ne 0\) можно использовать запись \(I = |I|e^{i\theta}\). Отсюда
+    \(|I| = Ie^{-i\theta} = \int\limits_{\gamma} e^{-i\theta} f(z) dz =
+    \int\limits_{\alpha}^{\beta} e^{-i\theta} f(z(t)) z'(t) dt = \int\limits_{\alpha}^{\beta}
+    \re{[\dots]} dt + i \int\limits_{\alpha}^{\beta} \im{[\dots]} dt\). Заметим, что интеграл во
+    втором слагаемом обращается в нуль, так как \(|I| \in \R\). Так как для любого комплексного числа его действительная
+    часть меньше или равна его модулю, то, продолжая оценку, получим: \(\int\limits_{\alpha}^{\beta}
+    \re{[\dots]} dt + i \int\limits_{\alpha}^{\beta} \im{[\dots]} dt \hm\le
+    \int\limits_{\alpha}^{\beta} |f(z(t))| \cdot |z'(t)| dt = \int\limits_{\gamma} |f(z)| |dz|\).
+
+    Второе неравенство доказывается тривиально исходя из того, что функция в каждой точке своего
+    носителя меньше или равна максимуму функции на носителе.
+\end{proof}
+
+\begin{statement}\label{11:int_limit_seq}
+    Если \(\gamma\)~--- КНД кривая, \(\forall n \ f_n(z) \in C(\gamma)\) и \(f_n \rightrightarrows
+    f\) (определение \ref{10:def_unif_conv}), то \(\int\limits_{\gamma} f_n(z) dz \hm\rightarrow
+    \int\limits_{\gamma} f(z) dz\).
+\end{statement}
+
+\begin{proof}
+    Зафиксируем \(\epsilon > 0\). Из условий утверждения следует, что для него \(\exists N \colon \
+    \forall n \ge N \hm\rightarrow \max\limits_{\gamma}{|f_n(z) - f(z)| \le \epsilon}\), а из оценки
+    \eqref{11_eq:int_estimate} следует, что \(\left|\int\limits_{\gamma} (f_n(z) - f(z)) dz\right|
+    \le l(\gamma) \hm \cdot \max\limits_{\gamma}{|f_n(z) - f(z)|} \le l(\gamma)\epsilon\). В силу
+    произвольности \(\epsilon\) (и фиксированности \(l(\gamma)\)) получаем
+    \(\int\limits_{\gamma} f_n(z) dz \to \int\limits_{\gamma} f(z) dz\).
+\end{proof}
+
+Аналогичное утверждение можно также сформулировать для рядов:
+
+\begin{statement}\label{11:int_term_by_term}
+    Если \(\gamma\)~--- КНД кривая, \(\forall n \ f_n(z) \in C(\gamma)\) и
+    \(\sum\limits_{n=0}^{\infty}f_n \rightrightarrows f\) (определение \ref{10:def_func_series}),
+    то \(\int\limits_{\gamma} \sum\limits_{n=0}^{\infty} f_n(z) dz =
+    \sum\limits_{n=0}^{\infty} \int\limits_{\gamma} f_n(z) dz = \int\limits_{\gamma} f(z) dz\).
+\end{statement}
+
+\begin{definition}\label{11:def_curve_image}
+    Пусть задана КНД кривая \(\gamma\) с параметризацией \(z = z(t)\) на \([a, b]\) и регулярное на
+    \(\gamma\) отображение \(w = f(z)\). \textit{Образом \(\gamma\)} будем называть кривую с
+    параметризацией \(w = f(z(t))\).
+\end{definition}
+
+\begin{statement}\label{11:int_change_var}
+    Пусть задана КНД кривая \(\gamma\) с параметризацией \(z = z(t)\) на \([a, b]\), регулярное на
+    \(\gamma\) отображение \(w = f(z)\), а также \(F(w) \in C(\Gamma)\), где \(\Gamma = f(\gamma)\).
+    Тогда \(\int\limits_{\Gamma}F(w)dw = \int\limits_{\gamma} F(f(z))\cdot f'(z) dz\).
+\end{statement}
+
+\begin{proof}
+    \(w(t) = f(z(t))\). Расписав правую и левую части в пределах параметризации и воспользовавшись
+    теоремой о дифференцируемости сложной функции, получим тождественные равенства.
+\end{proof}
+
+\begin{example}\label{11:int_square}
+\leavevmode\par\noindent
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0, >=latex]
+    % Координатные оси
+    \draw[->, thick] (-1.7, 0) -- (1.7, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.7) -- (0, 1.7) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % Особая точка в нуле
+    \filldraw (0,0) circle (1.5pt);
+
+    % Стороны квадрата и стрелки обхода (против часовой стрелки)
+    % 1) Нижняя сторона: gamma_1 (-1,-1) -> (1,-1)
+    \draw[thick] (-1, -1) -- (1, -1);
+    \draw[thick, ->] (-1, -1) -- (0.1, -1);
+    \node[below] at (0.3, -1.1) {$\gamma_1$};
+
+    % 2) Правая сторона: (1,-1) -> (1,1)
+    \draw[thick] (1, -1) -- (1, 1);
+    \draw[thick, ->] (1, -1) -- (1, 0.1);
+
+    % 3) Верхняя сторона: (1,1) -> (-1,1)
+    \draw[thick] (1, 1) -- (-1, 1);
+    \draw[thick, ->] (1, 1) -- (-0.1, 1);
+
+    % 4) Левая сторона: (-1,1) -> (-1,-1)
+    \draw[thick] (-1, 1) -- (-1, -1);
+    \draw[thick, ->] (-1, 1) -- (-1, -0.1);
+
+    % Засечки координат
+    \draw (-1, 2pt) -- (-1, -2pt) node[above left=1pt] {$-1$};
+    \draw (1, 2pt) -- (1, -2pt) node[above right=1pt] {$1$};
+    \draw (2pt, 1) -- (-2pt, 1) node[above left=1pt] {$i$};
+    \draw (2pt, -1) -- (-2pt, -1) node[below left=1pt] {$-i$};
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.61\textwidth}
+\small
+Рассмотрим сторону квадрата \(\gamma_1\): \(z(t) = t - i\), где \(t \in [-1; 1]\), тогда
+\(dz = dt\):
+\[
+    \int_{\gamma_1} \frac{dz}{z} = \int_{-1}^{1} \frac{dt}{t - i} = \int_{-1}^{1}
+    \frac{t + i}{t^2 + 1}\,dt = \int_{-1}^{1} \frac{t\,dt}{t^2 + 1} + i \int_{-1}^{1}
+    \frac{dt}{t^2 + 1}.
+\]
+
+Первый интеграл равен \(0\) в силу нечётности подынтегральной функции, а второй:
+\[
+    \int_{-1}^{1} \frac{dt}{t^2 + 1} = \operatorname{arctg}(1) - \operatorname{arctg}(-1) =
+    \frac{\pi}{4} - \left(-\frac{\pi}{4}\right) = \frac{\pi}{2}.
+\]
+Откуда получаем \(\displaystyle\int_{\gamma_1} \frac{dz}{z} = i\,\frac{\pi}{2}\).
+\end{minipage}
+
+\medskip\noindent
+Для остальных сторон квадрата используем поворот: замена \(z = iw\) (при которой \(dz = i\,dw\) и
+\(\frac{dz}{z} = \frac{dw}{w}\)) последовательно переводит отрезки друг в друга с сохранением
+ориентации. Следовательно, интегралы по всем четырём сторонам равны между собой:
+\[
+    \oint_{\partial K} \frac{dz}{z} = 4 \int_{\gamma_1} \frac{dz}{z} = 4 \cdot \frac{i\pi}{2} =
+    2\pi i.
+\]
+Делая замену \(w = a + \varepsilon z\) (\(\varepsilon > 0\)), получаем для произвольного квадрата
+\(K_\varepsilon(a)\) с центром в точке \(a\):
+\[
+    \oint_{\partial K_\varepsilon(a)} \frac{dw}{w - a} = \oint_{\partial K}
+    \frac{\varepsilon\,dz}{\varepsilon z} = \oint_{\partial K} \frac{dz}{z} = 2\pi i.
+\]
+\end{example}

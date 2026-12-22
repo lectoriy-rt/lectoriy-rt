@@ -1,0 +1,262 @@
+\Section{Вычисление несобственных интегралов вида
+\texorpdfstring{\(\int_{-\infty}^{+\infty} R(x)\,dx\)}{int R(x) dx},
+\texorpdfstring{\(\int_{-\infty}^{+\infty} R(x)e^{iax}\,dx\)}{int R(x)e\^{}(iax) dx},
+где \texorpdfstring{\(R(x)\)}{R(x)}~--- рациональная функция, с помощью вычетов. Лемма Жордана}
+
+\begin{lemma}\label{25:lemma_plus}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(f(z)\) регулярна в \(\{z \colon \im{z} \ge 0\}\) за исключением, быть может, конечного
+    числа ИОТ \(z_1, \dots, z_n \in \{z \colon \im{z} > 0\}\);
+\item \(\lim\limits_{R \to + \infty} \int\limits_{C_R^+} f(z) \, dz = 0\), где \(C_R^+ = \{z \colon
+    |z| = R, \im z \ge 0\}\) обходится против часовой стрелки (от \(R\) к \(-R\)).
+\end{enumerate}
+
+Тогда
+\begin{equation}\label{25_eq:lemma_plus}
+    \mathrm{v.p.} \int\limits_{-\infty}^{\infty} f(x) \, dx = 2\pi i\sum\limits_{k = 1}^n
+    \res\limits_{z = z_k} f(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+    Пусть \(R > \max\limits_{k = \overline{1, n}} |z_k|\). Рассмотрим ограниченную ОСПГ \(D = \{z
+    \colon |z| < R, \im z > 0\}\). Применив для неё теорему Коши о вычетах (утверждение
+    \ref{24:th_koshi_residue}), получим:
+    \[
+        \int\limits_{-R}^R f(x) \, dx + \int\limits_{C_R^+} f(z) \, dz = 2\pi i \sum\limits_{k = 1}^n
+        \res\limits_{z = z_k} f(z).
+    \]
+    Переходя к пределу при \(R \to +\infty\), получим равенство \eqref{25_eq:lemma_plus}.
+\end{proof}
+
+\begin{lemma}\label{25:lemma_minus}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(f(z)\) регулярна в \(\{z \colon \im{z} \le 0\}\) за исключением, быть может, конечного
+    числа ИОТ \(z_1, \dots, z_n \in \{z \colon \im{z} < 0\}\);
+\item \(\lim\limits_{R \to + \infty} \int\limits_{C_R^-} f(z) \, dz = 0\), где \(C_R^- = \{z \colon
+    |z| = R, \im z \le 0\}\) обходится по часовой стрелке (от \(R\) к \(-R\)).
+\end{enumerate}
+
+Тогда
+\begin{equation}\label{25_eq:lemma_minus}
+    \mathrm{v.p.} \int\limits_{-\infty}^{\infty} f(x) \, dx = -2\pi i\sum\limits_{k = 1}^n
+    \res\limits_{z = z_k} f(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Доказательство аналогично доказательству леммы \ref{25:lemma_plus}, за исключением того, что граница
+области будет обходиться по часовой стрелке, поэтому в равенстве \eqref{25_eq:lemma_minus}
+возникает минус.
+\end{proof}
+
+\begin{note}
+Если несобственный интеграл \(\int\limits_{-\infty}^{+\infty} f(x) \, dx\) сходится, то в формулах
+\eqref{25_eq:lemma_plus} и \eqref{25_eq:lemma_minus} можно не писать \(\mathrm{v.p.}\).
+\end{note}
+
+\begin{statement}\label{25:int_rational}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(P(z), Q(z)\)~--- многочлены, не имеющие общих корней;
+\item \(Q(z)\) не имеет вещественных корней;
+\item \(\deg{Q(z)} \ge \deg{P(z)} + 2\).
+\end{enumerate}
+
+Тогда
+\begin{equation}
+    \int\limits_{-\infty}^{+\infty} \dfrac{P(x)}{Q(x)} \, dx =
+    \begin{cases}
+    2\pi i \sum\limits_k \res\limits_{z = z_k} \dfrac{P(z)}{Q(z)}, & z_k \text{ --- корни } Q(z)
+    \text{ в верхней полуплоскости}, \\[10pt]
+    -2\pi i \sum\limits_k \res\limits_{z = z_k} \dfrac{P(z)}{Q(z)}, & z_k \text{ --- корни } Q(z)
+    \text{ в нижней полуплоскости}.
+    \end{cases}
+\end{equation}
+\end{statement}
+
+\begin{proof}
+Обозначим \(f(z) = \dfrac{P(z)}{Q(z)}\) и проверим, что к \(f(z)\) применима лемма
+\ref{25:lemma_plus}. Из условий утверждения следует, что \(\exists \lim\limits_{z \to \infty}
+\dfrac{P(z)\cdot z^2}{Q(z)} = A \ne \infty\), а значит, \(\exists \lim\limits_{z \to \infty}
+\left|\dfrac{P(z)\cdot z^2}{Q(z)}\right| = |A|\). Тогда \(\exists R_0 > 0 \colon \forall z \colon
+|z| > R_0 \to \left|\dfrac{P(z)\cdot z^2}{Q(z)}\right| \le |A| + 1\), то есть
+\(\left|\dfrac{P(z)}{Q(z)}\right| \le \dfrac{|A| + 1}{|z^2|}\). Из этого (оценка
+\eqref{11_eq:int_estimate}) следует, что \(\left|\int\limits_{C_R^+}\dfrac{P(z)}{Q(z)} \, dz\right|
+\le \dfrac{|A| + 1}{R^2} \cdot \pi R \to 0\) при \(R \to \infty\). Из оценки
+\(\left|\dfrac{P(x)}{Q(x)}\right| \le \dfrac{|A| + 1}{x^2}\) при \(|x| > R_0\) следует сходимость
+несобственного интеграла, поэтому \(\mathrm{v.p.}\) можно опустить. Вторая формула получается
+аналогично применением леммы \ref{25:lemma_minus}.
+\end{proof}
+
+\begin{lemma}[Жордана]\label{25:lemma_Jordan}
+Пусть:
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[
+    scale=0.8,
+    axis/.style={draw=black, thick, -{Stealth[scale=1.2]}},
+    contour/.style={draw=black, thick}
+]
+
+    % Штриховка под горизонтальной осью (нижняя полуплоскость)
+    \fill[pattern=north east lines, pattern color=black!80] (-3.5, -0.35) rectangle (3.5, 0);
+
+    % Координатные оси
+    \draw[axis] (-3.7, 0) -- (3.8, 0);
+    \draw[axis] (0, -0.8) -- (0, 3.6);
+
+    % Внутренний заштрихованный полукруг (радиус R_0)
+    \filldraw[contour, pattern=north west lines, pattern color=black!80]
+        (1.3, 0) arc (0:180:1.3cm) -- cycle;
+
+    % Внешняя полуокружность C_R^+ (радиус R)
+    \draw[contour] (2.6, 0) arc (0:180:2.6cm);
+
+    % Подписи на чертеже
+    \node[below left] at (-2.6, 0.55) {$-R$};
+    \node[below right] at (1.3, 0.55) {$R_0$};
+    \node[right] at (2.4, 1.3) {$C_R^+$};
+
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.55\textwidth}
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(G = \{z \colon |z| \ge R_0 > 0; \, \im{z} \ge 0\}\);
+\item \(f(z) \in C(\overline{G})\);
+\item \(\max\limits_{z \in C_R^+} |f(z)| = M(R) \to 0\) при \(R \to +\infty\);
+\item \(\alpha > 0\).
+\end{enumerate}
+
+Тогда
+\begin{equation}
+    \int\limits_{C_R^+} f(z)e^{i\alpha z} \, dz \to 0 \text{ при } R \to \infty.
+\end{equation}
+\end{minipage}
+\end{lemma}
+
+\begin{proof}
+Обозначим \(I(R) = \int\limits_{C_R^+} f(z) e^{i \alpha z} \, dz\). По оценке
+\eqref{11_eq:int_estimate} \(|I(R)| = \left|\int\limits_{C_R^+} f(z) e^{i \alpha z} \, dz\right|
+\le \int\limits_{C_R^+} |f(z)| |e^{i \alpha z}| \, |dz| \le M(R) \int\limits_{C_R^+} |e^{i \alpha
+z}| \, |dz|\). Зададим параметризацию \(z = Re^{it}\), \(t \in [0, \pi]\). Тогда, продолжая оценку,
+найдём значение интеграла \(\int\limits_{C_R^+}|e^{i \alpha z}| \, |dz| = \int\limits_0^\pi
+|e^{i \alpha R e^{it}}| \cdot |iRe^{it}| \, dt = R\int\limits_0^\pi |e^{i \alpha R (\cos{t} +
+i \sin{t})}| \, dt = R \int\limits_0^\pi e^{- \alpha R \sin{t}}\,dt\). Для дальнейших оценок
+воспользуемся следующим: функция \(\sin{t}\) симметрична относительно \(\dfrac{\pi}{2}\), а также на
+отрезке \(\left[0, \dfrac{\pi}{2}\right]\) выполняется неравенство \(\sin{t} \ge \dfrac{2}{\pi}t\).
+Получим, что \(R \int\limits_0^\pi e^{- \alpha R \sin{t}}\,dt \le 2R
+\int\limits_0^{\frac{\pi}{2}}e^{-\alpha R \frac{2}{\pi} t} \, dt = \dfrac{\pi}{\alpha}(1 -
+e^{-\alpha R}) < \dfrac{\pi}{\alpha}\). Таким образом, \(|I(R)| \le M(R) \cdot \dfrac{\pi}{\alpha}
+\to 0\) при \(R \to \infty\), а значит, верно и требуемое выражение.
+\end{proof}
+
+\begin{note}\label{25:alt_lemma_Jordan}
+Сформулируем аналогичную лемму для обратной области:
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[
+    scale=0.8,
+    axis/.style={draw=black, thick, -{Stealth[scale=1.2]}},
+    contour/.style={draw=black, thick}
+]
+
+    % Штриховка над горизонтальной осью (верхняя полуплоскость исключена)
+    \fill[pattern=north east lines, pattern color=black!80] (-3.5, 0) rectangle (3.5, 0.35);
+
+    % Координатные оси
+    \draw[axis] (-3.7, 0) -- (3.8, 0);
+    \draw[axis] (0, -3.6) -- (0, 1.6);
+
+    % Внутренний заштрихованный полукруг в нижней полуплоскости (радиус R_0)
+    \filldraw[contour, pattern=north west lines, pattern color=black!80]
+        (1.3, 0) arc (0:-180:1.3cm) -- cycle;
+
+    % Внешняя полуокружность C_R^- (радиус R)
+    \draw[contour] (2.6, 0) arc (0:-180:2.6cm);
+
+    % Подписи на чертеже
+    \node[below left] at (-2.6, 0) {$-R$};
+    \node[below right] at (1.3, 0) {$R_0$};
+    \node[right] at (2.4, -1.3) {$C_R^-$};
+
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.55\textwidth}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(G = \{z \colon |z| \ge R_0 > 0; \, \im{z} \le 0\}\);
+\item \(f(z) \in C(\overline{G})\);
+\item \(\max\limits_{z \in C_R^-} |f(z)| = M(R) \to 0\) при \(R \to +\infty\);
+\item \(\alpha < 0\).
+\end{enumerate}
+
+Тогда
+\begin{equation}
+    \int\limits_{C_R^-} f(z)e^{i\alpha z} \, dz \to 0 \text{ при } R \to \infty.
+\end{equation}
+\end{minipage}
+\end{note}
+
+\begin{statement}\label{25:int_rational_exp}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(P(z), Q(z)\)~--- многочлены, не имеющие общих корней;
+\item \(Q(z)\) не имеет вещественных корней;
+\item \(\deg{Q(z)} > \deg{P(z)}\);
+\item \(\alpha > 0\), \(\beta \in \R\).
+\end{enumerate}
+
+Тогда
+\begin{equation}\label{25_eq:int_f_exp_up}
+    I = \int\limits_{-\infty}^{+\infty} \dfrac{P(x)}{Q(x)} e^{i (\alpha x + \beta)} \, dx = 2 \pi i
+    \sum\limits_k \res\limits_{z = z_k} \dfrac{P(z)}{Q(z)} e^{i (\alpha z + \beta)},
+\end{equation}
+где \(z_k\)~--- нули \(Q(z)\) в верхней полуплоскости.
+\end{statement}
+
+\begin{proof}
+Проверим, что для \(f(z) = \dfrac{P(z)}{Q(z)} e^{i (\alpha z + \beta)}\) справедлива лемма
+\ref{25:lemma_plus}. Докажем, что к \(f(z)\) применима лемма Жордана (лемма \ref{25:lemma_Jordan}).
+Имеем, что \(\exists \lim\limits_{z \to \infty} \dfrac{P(z)\cdot z}{Q(z)} = A \ne \infty\), а
+значит, \(\exists \lim\limits_{z \to \infty} \left|\dfrac{P(z)\cdot z}{Q(z)}\right| = |A|\). Тогда
+\(\exists R_0 > 0 \colon \forall z \colon |z| > R_0 \to \left|\dfrac{P(z)\cdot z}{Q(z)}\right| \le
+|A| + 1\), то есть \(\left|\dfrac{P(z)}{Q(z)}\right| \le \dfrac{|A| + 1}{|z|}\). Теперь оценим
+максимум модуля функции \(\dfrac{P(z)}{Q(z)} e^{i \beta}\): \(\left|\dfrac{P(z)}{Q(z)} e^{i \beta}
+\right| \le \dfrac{|A| + 1}{|z|}\), а значит, и \(\max\limits_{z \in C_R^+} \left|\dfrac{P(z)}{Q(z)}
+e^{i \beta}\right| \le \dfrac{|A| + 1}{R} \to 0\) при \(R \to \infty\). Получили, что для этой
+функции применима лемма Жордана (лемма \ref{25:lemma_Jordan}), а значит, применима и лемма
+\ref{25:lemma_plus}. При этом несобственный интеграл сходится по признаку Дирихле (так как
+\(\dfrac{P(x)}{Q(x)}\) монотонна при достаточно больших \(|x|\) и стремится к \(0\)), поэтому
+\(\mathrm{v.p.}\) можно опустить.
+\end{proof}
+
+\begin{note}
+При \(\alpha < 0\) и \(\beta \in \R\), применяя вариант леммы Жордана для нижней полуплоскости из
+замечания \ref{25:alt_lemma_Jordan} и лемму \ref{25:lemma_minus}, можно получить:
+\begin{equation}\label{25_eq:int_f_exp_down}
+    I = \int\limits_{-\infty}^{+\infty} \dfrac{P(x)}{Q(x)} e^{i (\alpha x + \beta)} \, dx = -2 \pi i
+    \sum\limits_k \res\limits_{z = z_k} \dfrac{P(z)}{Q(z)} e^{i (\alpha z + \beta)},
+\end{equation}
+где \(z_k\)~--- нули \(Q(z)\) в нижней полуплоскости.
+\end{note}
+
+\begin{note}
+Если для \(x \in \R\) верно, что \(\dfrac{P(x)}{Q(x)} \in \R\), то, отделяя в
+\eqref{25_eq:int_f_exp_up} и \eqref{25_eq:int_f_exp_down} вещественную и мнимую части, получим
+побочные результаты:
+\[
+    \re I = \int\limits_{-\infty}^{+\infty} \dfrac{P(x)}{Q(x)} \cos{(\alpha x + \beta)} \, dx,
+\]
+\[
+    \im I = \int\limits_{-\infty}^{+\infty} \dfrac{P(x)}{Q(x)} \sin{(\alpha x + \beta)} \, dx.
+\]
+\end{note}

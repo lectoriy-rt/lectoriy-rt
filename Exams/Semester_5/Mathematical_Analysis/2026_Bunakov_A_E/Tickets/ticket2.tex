@@ -1,0 +1,81 @@
+\Section{Теорема об обратной функции}
+
+\begin{theorem}[МА]\label{29:ma}
+Пусть \(u = u(x, y)\), \(v = v(x, y) \in C^1(G)\), где \(G \subset \R^2\)~--- область. Пусть
+\((x_0, y_0) \in G\) и \(\left. \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix}
+\right|_{(x_0, y_0)} \neq 0\). Обозначим \(u_0 = u(x_0, y_0)\), \(v_0 = v(x_0, y_0)\). Тогда
+существуют \(B_\delta (x_0, y_0)\) и \(B_\epsilon (u_0, v_0)\) такие, что:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(\begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix} \ne 0\) в \(B_\delta (x_0, y_0)\);
+\item \(\forall (\tilde{u}, \tilde{v}) \in B_\epsilon (u_0, v_0)\) система \(\begin{cases} u(x, y) =
+    \tilde{u}, \\ v(x, y) = \tilde{v} \end{cases}\) имеет в \(B_\delta (x_0, y_0)\) единственное
+    решение, то есть в \(B_\epsilon (u_0, v_0)\) задана векторная функция \(x = x(u, v)\),
+    \(y = y(u, v)\);
+\item \(x(u, v), y(u, v) \in C^1(B_\epsilon(u_0, v_0))\).
+\end{enumerate}
+\end{theorem}
+
+\begin{statement}[Теорема об обратной функции, локальный вариант]\label{29:local_inverse_func}
+Пусть:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(G\)~--- область в \(\Co\);
+\item \(f(z)\) регулярна в \(G\);
+\item \(z_0 \in G\colon f'(z_0) \ne 0\), также обозначим \(w_0 = f(z_0)\).
+\end{enumerate}
+Тогда существуют \(B_\delta(z_0)\) и \(B_\epsilon(w_0)\) такие, что:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(f'(z) \ne 0\) в \(B_\delta (z_0)\);
+\item \(\forall \hat{w} \in B_\epsilon(w_0)\) уравнение \(f(z) = \hat{w}\) имеет единственное
+    решение в \(B_\delta(z_0)\), тем самым в \(B_\epsilon(w_0)\) задана функция \(z = z(w)\),
+    обратная к \(f(z)\), то есть \(f(g(w)) \equiv w\) в \(B_\epsilon(w_0)\);
+\item эта \(g(w)\) регулярна в \(B_\epsilon(w_0)\), при этом \(g'(w) = \dfrac{1}{f'(g(w))}\).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+По условию \(f(z) \in C^\infty(G)\) (следствие \ref{16:inf_dif_reg_func}). Пусть \(f(z) = u(x, y) +
+iv(x, y)\), где \(u, v \in C^\infty(G)\), \(z_0 = x_0 + iy_0\), \(w_0 = u_0 + iv_0\). При этом
+согласно утверждению \ref{9:Koshi_Riman} получим, что \(\begin{vmatrix} u_x & u_y \\ v_x & v_y
+\end{vmatrix} = u_x^2 + v_x^2 = |f'(z)|^2 \ne 0\) при подстановке в \(z_0\). Тогда по теореме
+\ref{29:ma} существуют функции \(x = x(u, v)\), \(y = y(u, v)\) в \(B_\epsilon(w_0)\), обратные к
+\(u(x, y)\), \(v(x, y)\). Тогда имеем как минимум непрерывную функцию \(g(w) = x(u, v) + iy(u, v)\).
+Пусть \(\hat{w} \in B_\epsilon(w_0)\). Докажем существование \(g'(\hat{w})\). Рассмотрим
+последовательность Гейне \(w_n\) (\(w_n \to \hat{w}, w_n \ne \hat{w}\)). Пусть \(\hat{z} =
+g(\hat{w})\), \(z_n = g(w_n)\). В силу непрерывности \(g(w)\) имеем \(z_n \to \hat{z}\), в силу
+взаимной однозначности области значений \(g(w)\) и \(B_\epsilon(w_0)\) имеем \(z_n \ne \hat{z}\),
+а по пункту 1 \(f'(\hat{z}) \ne 0\), так как \(\hat{z} \in B_\delta(z_0)\). Получаем:
+\[
+    \lim\limits_{n \to \infty} \dfrac{g(w_n) - g(\hat{w})}{w_n - \hat{w}}
+    = \lim\limits_{n \to \infty} \dfrac{z_n - \hat{z}}{w_n - \hat{w}}
+    = \dfrac{1}{\lim\limits_{n \to \infty} \frac{w_n - \hat{w}}{z_n - \hat{z}}}
+    = \dfrac{1}{\lim\limits_{n \to \infty} \frac{f(z_n) - f(\hat{z})}{z_n - \hat{z}}}
+    = \dfrac{1}{f'(\hat{z})} = \dfrac{1}{f'(g(\hat{w}))}. \qedhere
+\]
+\end{proof}
+
+\begin{statement}[Теорема об обратной функции, глобальный вариант]\label{30:global_inverse_func}
+Пусть \(f(z)\) регулярна и однолистна (определение \ref{30:def_univalent}) в области \(D\). Тогда:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(G = f(D)\)~--- область;
+\item \(f'(z) \ne 0 \) для любого \(z \in D\);
+\item обратная функция \(z = g(w)\) регулярна в \(G\) и \(g'(w) = \dfrac{1}{f'(g(w))}\).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item Вытекает из принципа сохранения области (утверждение \ref{30:domain_preservation}), так как
+    \(f(z) \ne \mathrm{const}\) вследствие однолистности.
+\item От противного: пусть \(\exists z_0 \in D\colon f'(z_0) = 0\). Тогда \(\exists n \ge 2\colon
+    f^{(k)}(z_0) = 0,\, \forall k \in \overline{1, n-1}, \, f^{(n)}(z_0) \ne 0\) (иначе
+    \(f^{(k)}(z_0) = 0\) для всех \(k \ge 1\), откуда по следствию \ref{18:reg_power_series} и
+    теореме единственности (утверждение \ref{20:uniqueness}) \(f(z) \equiv f(z_0)\) в \(D\), что
+    противоречит однолистности). По теореме о локальной структуре отображения (утверждение
+    \ref{30:local_structure}) \(\exists B_\epsilon(w_0) \subset f(D)\colon w_0 = f(z_0)\) и
+    \(\exists B_\delta(z_0) \subset D\colon \forall w \in \mathring{B}_\epsilon(w_0)\) уравнение
+    \(f(z) = w\) имеет \(n \ge 2\) решений. Получаем противоречие с однолистностью.
+\item По локальному варианту теоремы об обратной функции (утверждение \ref{29:local_inverse_func})
+    функция \(g(w)\) регулярна в окрестности любой точки \(w_0 \in G\). Так как \(w_0\)~---
+    произвольная точка, то \(g(w)\) регулярна в \(G\) и \(g'(w_0) = \dfrac{1}{f'(g(w_0))}\).
+\end{enumerate}
+\end{proof}

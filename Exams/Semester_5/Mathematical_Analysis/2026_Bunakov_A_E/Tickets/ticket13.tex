@@ -1,0 +1,288 @@
+\Section{Теорема Коши о вычетах для области с простой границей. Вычисление вычетов}
+
+\begin{definition}\label{24:def_res_finite}
+Пусть \(z_0 \ne \infty\)~--- ИОТ \(f(z)\). \textit{Вычетом функции \(f(z)\) в точке \(z_0\)}
+назовём число \(\res\limits_{z_0} f(z) = c_{-1}\)~--- коэффициент ряда Лорана функции \(f(z)\) в
+\(\mathring{B}(z_0)\) (утверждение \ref{22:laurent_expansion}).
+\end{definition}
+
+\begin{statement}\label{24:int_res_finite}
+Пусть \(f(z)\) регулярна в \(\mathring{B}_R(z_0)\) и \(\rho \in (0, R)\). Тогда
+\(\int\limits_{|z - z_0| = \rho} f(z) \, dz = 2 \pi i \res\limits_{z_0} f(z)\).
+\end{statement}
+
+\begin{proof}
+В \(\mathring{B}_R(z_0)\) имеем разложение \(f(z) = \sum\limits_{n = - \infty}^{+ \infty} c_n
+(z - z_0)^n\) (утверждение \ref{22:laurent_expansion}). Так как на окружности \(|z - z_0| \hm=
+\rho\) ряд сходится равномерно, то, интегрируя почленно (утверждение \ref{11:int_term_by_term}),
+имеем следующее: \(\int\limits_{|z - z_0| = \rho} f(z) \, dz \hm= \sum\limits_{n = - \infty}^{+
+\infty} c_n \int\limits_{|z - z_0| = \rho} (z - z_0)^n \, dz = c_{-1} \cdot 2 \pi i = 2 \pi i
+\res\limits_{z_0} f(z)\).
+\end{proof}
+
+\begin{note}\label{24:note_res_reg}
+Если \(z_0 \ne \infty\) и \(f(z)\) регулярна или \(z_0\)~--- её УОТ (следствие
+\ref{23:criterion_removable_point}), то \(\res\limits_{z_0} f(z) = 0\).
+\end{note}
+
+\begin{definition}\label{24:def_res_inf}
+Пусть \(z_0 = \infty\)~--- ИОТ \(f(z)\). Тогда \textit{вычетом на бесконечности} назовём число
+\(\res\limits_{\infty} f(z) = -c_{-1}\), где \(c_{-1}\) берётся из разложения \(f(z)\) в ряд Лорана
+\(\sum\limits_{n = - \infty}^{+ \infty} c_n z^n\) в \(\mathring{B}_R(\infty)\).
+\end{definition}
+
+\begin{note}
+Если \(z_0 = \infty\)~--- УОТ, то вполне может быть, что \(\res\limits_{\infty} f(z) \ne 0\).
+\end{note}
+
+\begin{example}
+\(f(z) = \dfrac{1}{z}\). \(z_0 = \infty\)~--- УОТ, \(\res\limits_{\infty} f(z) = -1\).
+\end{example}
+
+\begin{statement}\label{24:int_res_inf}
+Пусть \(f(z)\) регулярна в \(\mathring{B}_R(\infty)\) и \(R < \rho < + \infty\). Тогда
+\begin{equation}
+    \int\limits_{|z| = \rho} f(z) \, dz = - 2 \pi i \res\limits_{\infty} f(z).
+\end{equation}
+\end{statement}
+
+Рассмотрим вычисление вычета в полюсе \(z_0 \ne \infty\).
+
+\begin{statement}\label{24:res_pole_m}
+Пусть \(z_0 \ne \infty\)~--- полюс порядка меньше или равного \(m\) для \(f\). Тогда
+\begin{equation}
+    \res\limits_{z_0} f(z) = \dfrac{1}{(m-1)!} \lim\limits_{z \to z_0} [(z - z_0)^m f(z)]^{(m - 1)}.
+\end{equation}
+\end{statement}
+
+\begin{proof}
+\(f(z) = \dfrac{c_{-m}}{(z - z_0)^m} + \dots + \dfrac{c_{-1}}{z - z_0} + \dots\). При этом здесь
+\(c_{-m}\) не обязательно не равно нулю. Тогда \(f(z) (z - z_0)^m = c_{-m} + c_{-m + 1} (z - z_0)
++ \dots + c_{-1} (z - z_0)^{m - 1} + c_0 (z - z_0)^m + \dots\). Ряд в правой части сходится и в
+полной окрестности (теорема \ref{13:abel}). Его сумма \(g(z)\) регулярна в \(B_R(z_0)\). Тогда
+\(f(z)(z - z_0)^m \equiv g(z)\) на \(\mathring{B}_R(z_0)\). Дифференцируя это выражение \((m - 1)\)
+раз в \(\mathring{B}_R(z_0)\) (утверждение \ref{13:power_series_diff}), имеем, что \([(z - z_0)^m
+f(z)]^{(m - 1)} \equiv c_{-1} (m-1)! + m! c_0 (z - z_0) + \dots\). Тогда \(\lim\limits_{z \to z_0}
+[(z - z_0)^m f(z)]^{(m - 1)} \hm= c_{-1} (m-1)!\).
+\end{proof}
+
+\begin{note}\label{24:res_pole_1}
+Для \(m = 1\) формула утверждения \ref{24:res_pole_m} упрощается до:
+\begin{equation}\label{eq_24:residue_for_p1p}
+    \res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0) f(z).
+\end{equation}
+\end{note}
+
+\begin{statement}\label{24:res_quotient}
+Пусть \(f(z) = \dfrac{g(z)}{h(z)}\), где \(g, h\) регулярны в \(z_0\) и \(h\) имеет в \(z_0\) нуль
+первого порядка. Тогда \(\res\limits_{z_0} f(z) = \dfrac{g(z_0)}{h'(z_0)}\).
+\end{statement}
+
+\begin{proof}
+Так как \(z_0\)~--- нуль первого порядка функции \(h\), то \(h(z_0) = 0\) и \(h'(z_0) \ne 0\). Из
+\eqref{eq_24:residue_for_p1p} \(\res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0)
+\dfrac{g(z)}{h(z)} = \lim\limits_{z \to z_0} \dfrac{g(z)}{\frac{h(z) - h(z_0)}{z - z_0}} =
+\dfrac{g(z_0)}{h'(z_0)}\).
+\end{proof}
+
+\begin{statement}[Теорема Коши о вычетах]\label{24:th_koshi_residue}
+Пусть \(G\)~--- ОСПГ и \(f(z)\) регулярна в \(\overline{G}\) за исключением конечного числа ИОТ
+\(z_1, \dots, z_n \in G\). Тогда:
+\begin{equation}\label{24_eq:th_koshi_residue}
+    \int\limits_{\partial G} f(z) \, dz = 2 \pi i \sum\limits_{k = 1}^n \res\limits_{z_k} f(z).
+\end{equation}
+\end{statement}
+
+\begin{proof}
+Рассмотрим несколько случаев:
+\begin{enumerate}[wide=20pt, label=\roman*., itemsep=0ex]
+\item Пусть \(G\)~--- ограниченная ОСПГ.
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9, >=latex]
+    % Внешняя граница области G
+    \draw[thick] plot [smooth cycle, tension=0.7] coordinates {
+        (0.5, 0.5) (1, 3.5) (3, 4.2) (5.5, 3.8)
+        (5.8, 1.2) (4.5, -0.3) (2, -0.6) (0.2, -0.2)
+    };
+    % Обозначение области
+    \node at (6.2, 1.5) {\Large $G$};
+
+    % Заштрихованная область 1 (справа)
+    \draw[thick, pattern=vertical lines, pattern color=black!70]
+        plot [smooth cycle, tension=0.6] coordinates {
+            (4.2, 3) (4.6, 2.5) (4.8, 1.8) (4.2, 1.1) (3.9, 1.8) (4.1, 2.3)
+        };
+
+    % Заштрихованная область 2 (слева внизу)
+    \draw[thick, pattern=vertical lines, pattern color=black!70]
+        plot [smooth cycle, tension=0.7] coordinates {
+            (1.8, 1.3) (2.5, 1.3) (2.5, 0.6) (1.8, 0.7)
+        };
+
+    % Окрестность точки z_1 (сверху)
+    \def\zOne{(2.6, 3.2)}
+    \def\rOne{0.75}
+    \draw[thick] \zOne circle (\rOne);
+    \fill \zOne circle (1.5pt) node[right=1pt] {$z_1$};
+    \draw[->] \zOne -- ++(140:\rOne) node[midway, above] {\scriptsize $R_1$};
+
+    % Окрестность точки z_2 (снизу справа)
+    \def\zTwo{(3.5, 0.2)}
+    \def\rTwo{0.5}
+    \draw[thick] \zTwo circle (\rTwo);
+    \fill \zTwo circle (1.5pt) node[right=1pt] {$z_2$};
+    \draw[->] \zTwo -- ++(120:\rTwo) node[midway, left] {\scriptsize $R_2$};
+
+    % Окрестность точки z_n (снизу слева)
+    \def\zN{(1.0, -0.2)}
+    \def\rN{0.2}
+    \draw[thick] \zN circle (\rN);
+    \fill \zN circle (1.5pt) node[right=1pt] {$z_n$};
+    \draw[->] \zN -- ++(130:\rN) node[midway, left] {\scriptsize $R_n$};
+
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+    Выберем \(R_1, \dots, R_n\) так, чтобы \(\overline{B_{R_1}(z_1)}, \dots,
+    \overline{B_{R_n}(z_n)} \subset G\) и попарно не пересекались. Рассмотрим область \(D = G
+    \setminus (\bigcup\limits_{k = 1}^n \overline{B_{R_k}(z_k)})\). По интегральной теореме Коши для
+    ограниченной ОСПГ (утверждение \ref{17:int_koshi_ogr_ospg}) \(0 = \int\limits_{\partial D} f(z)
+    \, dz = \int\limits_{\partial G} f(z) \, dz - \sum\limits_{k = 1}^n \int\limits_{|z - z_k| =
+    R_k} f(z) \, dz\), откуда по утверждению \ref{24:int_res_finite} \(\int\limits_{\partial G} f(z)
+    \, dz = \sum\limits_{k = 1}^n \int\limits_{|z - z_k| = R_k} f(z) \, dz = 2 \pi i \sum\limits_{k
+    = 1}^n \res\limits_{z_k} f(z)\). Тогда выполняется \eqref{24_eq:th_koshi_residue}.
+\end{minipage}
+
+\item Пусть \(G\)~--- неограниченная ОСПГ. Тогда \(\partial G = \gamma_1 \cup \dots \cup \gamma_m\),
+    \(f\) регулярна в \(\overline{G}\) за исключением конечного числа точек \(z_1, \dots,
+    z_{n-1}, z_n = \infty\).
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[
+    scale=0.75,
+    hole/.style={
+        draw=black,
+        thick,
+        pattern=north east lines,
+        pattern color=black!80
+    },
+    % Стиль для внешнего контура C_R со стрелкой направления
+    contour/.style={
+        draw=blue!50!black,
+        dashed,
+        dash pattern=on 5pt off 5pt,
+        thick,
+        postaction={decorate},
+        decoration={
+            markings,
+            mark=at position 0.02 with {\arrow{Stealth[scale=1.2]}}
+        }
+    }
+]
+
+    % Внешний пунктирный контур C_R с направлением обхода против часовой стрелки
+    \draw[contour] (0,0) circle (2.9cm);
+    \node[blue!50!black, right] at (3.5, -0.3) {$C_R$};
+
+    % Три заштрихованные области (особенности/вырезы)
+    \draw[hole] plot [smooth cycle, tension=0.7] coordinates {
+        (-2.1, 1.3) (-1.8, 1.8) (-1.1, 1.8) (-0.8, 1.4) (-1.3, 1.1) (-1.9, 1.1)
+    };
+    \draw[hole] plot [smooth cycle, tension=0.7] coordinates {
+        (1.0, 1.2) (1.2, 1.6) (1.6, 1.5) (1.7, 1.1) (1.3, 0.9) (1.0, 1.0)
+    };
+    \draw[hole] plot [smooth cycle, tension=0.7] coordinates {
+        (-0.5, -0.2) (-0.3, 0.3) (0.2, 0.2) (0.2, -0.4) (-0.2, -0.5) (-0.5, -0.4)
+    };
+
+    % Отмеченные точки z_1, z_2, ..., z_n (звёздочки)
+    \node at (-1.9, 0.1) {$\ast$};
+    \node[right] at (-1.8, 0.05) {$z_1$};
+
+    \node at (1.1, -0.3) {$\ast$};
+    \node[right] at (1.2, -0.25) {$z_2$};
+
+    \node at (0.0, -1.7) {$\ast$};
+    \node[right] at (0.1, -1.7) {$z_{n-1}$};
+
+    % Точка на бесконечности снаружи контура
+    \node at (3.2, 2.7) {$\ast$};
+    \node[right] at (3.3, 2.7) {$z_n = \infty$};
+
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+    Выберем \(R > 0\) достаточно большим так, чтобы \(\partial G\) и все точки \(z_1, \dots,
+    z_{n-1}\) лежали в круге \(|z| < R\), и рассмотрим вспомогательную ОСПГ \(D = G \cap \{|z| <
+    R\}\). По предыдущему пункту для области \(D\) имеем \(\int\limits_{\partial G} f \, dz +
+    \int\limits_{C_R} f \, dz = 2 \pi i \sum\limits_{k = 1}^{n-1} \res\limits_{z = z_k} f(z)\).
+    Также по утверждению \ref{24:int_res_inf} справедливо выражение \(\int\limits_{C_R} f \, dz =
+    - 2 \pi i \res\limits_{z = \infty} f(z)\). Таким образом, получаем требуемую формулу.
+\end{minipage}
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}\label{24:sum_res_zero}
+Пусть \(f\) регулярна в \(\oCo\) за исключением конечного числа ИОТ, а именно \(z_1, \dots,
+z_{n-1}, z_n = \infty\). Тогда \(\sum\limits_{k = 1}^n \res\limits_{z = z_k} f = 0\).
+\end{corollary}
+
+\begin{proof}
+    Рассмотрим две области \(G = \{|z| < R\}\) и \(G_1 = \{|z| > R\}\), где \(R > \max\limits_{k =
+    \overline{1, n-1}} |z_k|\):
+
+\noindent
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[
+    scale=0.72,
+    axis/.style={draw=black, thick, -{Stealth[scale=1.2]}},
+    circle_style/.style={draw=black, thick}
+]
+
+    % Координатные оси
+    \draw[axis] (-3.2, 0) -- (3.3, 0);
+    \draw[axis] (0, -3.2) -- (0, 3.3);
+
+    % Окружность с центром в начале координат
+    \draw[circle_style] (0,0) circle (2.2cm);
+
+    % Отмеченные точки внутри круга
+    \node at (-0.85, 1.05) {$\ast$};
+    \node[right] at (-0.8, 1.05) {$z_1$};
+
+    \node at (0.7, 1.05) {$\ast$};
+    \node[below] at (0.75, 1.0) {$z_2$};
+
+    \node at (-0.7, -1.05) {$\ast$};
+    \node[below] at (-0.65, -1.1) {$z_{n-1}$};
+
+    % Подписи областей G (внутри) и G_1 (снаружи)
+    \node at (1.35, -1.0) {$G$};
+    \node at (2.7, -1.3) {$G_1$};
+
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.52\textwidth}
+    Применяя теорему Коши о вычетах (утверждение \ref{24:th_koshi_residue}) к этим областям, получим:
+    \[
+        \ointctrclockwise\limits_{C_R} f(z) \, dz = 2 \pi i \sum\limits_{k = 1}^{n-1}
+        \res\limits_{z = z_k} f(z),
+    \]
+    \[
+        \ointclockwise\limits_{C_R} f(z) \, dz = 2 \pi i \res\limits_{z = \infty} f(z).
+    \]
+
+    Складывая выражения и учитывая, что \(\ointctrclockwise\limits_{C_R} f(z) \, dz +
+    \ointclockwise\limits_{C_R} f(z) \, dz = 0\), получим \(\sum\limits_{k = 1}^n \res\limits_{z =
+    z_k} f = 0\).
+\end{minipage}
+\end{proof}

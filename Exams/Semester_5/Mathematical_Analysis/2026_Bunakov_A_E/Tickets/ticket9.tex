@@ -1,0 +1,132 @@
+\Section{Локально равномерная сходимость функциональных последовательностей и рядов. Теоремы
+Вейерштрасса}
+
+Пусть есть множество \(E \subset \Co\) и на \(E\) заданы \(f_n(z)\). Если каждая \(f_n \colon E
+\to \Co\), то последовательность \(\{f_n\}\) будем называть \textit{функциональной}.
+
+\begin{definition}\label{10:def_unif_conv}
+    Последовательность \(\{f_n\}\) \textit{сходится равномерно} к некоторой функции \(f\) на \(E\),
+    если \(\forall \epsilon \hm> 0 \, \exists N \in \N \colon \forall n \ge N \ \& \ \forall z \in E
+    \colon |f_n(z) - f(z)| < \epsilon\). Обозначается как
+    \(f_n \mathrel{\mathop{\rightrightarrows}\limits_{E}} f\).
+\end{definition}
+
+\begin{definition}\label{10:def_func_series}
+    Сумму вида \(S(z) = \sum\limits_{n = 0}^{\infty} f_n\) будем называть \textit{функциональным
+    рядом}. Ряд \textit{сходится равномерно}, если равномерно сходятся его частичные суммы.
+\end{definition}
+
+\begin{statement}\label{10:unif_cont}
+    Пусть \(\forall n \in \N \colon f_n(z) \in C(E)\) и \(f_n
+    \mathrel{\mathop{\rightrightarrows}\limits_{E}} f\). Тогда \(f(z) \in C(E)\).
+\end{statement}
+
+\begin{statement}[Признак Вейерштрасса равномерной сходимости функциональных рядов]%
+    \label{10:weierstrass_m_test}
+    Пусть \(\forall n \ge N \ \& \ \forall z \in E \colon |f_n(z)| < a_n\) и ряд
+    \(\sum\limits_{n = 0}^{\infty} a_n\) сходится. Тогда функциональный ряд
+    \(\sum\limits_{n = 0}^{\infty} f_n(z)\) сходится равномерно на множестве \(E\).
+\end{statement}
+
+\begin{definition}\label{21:def_lrc}
+    Пусть последовательность функций \(\{f_n(z)\}\) определена в области \(G \subset \Co\). Говорим,
+    что \(f_n(z)\) стремится к \(f(z)\) \textit{локально равномерно (ЛР)} в \(G\), если для любого
+    компакта \(D \subset G\) верно \(f_n \mathrel{\mathop{\rightrightarrows}\limits_{D}} f\). Ряд
+    \(\sum\limits_{n=0}^\infty f_n(z)\) \textit{сходится к \(S(z)\) локально равномерно} в \(G\),
+    если к \(S(z)\) сходится локально равномерно последовательность его частичных сумм.
+\end{definition}
+
+\begin{example}
+    \(\sum\limits_{n = 0}^\infty z^n\) сходится в \(|z| < 1\) локально равномерно, но не равномерно.
+    Последнее следует из того, что даже на действительной оси этот ряд не сходится равномерно на
+    \((-1; 1)\).
+\end{example}
+
+\begin{note}\label{21:power_series_lrc}
+    Если ряд \(\sum\limits_{n = 0}^\infty c_n(z-z_0)^n\) сходится в \(|z-z_0| < R\), то эта
+    сходимость локально равномерна.
+\end{note}
+
+\begin{proof}
+    (Доказательство данного утверждения было дано как упражнение.) Пусть \(D \hm\subset B_R(z_0)\)
+    ~--- произвольный компакт. Так как \(D\) замкнут и ограничен, а функция расстояния \(|z - z_0|\)
+    непрерывна на \(D\), по теореме Вейерштрасса достигается максимум:
+    \[
+        r = \max\limits_{z \in D} |z - z_0|.
+    \]
+    Так как \(D \subset B_R(z_0)\), для всех \(z \in D\) выполнено \(|z - z_0| < R\), откуда
+    \(r < R\). Зафиксируем точку \(z_1 = z_0 + \rho\), выбрав \(\rho\) так, что \(r < \rho < R\).
+    Так как \(|z_1 - z_0| = \rho < R\), числовой ряд \(\sum\limits_{n=0}^\infty c_n (z_1 - z_0)^n\)
+    сходится.
+
+    Тогда по теореме Абеля (теорема \ref{13:abel}) степенной ряд сходится равномерно в замкнутом
+    круге \(\overline{B}_r(z_0) = \{z \in \Co \colon |z - z_0| \le r\}\). Поскольку \(D \subset
+    \overline{B}_r(z_0)\), ряд сходится равномерно и на компакте \(D\). В силу произвольности выбора
+    компакта \(D\) сходимость в \(|z - z_0| < R\) локально равномерна.
+\end{proof}
+
+\begin{statement}[Первая теорема Вейерштрасса]\label{21:1_th_veiershtrassa}
+    Пусть \(f_n(z)\) регулярны в области \(G\) и на ней \(f_n(z)\) стремится к \(f(z)\) локально
+    равномерно. Тогда \(f(z)\) регулярна в \(G\).
+\end{statement}
+
+\begin{proof}
+    Зафиксируем произвольный открытый круг \(K \subset G\). Пусть \(\gamma \subset K\)~---
+    произвольный КНД контур. По интегральной теореме Коши для односвязной области \(K\) (теорема
+    \ref{17:cauchy_simply_connected}) для любого \(n\) верно \(\int\limits_\gamma f_n(z) dz = 0\).
+    Так как \(\gamma\)~--- компакт, то по условию \(f_n \mathrel{\mathop{\rightrightarrows}
+    \limits_{\gamma}} f\), а значит, по утверждению \ref{11:int_limit_seq} \(\int\limits_\gamma
+    f(z) dz = \lim\limits_{n \rightarrow \infty} \int\limits_\gamma f_n(z) dz =
+    \lim\limits_{n \rightarrow \infty} 0 = 0\). Тогда по теореме Мореры (следствие \ref{16:morera})
+    \(f(z)\) регулярна в \(K\) в силу произвольности \(\gamma\). Так как \(K\)~--- произвольный, то
+    \(f\) регулярна в \(G\).
+\end{proof}
+
+\begin{statement}[Вторая теорема Вейерштрасса]\label{21:2_th_veiershtrassa}
+    В условиях утверждения \ref{21:1_th_veiershtrassa} для любого натурального \(m\) верно, что
+    \(f_n^{(m)}\) стремится к \(f^{(m)}\) локально равномерно на \(G\).
+\end{statement}
+
+\begin{proof}
+    По первой теореме Вейерштрасса (утверждение \ref{21:1_th_veiershtrassa}) функция \(f\) регулярна
+    в \(G\). Зафиксируем \(m \in \N, \epsilon > 0, z_0 \in G, R > 0 \colon \overline{B_R(z_0)}
+    \subset G\). По интегральным формулам Коши для производных (утверждение \ref{18:int_formula})
+    для любого \(z\) из \(B_R(z_0)\) выполняется:
+    \[
+        f_n^{(m)}(z) = \dfrac{m!}{2 \pi i} \int\limits_{|\zeta - z_0| = R} \dfrac{f_n(\zeta) d\zeta}
+        {(\zeta - z)^{m+1}},
+    \]
+    \[
+        f^{(m)}(z) = \dfrac{m!}{2 \pi i} \int\limits_{|\zeta - z_0| = R} \dfrac{f(\zeta) d\zeta}
+        {(\zeta - z)^{m+1}}.
+    \]
+
+    Зафиксируем \(R_1 \in (0, R)\). Тогда для \(z \in B_{R_1}(z_0)\) и \(|\zeta - z_0| = R\)
+    выполнено \(|\zeta - z| \ge R - R_1\), откуда (оценка \eqref{11_eq:int_estimate}) имеем
+    \(|f_n^{(m)}(z) - f^{(m)}(z)| \hm= \left|\dfrac{m!}{2 \pi i} \int\limits_{|\zeta - z_0| = R}
+    \dfrac{(f_n(\zeta) - f(\zeta)) d\zeta}{(\zeta - z)^{m+1}}\right| \le \dfrac{m!}{2\pi}
+    \max\limits_{|\zeta - z_0| = R} |f_n (\zeta) - f(\zeta)| \dfrac{2\pi R}{(R-R_1)^{m+1}} \le
+    \dfrac{m! \cdot R}{(R-R_1)^{m+1}} \cdot \epsilon\) при всех достаточно больших \(n\), так как
+    \(f_n(\zeta) \mathrel{\mathop{\rightrightarrows}\limits_{|\zeta - z_0| = R}} f(\zeta)\). Итак,
+    \(f_n^{(m)} \mathrel{\mathop{\rightrightarrows}\limits_{B_{R_1}(z_0)}} f^{(m)}\). Это
+    доказывает, что \(\forall z_0 \in G \, \exists B_{R_1}(z_0)\colon f_n^{(m)}
+    \mathrel{\mathop{\rightrightarrows}\limits_{B_{R_1}(z_0)}} f^{(m)}\).
+
+    Пусть \(D \subset G\)~--- произвольный компакт. Для любого \(z\) из \(D\) найдём \(B(z)\), на
+    которой \(f_n^{(m)} \mathrel{\mathop{\rightrightarrows}\limits_{B(z)}} f^{(m)}\). Тогда все в
+    совокупности \(B(z)\)~--- открытое покрытие \(D\). По лемме Гейне--Бореля из этого покрытия
+    можно выбрать конечное подпокрытие \(D \subset B(z_1) \cup B(z_2) \hm\cup \dots \cup B(z_N)\).
+    Так как \(f_n^{(m)} \mathrel{\mathop{\rightrightarrows}\limits_{B(z_i)}} f^{(m)}\) для любого
+    \(i \le N\), то и на их объединении сходимость равномерна, а значит, и на \(D\) она равномерна.
+    В силу произвольности \(D\) утверждение доказано.
+\end{proof}
+
+\begin{note}[Формулировки первой и второй теорем Вейерштрасса для рядов]\label{21:weierstrass_series}
+    Если ряд регулярных в области \(G\) функций \(f_n(z)\) сходится локально равномерно в \(G\) к
+    \(S(z)\), то:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item \(S(z)\) регулярна в \(G\);
+        \item для любого \(m \in \N\) ряд \(\sum\limits_{n = 0}^\infty f_n^{(m)}(z)\) сходится к
+        \(S^{(m)}(z)\) локально равномерно в \(G\).
+    \end{enumerate}
+\end{note}

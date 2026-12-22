@@ -1,218 +1,225 @@
 \begin{proof}
 Пусть в \(\mathring{B}_R(z_0)\colon \, f(z) = \sum\limits_{n = 0}^{+\infty} c_n (z-z_0)^n\), то
-есть главная часть в разложении в ряд Лорана отсутствует. В силу теоремы Абеля, если ряд
-сходится в \(\mathring{B}_R(z_0)\), то он сходится и в \(B_R(z_0)\). Его сумма непрерывна в
-\(B_R(z_0)\), а значит \(\lim\limits_{z \to z_0} \sum\limits_{n = 0}^{+\infty} c_n (z-z_0)^n =
-c_0\), а значит \(z_0\)~--- УОТ.
+есть главная часть в разложении в ряд Лорана отсутствует. В силу теоремы Абеля (теорема
+\ref{13:abel}), если ряд сходится в \(\mathring{B}_R(z_0)\), то он сходится и в \(B_R(z_0)\). Его
+сумма непрерывна в \(B_R(z_0)\), а значит, \(\lim\limits_{z \to z_0} \sum\limits_{n = 0}^{+\infty}
+c_n (z-z_0)^n = c_0\), откуда \(z_0\)~--- УОТ.
 \end{proof}
 
-\begin{corollary} \label{23:criterion_removable_point}
+\begin{corollary}\label{23:criterion_removable_point}
 Из утверждений \ref{23:principal_part_of_bounded_reg_func} и
 \ref{23:sufficient_cond_of_removable_point} следует, что:
 \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
-\item \(z_0\)~--- УОТ тогда и только когда главная часть разложения в ряд Лорана
+\item \(z_0\)~--- УОТ тогда и только тогда, когда главная часть разложения в ряд Лорана
     отсутствует;
-\item Если \(f(z)\) ограничена в \(\mathring{B}_R(z_0)\), то \(z_0\)~--- УОТ.
+\item если \(f(z)\) ограничена в \(\mathring{B}_R(z_0)\), то \(z_0\)~--- УОТ.
 \end{enumerate}
 \end{corollary}
 
-\begin{statement}
+\begin{statement}\label{23:pole_finite_part}
 Если \(z_0 \ne \infty\)~--- полюс, то главная часть ряда Лорана функции \(f(z)\) в \(\mathring{B}
 _R(z_0)\) содержит конечное (ненулевое) число слагаемых.
 \end{statement}
 
 \begin{proof}
 Пусть \(z_0 \ne \infty\)~--- полюс. Тогда \(\exists \mathring{B}_R(z_0) \colon \, \forall z \in
-\mathring{B}_R(z_0) \rightarrow |f(z)| < 1\). Обозначим через \(g(z) = \dfrac{1}{f(z)}\). В
-\(\mathring{B}_R(z_0)\) имеем \(|g(z)| < 1\), а значит по утверждениям
+\mathring{B}_R(z_0) \rightarrow |f(z)| > 1\). Обозначим \(g(z) = \dfrac{1}{f(z)}\). В
+\(\mathring{B}_R(z_0)\) имеем \(|g(z)| < 1\), а значит, по утверждениям
 \ref{23:principal_part_of_bounded_reg_func} и \ref{23:sufficient_cond_of_removable_point} \(z_0\)
-~--- УОТ \(g(z)\), а значит главная часть разложения \(g(z)\) отсутствует, то есть \(g(z) =
-\sum\limits_{n = 0}^{+\infty} c_n (z\hm-z_0)^n\) в \(\mathring{B}_R(z_0)\). Но по теореме Абеля ряд в
-правой части выражения сходится и в полной окрестности \(B_R(z_0)\) к некоторой регулярной функции
-\(\hat{g}(z)\colon \, \hat{g}(z) \equiv g(z)\) в \(\mathring{B}_R(z_0)\). Имеем
-\(\lim\limits_{z \to z_0} \hat{g}(z) = \lim\limits_{z \to z_0} g(z) = 0\), то есть \(c_0 = 0\).
-\(\hat{g}(z) \ne 0\) в \(\mathring{B}_R(z_0)\), то есть \(z = z_0\)~--- нуль конечного порядка
-\(n\). Итак \(\exists m \in \N\), такое что в \(B_R(z_0)\) \(\hat{g}(z) = (z-z_0)^m\cdot[c_m +
-c_{m+1} (z - z_0) + \dots]\). Ряд в квадратных скобках также сходится в \(B_R(z_0)\) и его сумма~---
-регулярная функция \(h(z)\) в \(B_R(z_0)\). \(h(z_0) = c_m \ne 0\), а значит \(w = \dfrac{1}{h(z)}\)
-~--- регулярная в \(B_R(z_0)\). \(f(z) = \dfrac{w(z)}{(z-z_0)^m} \hm= \dfrac{a_0 + a_1 (z - z_0) +
-\dots}{(z-z_0)^n} = \dfrac{a_0}{(z-z_0)^m} + \dots + a_m + \dots\).
+~--- УОТ \(g(z)\), откуда главная часть разложения \(g(z)\) отсутствует, то есть \(g(z) =
+\sum\limits_{n = 0}^{+\infty} c_n (z\hm-z_0)^n\) в \(\mathring{B}_R(z_0)\). Но по теореме Абеля
+(теорема \ref{13:abel}) ряд в правой части выражения сходится и в полной окрестности \(B_R(z_0)\) к
+некоторой регулярной функции \(\hat{g}(z)\colon \, \hat{g}(z) \equiv g(z)\) в
+\(\mathring{B}_R(z_0)\). Имеем \(\lim\limits_{z \to z_0} \hat{g}(z) = \lim\limits_{z \to z_0} g(z)
+= 0\), то есть \(c_0 = 0\). \(\hat{g}(z) \ne 0\) в \(\mathring{B}_R(z_0)\), то есть \(z = z_0\)~---
+нуль конечного порядка \(m\). Итак, \(\exists m \in \N\) такое, что в \(B_R(z_0)\) \(\hat{g}(z) =
+(z-z_0)^m\cdot[c_m + c_{m+1} (z - z_0) + \dots]\). Ряд в квадратных скобках также сходится в
+\(B_R(z_0)\), и его сумма~--- регулярная функция \(h(z)\) в \(B_R(z_0)\). Так как \(h(z_0) = c_m
+\ne 0\), существует \(B_{R_1}(z_0) \subset B_R(z_0)\), в которой \(h(z) \ne 0\) и \(w(z) =
+\dfrac{1}{h(z)}\)~--- регулярная функция. Тогда в \(\mathring{B}_{R_1}(z_0)\) имеем \(f(z) =
+\dfrac{w(z)}{(z-z_0)^m} \hm= \dfrac{a_0 + a_1 (z - z_0) + \dots}{(z-z_0)^m} =
+\dfrac{a_0}{(z-z_0)^m} + \dots + a_m + \dots\), причём \(a_0 = w(z_0) = \dfrac{1}{c_m} \ne 0\).
 \end{proof}
 
-\begin{definition}
-\(z_0\)~--- полюс порядка \(n\), если в разложении в ряд Лорана \ref{eq_23:Laurent_series}
-\(c_{-m} \ne 0\) и \(c_n = 0\) для всех \(n < m\).
+\begin{definition}\label{23:def_pole_order}
+Точка \(z_0\)~--- \textit{полюс порядка \(m\)} (\(m \in \N\)), если в разложении в ряд Лорана
+\eqref{23_eq:Laurent_series} \(c_{-m} \ne 0\) и \(c_n = 0\) для всех \(n < -m\).
 \end{definition}
 
-\begin{statement}
+\begin{statement}\label{23:finite_part_pole}
 Если ряд Лорана функции \(f(z)\) в \(\mathring{B}_R(z_0)\) имеет конечное (ненулевое) число
 слагаемых в главной части, то \(z_0\)~--- полюс.
 \end{statement}
 
 \begin{proof}
-\(f(z) = \dfrac{c_{-m}}{(z-z_0)^m} + \dots + \dfrac{c_{-1}}{z-z_0} + c_0 + c_1 (z - z_0) + \dots =
-\dfrac{c_{-m} + c_{-m+1}(z-z_0) + \dots}{(z - z_0)^m}\). Степенной ряд числителя сходится и в полной
- окрестности \(B_R(z_0)\). Его сумма непрерывна в этой окрестности, а значит
+Пусть \(m \in \N\) и \(c_{-m} \ne 0\), тогда \(f(z) = \dfrac{c_{-m}}{(z-z_0)^m} + \dots +
+\dfrac{c_{-1}}{z-z_0} + c_0 + c_1 (z - z_0) + \dots = \dfrac{c_{-m} + c_{-m+1}(z-z_0) + \dots}
+{(z - z_0)^m}\). По теореме Абеля (теорема \ref{13:abel}) степенной ряд числителя сходится и в
+полной окрестности \(B_R(z_0)\). Его сумма непрерывна в этой окрестности, а значит,
 \(\lim\limits_{z \to z_0} [c_{-m} + c_{-m +1} (z-z_0) + \dots] = c_{-m} \ne 0\). Тогда
 \(\lim\limits_{z \to z_0} f(z) = \infty\), то есть \(z_0\)~--- полюс по определению.
 \end{proof}
 
-\begin{corollary} \label{23:criterion_pole}
-\(z_0 \ne \infty\)~--- полюс \(f(z)\) тогда и только когда главная часть разложения в ряд Лорана
-\(f(z)\) в окрестности \(\mathring{B}_R(z_0)\) содержит конечное (ненулевое) число слагаемых.
+\begin{corollary}\label{23:criterion_pole}
+Из утверждений \ref{23:pole_finite_part} и \ref{23:finite_part_pole} следует, что \(z_0 \ne \infty\)
+~--- полюс \(f(z)\) тогда и только тогда, когда главная часть разложения в ряд Лорана \(f(z)\) в
+окрестности \(\mathring{B}_R(z_0)\) содержит конечное (ненулевое) число слагаемых.
 \end{corollary}
 
-\begin{corollary} \label{23:criterion_essential_point}
+\begin{corollary}\label{23:criterion_essential_point}
 Из следствий \ref{23:criterion_removable_point} и \ref{23:criterion_pole} получается, что ИОТ
-\(z_0 \ne \infty\) является СОТ тогда и только когда главная часть ряда Лорана имеет бесконечное
-число слагаемых.
+\(z_0 \ne \infty\) является СОТ тогда и только тогда, когда главная часть ряда Лорана имеет
+бесконечное число слагаемых.
 \end{corollary}
 
-\begin{note}
+\begin{note}\label{23:note_inf_isp}
 В силу утверждения \ref{23:ISP_of_1/z} результаты следствий \ref{23:criterion_removable_point},
-\ref{23:criterion_pole} и \ref{23:criterion_essential_point} верны и для \(z = \infty\), так как
-коэффициенты главной части разложения \(f(z)\) в \(\mathring{B}_R(\infty)\) те же самые, что и
-коэффициенты главной части \(f(\dfrac{1}{z})\) в \(\mathring{B}_R(0)\).
+\ref{23:criterion_pole} и \ref{23:criterion_essential_point} верны и для \(z = \infty\), если под
+главной частью ряда Лорана \(\sum\limits_{n=-\infty}^{+\infty} c_n z^n\) функции \(f(z)\) в
+\(\mathring{B}_R(\infty)\) понимать сумму по положительным степеням \(\sum\limits_{n=1}^{+\infty}
+c_n z^n\): её коэффициенты совпадают с коэффициентами главной части разложения \(f\left(\dfrac{1}
+{w}\right)\) в \(\mathring{B}_{\frac{1}{R}}(0)\).
 \end{note}
 
-\begin{statement}
-\textbf{(Теорема Сохоцкого).} Пусть \(z_0 \ne \infty\)~--- СОТ \(f(z)\). Тогда \(\forall z \in \oCo
-\; \exists \{z_n\}\colon \, z_n \to z_0, f(z_n) \to A\) при \(n \to \infty\).
+\begin{statement}[Теорема Сохоцкого]\label{23:sokhotski}
+Пусть \(z_0 \ne \infty\)~--- СОТ \(f(z)\). Тогда \(\forall A \in \oCo \; \exists \{z_n\} \colon
+z_n \ne z_0, \, z_n \to z_0, \, f(z_n) \to A\) при \(n \to \infty\).
 \end{statement}
 
 \begin{proof}
 \textit{Пусть \(A \ne \infty\).} \textbf{От противного:} пусть такой \(\{z_n\}\) не существует для
-этого \(A\). Пусть~\(f\)~--- регулярная в \(\mathring{B}_R(z_0)\). Сформулируем некоторое
-утверждение:
-
-\begin{equation}
+этого \(A\). Пусть \(f\) регулярна в \(\mathring{B}_R(z_0)\). Сформулируем некоторое утверждение:
+\begin{equation*}
     \forall \delta \in (0, R) \; \forall \epsilon > 0 \; \exists z \in \mathring{B}_\delta(z_0)
-    \colon |f(z) - A| < \epsilon. \tag{S} \label{eq_23:auxillary_statement}
-\end{equation}
+    \colon |f(z) - A| < \epsilon. \tag{S} \label{23_eq:auxillary_statement}
+\end{equation*}
 
-Если \ref{eq_23:auxillary_statement} верно, то существует нужная нам последовательность \(\{z_n\}\)
-(достаточно взять \(\delta = \epsilon = \dfrac{1}{n} < R\)). Если такой \(\{z_n\}\) не существует,
-то неверно \ref{eq_23:auxillary_statement}, то есть верно его отрицание:
-
-\begin{equation}
+Если \eqref{23_eq:auxillary_statement} верно, то существует нужная нам последовательность
+\(\{z_n\}\) (достаточно взять \(\delta = \epsilon = \dfrac{1}{n} < R\)). Если такой \(\{z_n\}\) не
+существует, то неверно \eqref{23_eq:auxillary_statement}, то есть верно его отрицание:
+\begin{equation*}
     \exists \delta_0 \in (0, R) \; \exists \epsilon_0 > 0 \colon \; \forall z \in
     \mathring{B}_{\delta_0}(z_0) \to |f(z) - A| \ge \epsilon_0. \tag{S'}
-    \label{eq_23:negation_auxillary_statement}.
-\end{equation}
+    \label{23_eq:negation_auxillary_statement}
+\end{equation*}
 
 В \(\mathring{B}_{\delta_0}(z_0)\) определим \(g(z) = \dfrac{1}{f(z) - A}\). В
-\(\mathring{B}_{\delta_0}(z_0)\) \(|g(z)| \le \dfrac{1}{\epsilon_0}\), то есть \(g(z)\)~---
-ограничена, то есть \(z_0\)~--- УОТ для \(g(z)\), а значит \(\exists \lim\limits_{z \to z_0}
-\dfrac{1}{f(z) - A} = B \ne \infty\).
+\(\mathring{B}_{\delta_0}(z_0)\) \(|g(z)| \le \dfrac{1}{\epsilon_0}\), то есть \(g(z)\) ограничена,
+значит, \(z_0\)~--- УОТ для \(g(z)\) (следствие \ref{23:criterion_removable_point}), а значит,
+\(\exists \lim\limits_{z \to z_0} \dfrac{1}{f(z) - A} = B \ne \infty\).
 
 Возможны только два случая:
 \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
 \item \(B \ne 0\). Тогда \(\exists \lim\limits_{z \to z_0} f(z) = A + \dfrac{1}{B} \in \Co\), то
     есть \(z_0\)~--- УОТ для \(f(z)\). Противоречие с условием, что \(z_0\)~--- СОТ для \(f(z)\).
-\item \(B = 0\). Тогда \(\exists \lim\limits_{z \to z_0} f(z) + A = \infty\). Так как \(A \ne
-    \infty\), то \(\lim\limits_{z \to z_0} f(z) = \infty\), то
-    есть \(z_0\)~--- полюс для \(f(z)\). Противоречие с условием, что \(z_0\)~--- СОТ для \(f(z)\).
+\item \(B = 0\). Тогда \(\exists \lim\limits_{z \to z_0} (f(z) - A) = \infty\). Так как \(A \ne
+    \infty\), то \(\lim\limits_{z \to z_0} f(z) = \infty\), то есть \(z_0\)~--- полюс для \(f(z)\).
+    Противоречие с условием, что \(z_0\)~--- СОТ для \(f(z)\).
 \end{enumerate}
 
-\textit{Для \(A = \infty\):} если такой \(\{z_n\}\) не существует, то \(f(z)\)~--- ограничена, то
-есть\(z_0\)~--- УОТ для \(f(z)\). Получили противоречие.
+\textit{Для \(A = \infty\):} если такой \(\{z_n\}\) не существует, то \(f(z)\) ограничена в
+некоторой проколотой окрестности \(\mathring{B}_{\delta_0}(z_0)\), то есть \(z_0\)~--- УОТ для
+\(f(z)\) (следствие \ref{23:criterion_removable_point}). Получили противоречие.
 \end{proof}
 
-\begin{corollary}
-В силу утверждения \ref{23:ISP_of_1/z} теорема Сохоцкого остаётся верной и для \(z = \infty\).
+\begin{corollary}\label{23:sokhotski_inf}
+В силу утверждения \ref{23:ISP_of_1/z} теорема Сохоцкого (утверждение \ref{23:sokhotski}) остаётся
+верной и для \(z = \infty\).
 \end{corollary}
 
 
 \Section{Вычеты}
 
-\begin{definition}
-Пусть \(z \ne \infty\)~--- ИОТ \(f(z)\). Вычетом функции \(f(z)\) в окрестности \(z_0\) назовём
-число \(\res\limits_{z_0} f(z) = c_{-1}\)~--- коэффициент ряда Лорана функции \(f(z)\) в
-\(\mathring{B}(z_0)\).
+\begin{definition}\label{24:def_res_finite}
+Пусть \(z_0 \ne \infty\)~--- ИОТ \(f(z)\). \textit{Вычетом функции \(f(z)\) в точке \(z_0\)}
+назовём число \(\res\limits_{z_0} f(z) = c_{-1}\)~--- коэффициент ряда Лорана функции \(f(z)\) в
+\(\mathring{B}(z_0)\) (утверждение \ref{22:laurent_expansion}).
 \end{definition}
 
-\begin{statement}
-Пусть \(f(z)\)~--- регулярна в \(\mathring{B}_R(z_0)\) и \(\rho \in (0, R)\). Тогда
+\begin{statement}\label{24:int_res_finite}
+Пусть \(f(z)\) регулярна в \(\mathring{B}_R(z_0)\) и \(\rho \in (0, R)\). Тогда
 \(\int\limits_{|z - z_0| = \rho} f(z) \, dz = 2 \pi i \res\limits_{z_0} f(z)\).
 \end{statement}
 
 \begin{proof}
 В \(\mathring{B}_R(z_0)\) имеем разложение \(f(z) = \sum\limits_{n = - \infty}^{+ \infty} c_n
-(z - z_0)^n\). Так как на окружности \(|z - z_0| \hm= \rho\) ряд сходится равноерно, то интегрируя
-почленно имеем следующее: \(\int\limits_{|z - z_0| = \rho} f(z) \, dz \hm= \sum\limits_{n = - \infty}^
-{+ \infty} c_n \int\limits_{|z - z_0| = \rho} (z - z_0)^n \, dz = c_{-1} \cdot 2 \pi i =
-2 \pi i \res\limits_{z_0} f(z)\).
+(z - z_0)^n\) (утверждение \ref{22:laurent_expansion}). Так как на окружности \(|z - z_0| \hm=
+\rho\) ряд сходится равномерно, то, интегрируя почленно (утверждение \ref{11:int_term_by_term}),
+имеем следующее: \(\int\limits_{|z - z_0| = \rho} f(z) \, dz \hm= \sum\limits_{n = - \infty}^{+
+\infty} c_n \int\limits_{|z - z_0| = \rho} (z - z_0)^n \, dz = c_{-1} \cdot 2 \pi i = 2 \pi i
+\res\limits_{z_0} f(z)\).
 \end{proof}
 
-\begin{note}
-Если \(z_0 \ne \infty\) и \(f(z)\) регулярна или \(z_0\)~--- её УОТ, то \(\res\limits{z_0} f(z) =
-0\).
+\begin{note}\label{24:note_res_reg}
+Если \(z_0 \ne \infty\) и \(f(z)\) регулярна или \(z_0\)~--- её УОТ (следствие
+\ref{23:criterion_removable_point}), то \(\res\limits_{z_0} f(z) = 0\).
 \end{note}
 
-\begin{definition}
-Пусть \(z_0 = \infty\)~--- ИОТ \(f(z)\). Тогда \(\res\limits_{\infty} f(z) = -c_{-1}\), где
-\(c_{-1}\) берётся из разложения \(\sum\limits_{n = - \infty}^{+ \infty} c_n z^n\).
+\begin{definition}\label{24:def_res_inf}
+Пусть \(z_0 = \infty\)~--- ИОТ \(f(z)\). Тогда \textit{вычетом на бесконечности} назовём число
+\(\res\limits_{\infty} f(z) = -c_{-1}\), где \(c_{-1}\) берётся из разложения \(f(z)\) в ряд Лорана
+\(\sum\limits_{n = - \infty}^{+ \infty} c_n z^n\) в \(\mathring{B}_R(\infty)\).
 \end{definition}
 
 \begin{note}
-Если \(z_0 = \infty\)~--- УОТ, то вполне может быть, что \(\res\limits{\infty} f(z) \ne 0\)
+Если \(z_0 = \infty\)~--- УОТ, то вполне может быть, что \(\res\limits_{\infty} f(z) \ne 0\).
 \end{note}
 
 \begin{example}
 \(f(z) = \dfrac{1}{z}\). \(z_0 = \infty\)~--- УОТ, \(\res\limits_{\infty} f(z) = -1\).
 \end{example}
 
-\begin{statement}
+\begin{statement}\label{24:int_res_inf}
 Пусть \(f(z)\) регулярна в \(\mathring{B}_R(\infty)\) и \(R < \rho < + \infty\). Тогда
 \begin{equation}
     \int\limits_{|z| = \rho} f(z) \, dz = - 2 \pi i \res\limits_{\infty} f(z).
 \end{equation}
 \end{statement}
 
-Рассмотрим вычисление вычета в полюсе \(z \ne \infty\).
+Рассмотрим вычисление вычета в полюсе \(z_0 \ne \infty\).
 
-\begin{statement}
-Пусть \(z_0 \ne \infty\)~--- полюс порядка меньше иил равного \(m\) для \(f\). Тогда
+\begin{statement}\label{24:res_pole_m}
+Пусть \(z_0 \ne \infty\)~--- полюс порядка меньше или равного \(m\) для \(f\). Тогда
 \begin{equation}
-    \res\limits_{z_0} f(z) = \dfrac{1}{(m-1)!} \lim\limits_{z \to z_0} [(z - z_0)^m f(z)]^{(m - 1)}
+    \res\limits_{z_0} f(z) = \dfrac{1}{(m-1)!} \lim\limits_{z \to z_0} [(z - z_0)^m f(z)]^{(m - 1)}.
 \end{equation}
 \end{statement}
 
 \begin{proof}
 \(f(z) = \dfrac{c_{-m}}{(z - z_0)^m} + \dots + \dfrac{c_{-1}}{z - z_0} + \dots\). При этом здесь
 \(c_{-m}\) не обязательно не равно нулю. Тогда \(f(z) (z - z_0)^m = c_{-m} + c_{-m + 1} (z - z_0)
-+ \dots + c_{-1} (z - z_0)^{m - 1} + c_0 (z - z_0)^m = \dots\). Ряд в правой части сходится и в
-полной окрестности. Его сумма \(g(z)\) регулярна в \(B_R(z_0)\). Тогда
++ \dots + c_{-1} (z - z_0)^{m - 1} + c_0 (z - z_0)^m + \dots\). Ряд в правой части сходится и в
+полной окрестности (теорема \ref{13:abel}). Его сумма \(g(z)\) регулярна в \(B_R(z_0)\). Тогда
 \(f(z)(z - z_0)^m \equiv g(z)\) на \(\mathring{B}_R(z_0)\). Дифференцируя это выражение \((m - 1)\)
-раз в \(\mathring{B}_R(z_0)\) имеем, что \([(z - z_0)^m f(z)]^{(m - 1)} \equiv c_{-1} (m-1)! + m!
-c_0 (z - z_0) + \dots\). Тогда \(\lim\limits_{z \to z_0} [(z - z_0)^m f(z)]^{(m - 1)} \hm= c_{-1}
-(m-1)!\)
+раз в \(\mathring{B}_R(z_0)\) (утверждение \ref{13:power_series_diff}), имеем, что \([(z - z_0)^m
+f(z)]^{(m - 1)} \equiv c_{-1} (m-1)! + m! c_0 (z - z_0) + \dots\). Тогда \(\lim\limits_{z \to z_0}
+[(z - z_0)^m f(z)]^{(m - 1)} \hm= c_{-1} (m-1)!\).
 \end{proof}
 
-\begin{note}
-Для \(n = 1\) формула упрощается до:
-\begin{equation}
-    \res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0) f(z). \label{eq_24:residue_for_p1p}
+\begin{note}\label{24:res_pole_1}
+Для \(m = 1\) формула утверждения \ref{24:res_pole_m} упрощается до:
+\begin{equation}\label{24_eq:residue_for_p1p}
+    \res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0) f(z).
 \end{equation}
 \end{note}
 
-\begin{statement}
-Пусть \(f(z) = \dfrac{g(z)}{h(z)}\), где \(g, h\) регулярные в \(z_0\) и \(h\) имеет в \(z_0\)
-нуль первого порядка. Тогда \(\res\limits_{z_0} f(z) = \dfrac{g(z_0)}{h'(z_0)}\).
+\begin{statement}\label{24:res_quotient}
+Пусть \(f(z) = \dfrac{g(z)}{h(z)}\), где \(g, h\) регулярны в \(z_0\) и \(h\) имеет в \(z_0\) нуль
+первого порядка. Тогда \(\res\limits_{z_0} f(z) = \dfrac{g(z_0)}{h'(z_0)}\).
 \end{statement}
 
 \begin{proof}
-Из \eqref{eq_24:residue_for_p1p} \(\res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0)
-\dfrac{g(z)}{h(z)} = \lim\limits_{z \to z_0} \dfrac{g}{\frac{h(z) - h(z_0)}{z - z_0}} =
+Так как \(z_0\)~--- нуль первого порядка функции \(h\), то \(h(z_0) = 0\) и \(h'(z_0) \ne 0\). Из
+\eqref{24_eq:residue_for_p1p} \(\res\limits_{z_0} f(z) = \lim\limits_{z \to z_0} (z - z_0)
+\dfrac{g(z)}{h(z)} = \lim\limits_{z \to z_0} \dfrac{g(z)}{\frac{h(z) - h(z_0)}{z - z_0}} =
 \dfrac{g(z_0)}{h'(z_0)}\).
 \end{proof}
 
-\begin{statement}
-\textbf{(Теорема Коши о вычетах).} Пусть \(G\)~--- ОСПГ и \(f(z)\) регулярна в \(\overline{G}\) за
-исключением конечного числа ИОТ \(z_1, \dots, z_n \in G\). Тогда:
-\begin{equation}
-    \int\limits_{\partial G} f(z) \, dz = 2 \pi i \sum\limits_{k = 1}^n \res\limits_{z_n} f(z)
-    \label{24_eq:th_koshi_residue}
+\begin{statement}[Теорема Коши о вычетах]\label{24:th_koshi_residue}
+Пусть \(G\)~--- ОСПГ и \(f(z)\) регулярна в \(\overline{G}\) за исключением конечного числа ИОТ
+\(z_1, \dots, z_n \in G\). Тогда:
+\begin{equation}\label{24_eq:th_koshi_residue}
+    \int\limits_{\partial G} f(z) \, dz = 2 \pi i \sum\limits_{k = 1}^n \res\limits_{z_k} f(z).
 \end{equation}
 \end{statement}
 
@@ -271,10 +278,11 @@ c_0 (z - z_0) + \dots\). Тогда \(\lim\limits_{z \to z_0} [(z - z_0)^m f(z)]
 \hfill
 \begin{minipage}[c]{0.52\textwidth}
     Выберем \(R_1, \dots, R_n\) так, чтобы \(\overline{B_{R_1}(z_1)}, \dots,
-    \overline{B_{R_1}(z_1)} \subset G\) и попарно не пересекались. Рассмотрим область \(D = G
+    \overline{B_{R_n}(z_n)} \subset G\) и попарно не пересекались. Рассмотрим область \(D = G
     \setminus (\bigcup\limits_{k = 1}^n \overline{B_{R_k}(z_k)})\). По интегральной теореме Коши для
-    ограниченной ОСПГ (\ref{17:int_koshi_ogr_ospg}) \(0 = \int\limits_{\partial D} f(z) \, dz =
-    \int\limits_{\partial G} f(z) \, dz \hm= \sum\limits_{k = 1}^n \int\limits_{|z - z_k| = R_k}
-    f(z) \, dz = 2 \pi i \sum\limits_{k = 1}^n \res\limits_{z_0} f(z)\). Тогда выполняется
-    \eqref{24_eq:th_koshi_residue}.
+    ограниченной ОСПГ (утверждение \ref{17:int_koshi_ogr_ospg}) \(0 = \int\limits_{\partial D} f(z)
+    \, dz = \int\limits_{\partial G} f(z) \, dz - \sum\limits_{k = 1}^n \int\limits_{|z - z_k| =
+    R_k} f(z) \, dz\), откуда по утверждению \ref{24:int_res_finite} \(\int\limits_{\partial G} f(z)
+    \, dz = \sum\limits_{k = 1}^n \int\limits_{|z - z_k| = R_k} f(z) \, dz = 2 \pi i \sum\limits_{k
+    = 1}^n \res\limits_{z_k} f(z)\). Тогда выполняется \eqref{24_eq:th_koshi_residue}.
 \end{minipage}

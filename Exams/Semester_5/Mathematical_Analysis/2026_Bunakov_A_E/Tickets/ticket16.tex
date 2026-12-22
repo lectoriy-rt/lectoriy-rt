@@ -1,0 +1,133 @@
+\Section{Главные регулярные ветви многозначных функций \texorpdfstring{\(\Ln z\)}{Ln z} и
+\texorpdfstring{\(\{\sqrt[n]{z}\}\)}{\{sqrt[n](z)\}}}
+
+\begin{definition}\label{3:def_arg0}
+\textit{Главным значением аргумента комплексного числа \(\arg_0{z}\)} будем называть значение его
+аргумента, лежащее в пределах \((-\pi, \pi]\).
+\end{definition}
+
+\begin{definition}\label{4:def_Ln}
+\textit{Логарифмом комплексного числа \(z\)} назовём множество \(\Ln{z} = \{w \in \Co \colon e^w =
+z\}\).
+\end{definition}
+
+\begin{definition}\label{4:def_ln0}
+\textit{Главным значением логарифма \(\ln_0{z}\) ненулевого комплексного числа \(z\)} будем называть
+число \(\ln_0{z} = \ln{|z|} + i \arg_0{z}\).
+\end{definition}
+
+\begin{definition}\label{4:def_root}
+\textit{Корнем \(n\)-й степени комплексного числа \(z\)} назовём множество \(\sqrt[n]{z} = \{w \in
+\Co \colon w^n = z\}\).
+\end{definition}
+
+\begin{definition}\label{35:def_multivalued}
+Отображение \(w = F(z)\), сопоставляющее любому \(z \in D \subset \Co\), где \(D\)~--- область,
+некоторое непустое множество \(F(z) \subset \Co\), называется \textit{многозначной функцией},
+заданной в \(D\).
+\end{definition}
+
+\begin{example}
+    \(F(z) = \Ln z\) является многозначной функцией, заданной в \(\Co \setminus \{0\}\). \(F(z) =
+    \sqrt[n]{z}\) является многозначной функцией, заданной в \(\Co\).
+\end{example}
+
+\begin{definition}\label{35:def_reg_branch}
+Функция \(w = g(z)\) называется \textit{регулярной ветвью многозначной функции \(F(z)\)} в области
+\(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in F(z)\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\label{35:def_reg_branch_Ln}
+Функция \(w = g(z)\) называется \textit{регулярной ветвью многозначной функции \(\Ln(z)\)} в области
+\(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in \Ln z\), что эквивалентно \(e^{g(z)} \equiv z\) в \(D\).
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\label{35:def_reg_branch_root}
+Функция \(w = g(z)\) называется \textit{регулярной ветвью многозначной функции \(\sqrt[n]{z}\)} в
+области \(D\), если:
+\begin{enumerate}
+    \item \(g(z)\) регулярна в \(D\);
+    \item \(\forall z \in D\colon g(z) \in \sqrt[n]{z}\), что эквивалентно \((g(z))^n \equiv z\) в
+        \(D\).
+\end{enumerate}
+\end{definition}
+
+Рассмотрим главную регулярную ветвь \(\Ln z\).
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, thick]
+
+    % Левая плоскость (w): полоса между -i\pi и i\pi
+    \begin{scope}[shift={(0,0)}]
+        \draw (-2.2, 0) -- (2.2, 0);
+        \draw (0, -2.3) -- (0, 2.3);
+
+        % Границы полосы y = \pi и y = -\pi
+        \draw (-2.2, 1.3) -- (2.2, 1.3);
+        \draw (-2.2, -1.3) -- (2.2, -1.3);
+
+        % Штриховка внешних областей (сверху и снизу от полосы)
+        \fill[pattern={Lines[angle=45, distance=6pt, line width=0.5pt]}]
+            (-2.2, 1.3) rectangle (2.2, 1.7);
+        \fill[pattern={Lines[angle=45, distance=6pt, line width=0.5pt]}]
+            (-2.2, -1.7) rectangle (2.2, -1.3);
+
+        % Подписи точек i\pi и -i\pi
+        \node[below right] at (0, 1.3) {$i\pi$};
+        \node[below right] at (0, -1.3) {$-i\pi$};
+    \end{scope}
+
+    % Стрелка отображения по центру
+    \draw[->] (2.9, 0) -- node[above] {$z = f(w) = e^w$} (5.3, 0);
+
+    % Правая плоскость (z): плоскость с разрезом
+    \begin{scope}[shift={(8.2,0)}]
+        \draw (-2.2, 0) -- (2.2, 0);
+        \draw (0, -2.3) -- (0, 2.3);
+
+        % Выделенный разрез вдоль отрицательной вещественной полуоси
+        \draw[very thick] (-2.2, 0) -- (0, 0);
+        \fill[pattern={Lines[angle=45, distance=5pt, line width=0.5pt]}]
+            (-2.2, -0.1) rectangle (0, 0.1);
+        \draw (-2.2, 0.1) -- (0, 0.1);
+        \draw (-2.2, -0.1) -- (0, -0.1);
+    \end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+Исходная область \(G = \{w\colon |\im w| < \pi\}\). Прямые \(w = t + iy_0\) (\(t \in \R, \, |y_0| <
+\pi\)) переходят под действием \(z = f(w) = e^w\) в лучи \(z = e^t e^{iy_0}\), а граничные прямые
+\(y_0 = \pm \pi\)~--- в отрицательную вещественную полуось \((-\infty, 0)\). Тем самым \(f(w) =
+e^w\) взаимно однозначно отображает \(G\) на область \(D = \Co \setminus (-\infty, 0]\) (плоскость
+с разрезом вдоль неположительной вещественной полуоси), причём \(f'(w) = e^w \ne 0\). По глобальному
+варианту теоремы об обратной функции (утверждение \ref{30:global_inverse_func}) обратное
+преобразование \(w = g(z)\) регулярно и конформно (определение \ref{32:def_conformal_domain},
+утверждение \ref{32:inverse_and_superposition_conformal_map}) в \(D\). Проверим, что \(\forall z
+\in D\colon g(z) \in \Ln z\). Так как \(f(g(z)) \equiv z\), то в силу \(f(w) = e^w\) выполняется
+\(e^{g(z)} \equiv z\) в \(D\). Эта \(g\) и называется \textit{главной регулярной ветвью \(\Ln z\)} и
+обозначается \(g_0(z) = \ln |z| + i(\arg_0 z + 2\pi k(z))\). В силу определения \(G\) и того, что
+\(|\arg_0 z| < \pi\), имеем \(k(z) \equiv 0\). Итак, \(g_0(z) = \ln |z| + i\arg_0 z\). Из выражения
+\(e^{g_0(z)} \equiv z\) путём дифференцирования находим, что \(1 \equiv g'_0(z) \cdot e^{g_0(z)} =
+g'_0(z) \cdot z\), или \(g'_0(z) \equiv \dfrac{1}{z}\).
+
+Теперь рассмотрим главную регулярную ветвь корня.
+
+\begin{definition}\label{35:def_main_root}
+Для \(n \in \N\) функция \(g_n(z) = e^{\frac{1}{n} \cdot g_0(z)}\) (\(z \in D\)) называется
+\textit{главной регулярной ветвью корня \(\sqrt[n]{z}\)}.
+\end{definition}
+
+Функция \(g_n(z)\) регулярна вследствие суперпозиции регулярных в \(D\) функций. \((g_n(z))^n \equiv
+e^{\frac{1}{n} \cdot g_0(z) \cdot n} \equiv e^{g_0(z)} \equiv z\) в \(D\), то есть \(g_n(z) \in
+\sqrt[n]{z}\). Таким образом, данное определение корректно. Найдём производную \(g'_n(z)\).
+Продифференцируем \((g_n(z))^n \equiv z\): \(n(g_n(z))^{n - 1}\cdot g'_n(z) \equiv 1\). Тогда
+\(g'_n(z) = \dfrac{1}{n (g_n(z))^{n-1}} = \dfrac{g_n(z)}{nz}\).

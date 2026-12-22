@@ -1,0 +1,115 @@
+\Section{Приращение аргумента \texorpdfstring{\(z\)}{z} и аргумента регулярной функции
+\texorpdfstring{\(f(z)\)}{f(z)} вдоль гладкого контура. Интегральное представление, свойства}
+
+\begin{statement}\label{26:arg_existence}
+Пусть \(z(t)\)~--- \(C^1\)-кривая, где \(t \in [t_0, t_1]\), при этом для любого \(t\) из этого
+отрезка \(z(t) \ne 0\). Пусть \(z_0 = z(t_0)\), \(z_1 = z(t_1)\) и \(\phi_0\)~--- одно из значений
+угла \(\cos{\phi_0} = \dfrac{x_0}{|z_0|}\), \(\sin{\phi_0} = \dfrac{y_0}{|z_0|}\) (т. е. \(\phi_0
+\in \mathrm{Arg}(z_0)\)). Тогда существует и единственна функция \(\phi(t) \in C^1[t_0, t_1]\)
+такая, что для любого \(t \in [t_0, t_1]\) верно
+\begin{equation}
+    \cos{\phi(t)} \equiv \dfrac{x(t)}{|z(t)|}, \quad
+    \sin{\phi(t)} \equiv \dfrac{y(t)}{|z(t)|},
+\end{equation}
+причём
+\begin{equation}\label{26_eq:arg_int}
+    \phi(t) = \phi_0 + \int\limits_{t_0}^t \dfrac{y'(\tau)x(\tau) - x'(\tau)y(\tau)}{x(\tau)^2 +
+    y(\tau)^2} \, d\tau.
+\end{equation}
+\end{statement}
+
+\begin{proof}
+Введём обозначения: \(\cos{\phi(t)} = u(t)\), \(\dfrac{x(t)}{|z(t)|} = \tilde{u}(t)\);
+\(\sin{\phi(t)} = v(t)\), \(\dfrac{y(t)}{|z(t)|} = \tilde{v}(t)\); \(\dfrac{y'(\tau)x(\tau) -
+x'(\tau)y(\tau)}{x(\tau)^2 + y(\tau)^2} = a(\tau)\), при этом \(\phi'(\tau) = a(\tau)\) из
+дифференцирования \eqref{26_eq:arg_int}. Продифференцируем \(u(t), v(t)\):
+\[
+    u'(t) = -(\sin{\phi(t)}) \cdot \phi'(t) = -v(t) \cdot a(t),
+\]
+\[
+    v'(t) = \cos{\phi(t)} \cdot \phi'(t) = u(t) a(t).
+\]
+
+Итак, пара \(u(t), v(t)\) удовлетворяет системе линейных обыкновенных дифференциальных уравнений:
+\begin{equation}
+\begin{cases}
+    u'(t) = -a(t) \cdot v(t), \\
+    v'(t) =  a(t) \cdot u(t).
+\end{cases}
+\end{equation}
+
+Теперь продифференцируем \(\tilde{v}(t)\): \(\tilde{v}'(t) = \dfrac{y'(t)}{|z(t)|} - y(t)\dfrac{1}
+{|z(t)|^2}\cdot |z(t)|' = \dfrac{y'}{|z|} - \dfrac{y(xx' + yy')}{|z|^3} = \dfrac{x}{|z|} \cdot
+\dfrac{y'x - x'y}{|z|^2} = \tilde{u}(t) \cdot a(t)\). Аналогично доказывается \(\tilde{u}'(t) =
+-\tilde{v}(t) \cdot a(t)\).
+
+Тогда из системы линейных дифференциальных уравнений, начальных условий \(u(t_0) = \tilde{u}(t_0)\),
+\(v(t_0) = \tilde{v}(t_0)\) и непрерывности \(a(t)\) на отрезке \([t_0; t_1]\) следует, что решения
+систем \(u(t), v(t)\) и \(\tilde{u}(t), \tilde{v}(t)\) тождественно совпадают.
+
+Единственность \(\phi(t)\) доказывается \textit{от противного}. Пусть существуют непрерывно
+дифференцируемые на отрезке \([t_0; t_1]\) функции \(\phi(t)\) и \(\psi(t)\), при этом
+\(\phi(t_0) = \psi(t_0)\), \(\cos{\phi(t)} \equiv \cos{\psi(t)}\) и \(\sin{\phi(t)} \equiv
+\sin{\psi(t)}\). Тогда, применяя дифференцирование, получим, что \(-\phi'(t) \sin{\phi(t)} \equiv
+-\psi'(t) \sin{\psi(t)}\) и \(\phi'(t) \cos{\phi(t)} \equiv \psi'(t) \cos{\psi(t)}\). Существуют
+отрезки, на которых либо синус, либо косинус отличны от нуля. Решая дифференциальные уравнения и
+сшивая полученные решения, получим тождественное совпадение функций \(\phi(t)\) и \(\psi(t)\).
+\end{proof}
+
+\begin{definition}\label{26:def_darg_z}
+\textit{Приращением аргумента вдоль кривой \(\gamma\)} будем называть \(\darg{\gamma}{z} =
+\phi(t_1) - \phi(t_0) = \int\limits_{t_0}^{t_1} \dfrac{y'x - x'y}{x^2 + y^2} \, dt\).
+\end{definition}
+
+\begin{statement}\label{26:darg_int}
+\(\darg{\gamma}{z} = \im \int\limits_{\gamma} \dfrac{dz}{z}\).
+\end{statement}
+
+\begin{proof}
+Заметим, что \(\dfrac{z'}{z} = \dfrac{x' + iy'}{x+iy} = \dfrac{(x'+iy')(x - iy)}{(x+iy)(x-iy)} =
+\dfrac{x'x + y'y}{x^2 + y^2} + i\dfrac{y'x - x'y}{x^2 + y^2}\), то есть подынтегральное выражение
+в определении приращения аргумента вдоль кривой представляет собой мнимую часть функции
+\(\dfrac{z'}{z}\).
+
+Тогда \(\darg{\gamma}{z} = \int\limits_{t_0}^{t_1} \im{\dfrac{z'}{z}} \, dt = \im
+\int\limits_{t_0}^{t_1} \dfrac{z'}{z} \, dt = \im \int\limits_{\gamma} \dfrac{dz}{z}\).
+\end{proof}
+
+\begin{definition}\label{26:def_darg_f}
+Пусть \(\gamma\)~--- непрерывно дифференцируемая кривая, а \(w = f(z)\) регулярна на \(\gamma\).
+Тогда \(\Gamma = f(\gamma)\) тоже непрерывно дифференцируемая кривая. \textit{Приращением аргумента
+функции \(f(z)\) по кривой \(\gamma\)} назовём \(\darg{\gamma}{f(z)} = \darg{\Gamma}{w} = \im
+\int\limits_\Gamma \dfrac{dw}{w} = \im \int\limits_\gamma \dfrac{f'(z)}{f(z)} \, dz\) (утверждения
+\ref{26:darg_int}, \ref{11:int_change_var}). В данном определении важно, чтобы \(\Gamma\) не
+проходила через ноль.
+\end{definition}
+
+\begin{note}\label{26:note_darg_knd} \leavevmode
+\begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
+\item Если \(\gamma = \gamma_1 \dots \gamma_n\)~--- КНД кривая, вдоль которой \(f(z) \ne 0\),
+    состоящая из КНД кривых \(\gamma_1, \dots, \gamma_n\), то \(\darg{\gamma}{f(z)} = \sum\limits_{k
+    = 1}^n \darg{\gamma_k}{f(z)}\). Тогда \(\darg{\gamma}{f(z)} = \im \int\limits_{\gamma}
+    \dfrac{f'(z)}{f(z)} \, dz\) остаётся верным для КНД кривых.
+\item Пусть \(G\)~--- ограниченная ОСПГ, причём \(\partial G = \gamma_1 \cup \dots \cup \gamma_n\).
+    Тогда считаем по определению, что \(\darg{\partial G}{f(z)} = \sum\limits_{k = 1}^n
+    \darg{\gamma_k}{f(z)}\).
+\end{enumerate}
+\end{note}
+
+\begin{statement}[Логарифмическое тождество]\label{26:log_identity}
+Пусть \(\gamma\)~--- КНД кривая, \(f_1(z), f_2(z)\) регулярны на \(\gamma\), при этом \(\forall z
+\in \gamma \colon f_1(z) \ne 0, \, f_2(z) \ne 0\). Тогда:
+\begin{enumerate}[wide=20pt, label=\Roman*., itemsep=0ex]
+\item \(\darg{\gamma}{f_1f_2} = \darg{\gamma}{f_1} + \darg{\gamma}{f_2}\);
+\item \(\darg{\gamma}{\dfrac{f_1}{f_2}} = \darg{\gamma}{f_1} - \darg{\gamma}{f_2}\).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Докажем первое утверждение, второе доказывается аналогично.
+
+По замечанию \ref{26:note_darg_knd} \(\darg{\gamma}{f_1f_2} = \im \int\limits_\gamma
+\dfrac{(f_1f_2)'}{f_1f_2} \, dz = \im \int\limits_\gamma \left(\dfrac{f_1'}{f_1} +
+\dfrac{f_2'}{f_2}\right) dz = \im \int\limits_\gamma \dfrac{f_1'}{f_1}\, dz + \im
+\int\limits_\gamma \dfrac{f_2'}{f_2} \, dz = \darg{\gamma}{f_1} + \darg{\gamma}{f_2}\).
+\end{proof}

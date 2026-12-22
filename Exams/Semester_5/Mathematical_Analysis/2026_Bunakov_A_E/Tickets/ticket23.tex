@@ -1,0 +1,405 @@
+\Section{Дробно-линейная функция и её свойства: 1) симметричные точки; 2) общий вид конформных
+отображений единичного круга на себя и верхней полуплоскости на единичный круг}
+
+Рассмотрим определения симметрии относительно прямой и окружности. Пусть \(\gamma\)~--- прямая в
+\(\R^2\), \(z_1, z_2 \in \R^2\). Точки \(z_1, z_2\) называются \textit{симметричными относительно
+\(\gamma\)}, если \(\gamma\) является серединным перпендикуляром к отрезку \(z_1z_2\).
+\begin{center}
+\begin{tikzpicture}
+    % Координаты основных точек (в полярных координатах для точности углов)
+    \coordinate (O) at (0,0);
+    \coordinate (G1) at (218:2.8);
+    \coordinate (G2) at (38:2.8);
+    \coordinate (Z1) at (128:1.3);
+    \coordinate (Z2) at (-52:1.3);
+
+    % Прямая \gamma
+    \draw (G1) -- (G2) node[above left] {\(\gamma\)};
+
+    % Отрезок z_1 z_2
+    \draw (Z1) -- (Z2);
+
+    % Точки z_1 и z_2
+    \fill (Z1) circle (1.5pt) node[left] {\(z_1\)};
+    \fill (Z2) circle (1.5pt) node[right] {\(z_2\)};
+
+    % Знак прямого угла
+    \pic [draw, angle radius=2.5mm] {right angle = G2--O--Z1};
+
+    % Засечки, обозначающие равенство отрезков
+    \draw[shift={(128:0.65)}] (218:1.5mm) -- (38:1.5mm);
+    \draw[shift={(-52:0.65)}] (218:1.5mm) -- (38:1.5mm);
+\end{tikzpicture}
+\end{center}
+
+Пусть \(\gamma\)~--- окружность в \(\R^2\) с центром в точке \(z_0\), \(z_1, z_2 \in \R^2\). Точки
+\(z_1, z_2\) называются \textit{симметричными относительно \(\gamma\)}, если \(z_1, z_2 \ne z_0\),
+\(z_1\) и \(z_2\) лежат на одном луче, исходящем из \(z_0\), и выполняется условие \(|z_1 - z_0|
+\cdot |z_2 - z_0| = R^2\), где \(R\)~--- радиус окружности \(\gamma\). При этом точке \(z_0\)
+симметрична точка \(\infty\).
+
+\begin{center}
+\begin{tikzpicture}
+    % Параметры окружности и луча
+    \def\R{1.8}
+    \def\rone{1.08}
+    \def\rtwo{3.0}
+    \def\ang{26}
+
+    % Основные координаты
+    \coordinate (Z0) at (0,0);
+    \coordinate (Z1) at (\ang:\rone);
+    \coordinate (Z2) at (\ang:\rtwo);
+
+    % Окружность \gamma и её подпись
+    \draw (Z0) circle (\R);
+    \node at (135:\R) [above left] {\(\gamma\)};
+
+    % Радиус R
+    \draw[dashed] (Z0) -- (-45:\R) node[midway, below left] {\(R\)};
+
+    % Луч из z_0 через z_1 и z_2
+    \draw (Z0) -- (\ang:3.6);
+
+    % Точки z_0, z_1, z_2
+    \fill (Z0) circle (1.5pt) node[below] {\(z_0\)};
+    \fill (Z1) circle (1.5pt) node[below right] {\(z_1\)};
+    \fill (Z2) circle (1.5pt) node[below right] {\(z_2\)};
+\end{tikzpicture}
+\end{center}
+
+Кроме того, рассмотрим общий вариант теоремы о секущей и касательной без доказательства.
+
+\begin{theorem}\label{33:theorem_tangent_and_secant}
+\(AB\) является касательной к окружности \(\gamma\) в точке \(B\) тогда и только тогда, когда
+секущая \(ACD\) удовлетворяет условию \(|AB|^2 = |AC| \cdot |AD|\).
+
+\begin{center}
+\begin{tikzpicture}
+    % Основные координаты (окружность радиуса 1.4 с центром в (0,0))
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-3.38, -1.40);
+    \coordinate (B) at (135:1.4);
+    \coordinate (C) at (-143.62:1.4);
+    \coordinate (D) at (-8:1.4);
+
+    % Окружность
+    \draw (O) circle (1.4);
+
+    % Касательная AB и секущая AD
+    \draw (A) -- (B);
+    \draw (A) -- (D);
+
+    % Точки и подписи
+    \fill (A) circle (1.5pt) node[below] {\(A\)};
+    \fill (B) circle (1.5pt) node[above left] {\(B\)};
+    \fill (C) circle (1.5pt) node[below] {\(C\)};
+    \fill (D) circle (1.5pt) node[below right] {\(D\)};
+\end{tikzpicture}
+\end{center}
+\end{theorem}
+
+\begin{statement}\label{33:sym_implies_orth}
+Пусть \(z_1 \ne z_2\) симметричны относительно \(\oo\) \(\Gamma\). Тогда любая \(\oo\) \(\gamma\),
+проходящая через \(z_1\) и \(z_2\), пересекает \(\Gamma\) под прямым углом.
+\end{statement}
+
+\begin{proof}
+Доказательство будем вести для случая, когда \(\Gamma\) является окружностью. Пусть \(z_0\)~---
+центр \(\Gamma\), \(R\)~--- радиус \(\Gamma\).
+
+Рассмотрим случай \(z_1 = z_0\), \(z_2 = \infty\). Тогда \(\gamma\)~--- прямая, проходящая через
+\(z_0\), и она пересекает \(\Gamma\) под прямым углом.
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+Пусть теперь \(z_1, z_2 \ne z_0, \infty\). Если \(\gamma\)~--- прямая, то ясно, что она ортогональна
+\(\Gamma\). Пусть \(\gamma\)~--- окружность и \(z^*\)~--- одна из точек пересечения её с \(\Gamma\).
+Тогда \(|z_1 - z_0| \cdot |z_2 - z_0| = R^2 = |z^* - z_0|^2\). Но тогда из теоремы
+\ref{33:theorem_tangent_and_secant} следует, что \(z^*z_0\) является касательной к \(\gamma\) в
+точке \(z^*\), а значит, \(\gamma\) пересекает \(\Gamma\) под прямым углом.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.82]
+        % Параметры окружностей
+        \def\R{1.6}
+        \def\r{1.35}
+        \def\angStar{55}
+        \def\angRay{15}
+
+        % Основные координаты
+        \coordinate (Z0) at (0,0);
+        \coordinate (Zstar) at (\angStar:\R);
+        \coordinate (Cg) at ([shift={(\angStar-90:\r)}]Zstar);
+        \coordinate (Z1) at (\angRay:0.7434);
+        \coordinate (Z2) at (\angRay:3.4434);
+
+        % Окружности \Gamma и \gamma
+        \draw (Z0) circle (\R);
+        \node at (145:\R) [above left] {\(\Gamma\)};
+
+        \draw (Cg) circle (\r);
+        \node at ([shift={(45:\r)}]Cg) [above right] {\(\gamma\)};
+
+        % Радиус R к точке z^* и знак прямого угла
+        \draw (Z0) -- (Zstar) node[midway, above left] {\(R\)};
+        \draw[shift={(Zstar)}, rotate=\angStar] (-2.2mm, 0) -- (-2.2mm, 2.2mm) -- (0, 2.2mm);
+
+        % Луч из z_0 через z_1 и z_2
+        \draw (Z0) -- (\angRay:3.9);
+
+        % Засечки и подписи точек
+        \fill (Z0) circle (1.3pt) node[below] {\(z_0\)};
+        \node[above=2pt] at (Zstar) {\(z^*\)};
+
+        \draw[shift={(Z1)}, rotate=\angRay] (0,-2.5pt) -- (0,2.5pt);
+        \node[below=2pt] at (Z1) {\(z_1\)};
+
+        \draw[shift={(Z2)}, rotate=\angRay] (0,-2.5pt) -- (0,2.5pt);
+        \node[below=2pt] at (Z2) {\(z_2\)};
+    \end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+\begin{statement}\label{33:orth_implies_sym}
+Пусть любая \(\oo\) \(\gamma\), проходящая через \(z_1\) и \(z_2\), пересекает \(\oo\) \(\Gamma\) под
+прямым углом. Тогда точки \(z_1, z_2\) симметричны относительно \(\Gamma\).
+\end{statement}
+
+\begin{proof}
+Пусть \(\Gamma\)~--- окружность с центром \(z_0\) и радиусом \(R\). Рассмотрим только случай
+\(z_1, z_2 \ne z_0, \infty\). Пусть \(l\)~--- прямая, проходящая через \(z_1\) и \(z_2\). Так как по
+условию \(l\) ортогональна \(\Gamma\) в точке пересечения, то \(l\) проходит через центр \(z_0\)
+окружности \(\Gamma\). Можно проверить, что если любая окружность, проходящая через \(z_1\) и
+\(z_2\), пересекает \(\Gamma\) под прямым углом, то \(z_1\) и \(z_2\) лежат на одном луче,
+исходящем из \(z_0\). Взяв произвольную окружность \(\gamma\), проходящую через \(z_1\) и \(z_2\) и
+пересекающую \(\Gamma\) в точке \(z^*\), из ортогональности \(\gamma\) и \(\Gamma\) получаем, что
+радиус \(z_0 z^*\) является касательной к \(\gamma\) в точке \(z^*\). Тогда по теореме
+\ref{33:theorem_tangent_and_secant} имеем \(|z_1 - z_0| \cdot |z_2 - z_0| = |z^* - z_0|^2 = R^2\),
+то есть точки \(z_1\) и \(z_2\) симметричны относительно \(\Gamma\).
+\end{proof}
+
+\begin{statement}[Свойство сохранения симметрии при ДЛО]\label{33:sym_preservation}
+Пусть образом \(\oo\) \(\Gamma\) при ДЛО \(w = f(z)\) является \(\oo\) \(\Gamma_1\) и точки
+\(z_1, z_2\) симметричны относительно \(\Gamma\). Тогда точки \(w_1 = f(z_1)\) и \(w_2 = f(z_2)\)
+симметричны относительно \(\Gamma_1\).
+\end{statement}
+
+\begin{proof}
+Пусть \(\gamma_1\)~--- произвольная \(\oo\), проходящая через \(w_1\) и \(w_2\). По круговому
+свойству ДЛО (утверждение \ref{33:dlo_circle}) образом \(\gamma_1\) при обратном отображении \(z =
+f^{-1}(w)\) является \(\oo\) \(\gamma\), проходящая через \(z_1\) и \(z_2\). В силу симметрии
+\(z_1\) и \(z_2\) относительно \(\Gamma\) (утверждение \ref{33:sym_implies_orth}) \(\gamma\)
+пересекает \(\Gamma\) под прямым углом. В силу конформности ДЛО в \(\oCo\) (утверждение
+\ref{33:dlo_conf}) \(\gamma_1\) пересекает \(\Gamma_1\) под прямым углом. Так как \(\gamma_1\) была
+выбрана произвольно, то по утверждению \ref{33:orth_implies_sym} \(w_1\) и \(w_2\) симметричны
+относительно \(\Gamma_1\).
+\end{proof}
+
+\begin{statement}\label{33:image_to_image}
+Пусть образом \(\oo\) \(\Gamma_1\) при ДЛО \(w = f(z)\) является \(\oo\) \(\Gamma_2\).
+\begin{center}
+\begin{tikzpicture}
+    % Левая окружность и области D_1, D_2, \Gamma_1
+    \coordinate (C1) at (0,0);
+    \draw (C1) circle (0.9);
+    \node at (C1) {\(D_1\)};
+    \node[below] at (-65:0.9) {\(\Gamma_1\)};
+    \node at (1.35, -0.35) {\(D_2\)};
+
+    % Равенство под левой окружностью
+    \node at (0, -1.75) {\(\overline{\mathbb{C}} = D_1 \cup \Gamma_1 \cup D_2\)};
+
+    % Стрелка отображения между окружностями
+    \draw[->] (1.85, 0) -- (3.15, 0) node[midway, above] {\(w = f(z)\)};
+
+    % Правая окружность и области G_1, G_2, \Gamma_2
+    \coordinate (C2) at (4.8,0);
+    \draw (C2) circle (1.1);
+    \node at (C2) {\(G_1\)};
+    \node[below] at ([shift={(-65:1.1)}]C2) {\(\Gamma_2\)};
+    \node at (6.35, -0.45) {\(G_2\)};
+
+    % Равенство под правой окружностью
+    \node at (4.8, -1.75) {\(\overline{\mathbb{C}} = G_1 \cup \Gamma_2 \cup G_2\)};
+\end{tikzpicture}
+\end{center}
+
+Тогда либо \(f(D_1) = G_1\) и \(f(D_2) = G_2\), либо \(f(D_1) = G_2\) и \(f(D_2) = G_1\).
+\end{statement}
+
+\begin{proof}
+Покажем, что если \(z_1, z_2 \in D_1\), то ситуация \(w_1 = f(z_1) \in G_1\), \(w_2 = f(z_2) \in
+G_2\) невозможна. Доказательство будем вести от противного.
+\begin{center}
+\begin{tikzpicture}
+    % Левая окружность и области D_1, D_2, \Gamma_1
+    \coordinate (C1) at (0,0);
+    \draw (C1) circle (1.45);
+    \node at (-0.75, 0.75) {\(D_1\)};
+    \node[below] at (-65:1.45) {\(\Gamma_1\)};
+    \node at (1.85, -0.65) {\(D_2\)};
+
+    % Кривая \gamma и точки z_1, z^*, z_2, -d/c внутри D_1
+    \coordinate (Z1) at (-0.65, -0.65);
+    \coordinate (Zstar) at (-0.1, 0.1);
+    \coordinate (Z2) at (0.65, 0.35);
+    \coordinate (Pole) at (0.25, -0.5);
+
+    \draw (Z1) to[bend left=22] (Zstar) to[bend left=12] (Z2);
+    \node[above left] at (-0.42, -0.18) {\(\gamma\)};
+
+    \fill (Z1) circle (1.4pt) node[below=2pt] {\(z_1\)};
+    \fill (Zstar) circle (1.4pt) node[above=2pt] {\(z^*\)};
+    \fill (Z2) circle (1.4pt) node[right=2pt] {\(z_2\)};
+    \fill (Pole) circle (1.4pt) node[below right=-1pt, font=\footnotesize] {\(-\frac{d}{c}\)};
+
+    % Равенство под левой окружностью
+    \node at (0, -2.35) {\(\overline{\mathbb{C}} = D_1 \cup \Gamma_1 \cup D_2\)};
+
+    % Стрелка отображения между окружностями
+    \draw[->] (2.45, 0) -- (4.35, 0) node[midway, above=3pt] {\(w = f(z)\)};
+
+    % Правая окружность и области G_1, G_2, \Gamma_2
+    \coordinate (C2) at (6.6,0);
+    \draw (C2) circle (1.55);
+    \node at (5.8, 0.8) {\(G_1\)};
+    \node[below] at ([shift={(-65:1.55)}]C2) {\(\Gamma_2\)};
+    \node at (8.7, -0.75) {\(G_2\)};
+
+    % Кривая \gamma_1 = f(\gamma), пересекающая окружность в точке w^*
+    \coordinate (W1) at (6.45, -0.4);
+    \coordinate (Wstar) at ([shift={(18:1.55)}]C2);
+    \coordinate (W2) at (8.85, 0.2);
+
+    \draw (W1) to[bend left=22] (Wstar) to[bend left=10] (W2);
+    \node[above] at (9.15, 0.42) {\(\gamma_1 = f(\gamma)\)};
+
+    \fill (W1) circle (1.4pt) node[below=2pt] {\(w_1\)};
+    \fill (Wstar) circle (1.4pt) node[above left=2pt] {\(w^*\)};
+    \fill (W2) circle (1.4pt) node[below right=2pt] {\(w_2\)};
+
+    % Равенство под правой окружностью
+    \node at (6.6, -2.35) {\(\overline{\mathbb{C}} = G_1 \cup \Gamma_2 \cup G_2\)};
+\end{tikzpicture}
+\end{center}
+
+Рассмотрим дугу окружности \(\gamma\), соединяющую \(z_1\) и \(z_2\) внутри \(D_1\) и не проходящую
+через точку \(-\dfrac{d}{c}\). Тогда образом \(\gamma\) при \(w = f(z)\) является кривая
+\(\gamma_1\). Тогда \(\gamma_1\) соединяет \(w_1\) и \(w_2\) и пересекает \(\Gamma_2\) в точке
+\(w^*\). Так как \(w^* \in \Gamma_2\), то \(\exists z^* = f^{-1}(w^*) \in \gamma \cap \Gamma_1\),
+что невозможно. Аналогично для точек вне окружности. Таким образом, получаем либо \(f(D_1) \subset
+G_1\)
+и \(f(D_2) \subset G_2\), либо \(f(D_1) \subset G_2\) и \(f(D_2) \subset G_1\). В силу однозначности
+отображения \(f\) (утверждения \ref{33:dlo_inj}, \ref{33:dlo_surj}) получаем, что либо \(f(D_1) =
+G_1\) и \(f(D_2) = G_2\), либо \(f(D_1) = G_2\) и \(f(D_2) = G_1\).
+\end{proof}
+
+Введём специальные классы ДЛО.
+
+\begin{statement}\label{33:dlo_hp_to_circ_stmt}
+Пусть \(\im z_0 > 0\), \(\alpha \in \R\). Тогда:
+\begin{enumerate}
+    \item ДЛО
+    \begin{equation}\label{33_eq:dlo_hp_to_circ}
+        w = e^{i\alpha} \dfrac{z - z_0}{z - \overline{z_0}}, \quad \im z_0 > 0, \ \alpha \in \R,
+    \end{equation}
+    конформно отображает верхнюю полуплоскость на круг \(|w| < 1\);
+    \item любое конформное отображение верхней полуплоскости на круг \(|w| < 1\) может быть
+    представлено в виде \eqref{33_eq:dlo_hp_to_circ}.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Граница верхней полуплоскости задаётся параметрически: \(\partial D\colon z = t\), \(t \in \R\).
+Тогда, подставив в \eqref{33_eq:dlo_hp_to_circ}, получим границу преобразованной области:
+\(\partial G \colon w(t) = e^{i\alpha} \dfrac{t - z_0}{t - \overline{z_0}}\). При этом \(|w(t)| =
+|e^{i\alpha}| \cdot \left|\dfrac{t - z_0}{t - \overline{z_0}}\right|\). Так как \(t - z_0\) и
+\(t - \overline{z_0}\)~--- комплексно-сопряжённые величины, то \(|w(t)| = 1 \cdot 1 = 1\). Таким
+образом, получено, что образ границы верхней полуплоскости при отображении
+\eqref{33_eq:dlo_hp_to_circ}~--- единичная окружность. Так как \(w(z_0) = 0\), то \(z_0\)
+отображается в центр окружности. Используя утверждение \ref{33:image_to_image}, получаем, что верхняя
+полуплоскость отображается на круг \(|w| < 1\).
+
+Посчитаем \(w'(z) = e^{i\alpha} \dfrac{z - \overline{z_0} - z + z_0}{(z - \overline{z_0})^2} =
+e^{i\alpha} \dfrac{z_0 - \overline{z_0}}{(z - \overline{z_0})^2}\). Таким образом, \(w'(z_0) =
+e^{i\alpha} \dfrac{1}{z_0 - \overline{z_0}} = \dfrac{e^{i\alpha}}{2i \im z_0} = \dfrac{1}{2\im z_0}
+e^{i(\alpha - \pi/2)}\). Получили, что \(\arg w'(z_0) = \alpha - \frac{\pi}{2}\).
+
+Теперь пусть \(w = f(z)\)~--- некоторое конформное отображение верхней полуплоскости на круг
+\(|w| < 1\). Пусть \(z_0\colon \im z_0 > 0\), \(f(z_0) = 0\). Пусть \(\arg f'(z_0) = \alpha\).
+Возьмём изменённое преобразование вида \eqref{33_eq:dlo_hp_to_circ}: \(w = e^{i\beta} \cdot
+\dfrac{z - z_0}{z - \overline{z_0}}\), где \(\beta = \alpha + \dfrac{\pi}{2}\). Тогда
+\(\arg w'(z_0) = \beta - \frac{\pi}{2} = \alpha\) и \(w(z_0) = 0\). По теореме Римана (утверждение
+\ref{32:riemann}) \(f(z)\) совпадает с \(w(z)\).
+\end{proof}
+
+\begin{statement}\label{33:dlo_circ_to_circ_stmt}
+Пусть \(|z_0| < 1\), \(\alpha \in \R\). Тогда:
+\begin{enumerate}
+\item любое ДЛО вида
+\begin{equation}\label{33_eq:dlo_circ_to_circ}
+    w = e^{i\alpha} \dfrac{z - z_0}{1 - z\overline{z_0}}
+\end{equation}
+    отображает область \(D\colon |z| < 1\) на \(G\colon |w| < 1\);
+\item любое конформное отображение круга \(D\) на \(G\) записывается в виде
+    \eqref{33_eq:dlo_circ_to_circ}.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Граница \(\partial D\colon z = e^{it}\), где \(t \in [0; 2\pi]\). Подставляя в
+\eqref{33_eq:dlo_circ_to_circ}, получим \(w(t) = e^{i\alpha} \dfrac{e^{it} - z_0}{1 - e^{it}
+\overline{z_0}} = e^{i(\alpha - t)} \cdot \dfrac{e^{it} - z_0}{e^{-it} - \overline{z_0}}\). Получаем,
+что \(|w| = 1\), при этом \(w(z_0) = 0\), то есть первая часть утверждения доказана (утверждение
+\ref{33:image_to_image}).
+
+Для отображения вида \eqref{33_eq:dlo_circ_to_circ} имеем \(w(z_0) = 0\), \(\arg w'(z_0) = \alpha\).
+Пусть \(f(z)\)~--- некоторое конформное отображение круга \(D\) на \(G\). Пусть \(|z_0| < 1\),
+\(f(z_0) = 0\), \(\arg f'(z_0) = \alpha\). Тогда возьмём отображение вида
+\eqref{33_eq:dlo_circ_to_circ} с исходными параметрами. Выполняются условия теоремы Римана
+(утверждение \ref{32:riemann}), а значит, отображения совпадают.
+\end{proof}
+
+\begin{statement}\label{33:dlo_3points}
+Пусть \(z_1, z_2, z_3 \in \oCo\)~--- попарно различные точки, \(w_1, w_2, w_3 \in \oCo\)~--- тоже
+попарно различные точки. Тогда \(\exists!\) ДЛО \(w = f(z)\colon w_n = f(z_n)\), \(n \in \{1, 2,
+3\}\).
+\end{statement}
+
+\begin{proof}
+Пусть все точки конечны. Рассмотрим ДЛО \(\zeta = g(z) = \dfrac{z - z_1}{z - z_2} \cdot \dfrac{z_3 -
+z_2}{z_3 - z_1}\). Также рассмотрим \(\zeta = h(w) = \dfrac{w - w_1}{w - w_2} \cdot \dfrac{w_3 -
+w_2}{w_3 - w_1}\).
+\[
+\begin{tikzcd}[row sep=small, column sep=large]
+z \arrow[r, "g"] & \zeta & w \arrow[l, "h"'] \\
+z_1 & 0 & w_1 \\
+z_2 & \infty & w_2 \\
+z_3 & 1 & w_3
+\end{tikzcd}
+\]
+
+В силу группового свойства (утверждение \ref{33:dlo_group}) \(w = f(z) = h^{-1}(g(z))\) есть ДЛО,
+удовлетворяющее условиям утверждения. Оно записывается в виде:
+\begin{equation*}
+    \dfrac{z - z_1}{z - z_2} \cdot \dfrac{z_3 - z_2}{z_3 - z_1} = \dfrac{w - w_1}{w - w_2} \cdot
+    \dfrac{w_3 - w_2}{w_3 - w_1}.
+\end{equation*}
+
+Пусть даны два ДЛО \(f_1, f_2\colon w_n = f_1(z_n) = f_2(z_n)\). Рассмотрим отображение \(f(z) =
+f_2^{-1}(f_1(z))\), при котором \(f(z_k) = z_k\). Так как выполняется групповое свойство ДЛО
+(утверждение \ref{33:dlo_group}), то \(f(z_k) = \dfrac{az_k + b}{cz_k + d} = z_k\), или \(cz_k^2 +
+(d-a)z_k - b = 0\). Так как это равенство выполняется в трёх узлах, то оно тождественно равно нулю,
+то есть \(c = 0\), \(d = a\), \(-b = 0\). Получаем, что \(f \equiv z\), а значит, \(f_1\) и \(f_2\)
+совпадают.
+
+Теперь рассмотрим случай, когда одна из точек (для определённости \(z_3\)) бесконечна. Вручную
+проверяем, что преобразование \(\dfrac{z - z_1}{z - z_2} = \dfrac{w - w_1}{w - w_2} \cdot
+\dfrac{w_3 - w_2}{w_3 - w_1}\) существует. Аналогично для других случаев (\(w_3 = \infty\) или
+одновременно \(z_3 = w_3 = \infty\)). Для запоминания таких преобразований можно использовать
+мнемоническое правило, что \(\dfrac{x_3 - x_2}{x_3 - x_1} \sim 1\) для \(x_3 = \infty\), \(x_1, x_2
+\ne \infty\), где \(x\)~--- либо \(z\), либо \(w\) во всех случаях.
+\end{proof}

@@ -1,0 +1,111 @@
+\Section{Теорема единственности для регулярных функций}
+
+Пусть \(f(z)\) регулярна в \(z_0\). Тогда существует окрестность этой точки \(B_R(z_0)\), в которой
+\(f(z)\) представима в виде \(f(z) = \sum\limits_{k = 0}^\infty c_k (z-z_0)^k\) (следствие
+\ref{18:reg_power_series}).
+
+\begin{definition}\label{20:def_zero}
+    Точка \(z_0\)~--- \textit{нуль функции \(f\)}, если \(f(z_0) = 0\), то есть \(c_0 = 0\). Точка
+    \(z_0\)~--- \textit{нуль порядка \(n\)}, если \(c_n \ne 0\), но \(\forall k < n \rightarrow
+    c_k = 0\). Если все \(c_k = 0\), то \(z_0\)~--- \textit{нуль бесконечного порядка}.
+\end{definition}
+
+\begin{example}
+    \(\sin{z^3} = z^3 - \dfrac{z^9}{6} + \dots\). Нуль \(z = 0\) является нулём порядка \(3\) (также
+    можно обозначать \(\mathbb{H}_3\)).
+\end{example}
+
+\begin{statement}[Изолированность нулей конечного порядка]\label{20:isolated_zeros}
+    Пусть \(z_0\)~--- нуль порядка \(n\) регулярной функции \(f\). Тогда \(\exists
+    \mathring{B}_{R_1}(z_0)\colon f(z) \ne 0 \, \forall z \in \mathring{B}_{R_1}(z_0)\).
+\end{statement}
+
+\begin{proof}
+    По определению имеем разложение в ряд Тейлора в некоторой окрестности \(B_R(z_0)\): \(f(z) =
+    c_n(z-z_0)^n + c_{n+1}(z-z_0)^{n+1} + \dots = (z-z_0)^n(c_n + c_{n+1} (z-z_0) + \dots)\). В этом
+    представлении \(c_n \ne 0\). Ряд в скобках сходится в \(B_R(z_0)\), поэтому сумма этого ряда
+    непрерывна в этой окрестности, а значит, \(\exists B_{R_1}(z_0)\) (\(R_1 \le R\)), в которой
+    эта сумма не равна нулю. Тогда \(f(z) \hm\ne 0 \, \forall z \in \mathring{B}_{R_1}(z_0)\).
+\end{proof}
+
+\begin{statement}[Теорема единственности]\label{20:uniqueness}
+    Пусть:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item \(f(z)\) регулярна в области \(G \subset \Co\);
+        \item \(\forall z \in E \subset G \rightarrow f(z) = 0\);
+        \item \(\exists z_0 \in G\)~--- предельная точка для множества \(E\).
+    \end{enumerate}
+    Тогда \(f(z) \equiv 0\) в области \(G\).
+\end{statement}
+
+\begin{proof}
+    \textbf{Шаг 1.} Так как \(z_0\)~--- предельная точка для \(E\), то \(\exists \{z_n\} \subset
+    E\)~--- последовательность попарно различных точек (\(z_n \ne z_0\)) такая, что \(z_n
+    \rightarrow z_0\) при \(n \rightarrow \infty\). В силу непрерывности \(f(z)\) в \(z_0\) имеем
+    \(f(z_0) = \lim\limits_{n \rightarrow \infty} f(z_n) = 0\), то есть \(z_0\)~--- неизолированный
+    нуль регулярной функции \(f\). По утверждению \ref{20:isolated_zeros} это нуль бесконечного
+    порядка (все \(c_k = 0\)), а значит, по следствию \ref{18:reg_power_series} \(f(z) \equiv 0\) в
+    любом круге \(B_R(z_0) \subset G\).
+
+    \textbf{Шаг 2.} Зафиксируем \(z_1 \in G\), \(z_1 \ne z_0\). Покажем, что \(f(z_1) = 0\).
+    Предположим противное, то есть \(f(z_1) \ne 0\). Тогда в силу непрерывности \(f(z)\) существует
+    \(B_{R_1}(z_1) \colon f(z) \ne 0\). Определим простую непрерывную кривую \(\gamma \subset
+    G\colon z = z(t), \, t \in [a, b], \, z(a) = z_0, \, z(b) = z_1\) (например, простую ломаную).
+
+    \begin{center}
+    \begin{tikzpicture}
+    % Левый круг: центр z0, радиус R
+    \draw[thick] (0,0) circle (1.5);
+    \filldraw (0,0) circle (1.5pt) node[below=4pt] {$z_0$};
+    \draw[thick, ->] (0,0) -- (45:1.5) node[pos=0.75, below=5pt] {$R$};
+
+    % Кривая от z0 к z*
+    \draw[thick] (0,0) to[out=-20, in=190] (4, -0.4) to[out=10, in=180] (9,0);
+
+    % Средний круг: обычная окружность, сплошная точка z*, радиус R*
+    \begin{scope}[shift={(9,0)}]
+        \draw[thick] (0,0) circle (1.8);
+        \filldraw (0,0) circle (1.5pt) node[below=6pt] {$z^*$};
+        \draw[thick, ->] (0,0) -- (50:1.8) node[pos=0.25, above=5pt] {$R^*$};
+    \end{scope}
+
+    % Кривая от z* к z1
+    \draw[thick] (9,0) to[out=10, in=170] (11.5, 0.4) to[out=-10, in=165] (13.5, 0.1);
+
+    % Правый круг: центр z1, радиус R1
+    \begin{scope}[shift={(13.5, 0.1)}]
+        \draw[thick] (0,0) circle (1.0);
+        \filldraw (0,0) circle (1.5pt) node[below=4pt] {$z_1$};
+        \draw[thick, ->] (0,0) -- (45:1.0) node[pos=0.85, below=5pt] {$R_1$};
+    \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    Пусть \(t^* = \inf\limits_{t \in [a, b]}\{t \colon f(z(t)) \ne 0\}\) (множество непусто, так как
+    \(b\) принадлежит ему). Из шага 1 и непрерывности \(z(t)\) следует, что \(t^* > a\). Пусть
+    \(z^* = z(t^*)\). Тогда \(\exists B_{R^*}(z^*) \subset G\). В силу определения \(t^*\)
+    \(\forall t \in [a, t^*) \rightarrow f(z(t)) = 0\). В точке \(z^*\) имеем \(f(z^*) =
+    \lim\limits_{t \rightarrow t^* - 0} f(z(t)) = 0\) в силу непрерывности сложной функции
+    \(f(z(t))\) (в частности, \(t^* < b\), так как \(f(z^*) = 0 \ne f(z_1)\)). Поскольку \(\gamma\)
+    ~--- простая кривая, \(z(t) \ne z^*\) при \(t < t^*\), а значит, \(z^*\)~--- неизолированный
+    нуль регулярной функции \(f\). Тогда по утверждению \ref{20:isolated_zeros} это нуль
+    бесконечного порядка, а значит, \(f(z) \equiv 0\) в \(B_{R^*}(z^*)\).
+
+    В силу непрерывности \(z(t)\) имеем: \(\exists \delta > 0 \colon \forall t \in (t^*-\delta,
+    t^*+\delta) \rightarrow |z(t) - z^*| < R^*\), то есть \(z(t) \in B_{R^*}(z^*)\). Но тогда
+    \(f(z(t)) = 0\) при \(a \le t \le t^* + \delta\). Это противоречит определению \(t^*\).
+\end{proof}
+
+\begin{corollary}\label{20:uniqueness_two}
+    Пусть:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item \(f(z), g(z)\) регулярны в области \(G \subset \Co\);
+        \item \(\forall z \in E \subset G \rightarrow f(z) = g(z)\);
+        \item \(\exists z_0 \in G\)~--- предельная точка для множества \(E\).
+    \end{enumerate}
+    Тогда \(f(z) \equiv g(z)\) в области \(G\).
+\end{corollary}
+
+\begin{corollary}\label{20:uniqueness_elem}
+    Любая элементарная функция имеет не более одного регулярного продолжения из \(\R\) в \(\Co\).
+\end{corollary}

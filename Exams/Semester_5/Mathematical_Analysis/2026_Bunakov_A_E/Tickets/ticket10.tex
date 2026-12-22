@@ -1,0 +1,164 @@
+\Section{Ряд Лорана и его кольцо сходимости. Разложение в ряд Лорана функции, регулярной в кольце.
+Неравенства Коши для коэффициентов ряда}
+
+Будем обозначать ряд \(\sum\limits_{n = -\infty}^{+\infty} c_n(z-z_0)^n = \sum\limits_{n = -\infty}
+^{-1}\dots + \sum\limits_{n = 0}^{+\infty}\dots = N_1 + N_2\) как \((*)\). \(z_0\)~--- центр
+разложения. Ряд \((*)\) сходится в точке \(z\), если сходятся оба ряда \(N_1\) и \(N_2\), где
+\(N_2\)~--- степенной ряд, а \(N_1\)~--- результат подстановки \(w = \dfrac{1}{z-z_0}\) в степенной
+ряд \(\sum\limits_{m = 1}^{+\infty}c_{-m}w^m\), который будем обозначать как \((**)\). Пусть
+\(r\)~--- радиус сходимости ряда \(N_2\), а \(\rho\)~--- радиус сходимости ряда \((**)\). Если
+\(\rho = 0\), то \(N_1\) не определён ни при каком \(z\). Если \(\rho > 0\), то ряд \(N_1\) сходится
+при \(|z-z_0| > \dfrac{1}{\rho}\).
+
+\begin{definition}\label{22:def_laurent_ring}
+    Если \(\dfrac{1}{\rho} < r\), то множество \(\dfrac{1}{\rho} < |z - z_0| < r\) называется
+    \textit{кольцом сходимости} ряда \((*)\).
+\end{definition}
+
+\begin{example}
+    Ряд Лорана может не иметь кольца сходимости вовсе. Например, \(\sum\limits_{n = -\infty}^
+    {+\infty} z^n\).
+\end{example}
+
+Заметим, что ряд \(N_2\) сходится локально равномерно в \(|z-z_0| < r\) (замечание
+\ref{21:power_series_lrc}). Обоснуем, почему ряд \(N_1\) сходится локально равномерно в \(|z-z_0| >
+\dfrac{1}{\rho}\). Ряд \((**)\) сходится локально равномерно в круге \(|w| < \rho\) из теоремы Абеля
+(теорема \ref{13:abel}, замечание \ref{21:power_series_lrc}). Пусть \(E\)~--- произвольный компакт,
+который содержится в \(|z-z_0| > \dfrac{1}{\rho}\). Образ \(E\) при непрерывном отображении
+\(\dfrac{1}{z-z_0}\) есть компакт \(D \subset \{|w|<\rho\}\). На \(D\) ряд \((**)\) сходится
+равномерно вследствие теоремы Абеля (теорема \ref{13:abel}), а значит, ряд \(N_1\) сходится
+равномерно на \(E\). Вследствие произвольности \(E\) доказана локально равномерная сходимость
+\(N_1\) в \(|z-z_0| > \dfrac{1}{\rho}\). Из этих фактов, а также первой и второй теорем Вейерштрасса
+(утверждения \ref{21:1_th_veiershtrassa}, \ref{21:2_th_veiershtrassa}, замечание
+\ref{21:weierstrass_series}) следует доказательство следующего утверждения:
+
+\begin{statement}\label{22:laurent_reg_diff}
+    Верно следующее:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item в кольце сходимости \(K\) сумма ряда \((*)\)~--- регулярная функция;
+        \item сумму ряда Лорана в этом кольце можно почленно дифференцировать.
+    \end{enumerate}
+\end{statement}
+
+\begin{statement}\label{22:laurent_expansion}
+    Пусть \(f(z)\) регулярна в \(K\colon \, 0 \le R_1 < |z-z_0|< R_2 \le +\infty\). Тогда в \(K\)
+    существует и единственно разложение в ряд Лорана \(f(z) = \sum\limits_{n = -\infty}^{-1} c_n
+    (z-z_0)^n + \sum\limits_{n=0}^{\infty} c_n (z\hm-z_0)^n\) и
+    \begin{equation}\label{22_eq:laurent_coeffs}
+        c_n = \dfrac{1}{2 \pi i} \int\limits_{|\zeta - z_0| = \rho \in (R_1, R_2)}
+        \dfrac{f(\zeta) d\zeta}{(\zeta - z_0)^{n+1}}, \quad n \in \Z.
+    \end{equation}
+\end{statement}
+
+\begin{proof}
+    Пусть \(z \in K\) фиксировано. Выберем и зафиксируем \(r_1, r_2\) такие, что \(R_1 < r_1 <
+    |z-z_0| \hm< r_2 < R_2\).
+
+    \noindent
+    \begin{minipage}[c]{0.3\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.6]
+            % Центр окружностей
+            \coordinate (O) at (0,0);
+
+            % Окружности
+            \draw[thick] (O) circle (0.6);
+            \draw[dashed, thick] (O) circle (1.3);
+            \draw[dashed, thick] (O) circle (2.5);
+            \draw[thick] (O) circle (3.8);
+
+            % Стрелки радиусов в порядке возрастания
+            \draw[->, >=stealth, blue, thick] (O) -- (135:0.6)
+                node[pos=0.65, anchor=south east, inner sep=2pt] {\scriptsize $R_1$};
+            \draw[->, >=stealth, red, thick] (O) -- (45:1.3)
+                node[anchor=south west, inner sep=2pt] {\scriptsize $r_1$};
+            \draw[->, >=stealth, orange, thick] (O) -- (-45:2.5)
+                node[anchor=north west, inner sep=2pt] {\scriptsize $r_2$};
+            \draw[->, >=stealth, violet, thick] (O) -- (210:3.8)
+                node[anchor=north east, inner sep=2pt] {\scriptsize $R_2$};
+
+            % Центральная точка
+            \fill (O) circle (2pt);
+        \end{tikzpicture}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.67\textwidth}
+        По интегральной формуле Коши (утверждение \ref{18:int_formula}) для \(f(z)\) в ОСПГ \(D =
+        \{|z\hm-z_0| \in (r_1, r_2)\}\) имеем:
+        \begin{equation}\label{22_eq:laurent_split}
+            f(z) = \dfrac{1}{2 \pi i} \int\limits_{|\zeta-z_0| = r_2} \dfrac{f(\zeta) d\zeta}
+            {\zeta - z} - \dfrac{1}{2 \pi i} \int\limits_{|\zeta-z_0| = r_1} \dfrac{f(\zeta) d\zeta}
+            {\zeta - z} = N_2 + N_1.
+        \end{equation}
+
+        \(N_2\)~--- интеграл Коши. Так как круг \(|\zeta - z_0| < r_2\) не пересекается с
+        окружностью \(|\zeta - z_0| = r_2\), то по утверждению \ref{14:int_koshi} \(N_2 =
+        \sum\limits_{n = 0}^\infty c_n (z-z_0)^n\), где
+        \begin{equation}\label{22_eq:laurent_c_n_r2}
+            c_n = \dfrac{1}{2 \pi i} \int\limits_{|\zeta - z_0| = r_2} \dfrac{f(\zeta) d\zeta}
+            {(\zeta - z_0)^{n+1}}.
+        \end{equation}
+    \end{minipage}
+
+    Рассмотрим \(N_1\). Имеем следующее:
+    \begin{equation}\label{22_eq:laurent_geom}
+        - \dfrac{1}{\zeta - z} = \dfrac{1}{z - \zeta} = \dfrac{1}{(z-z_0) - (\zeta - z_0)} =
+        \dfrac{1}{z-z_0} \dfrac{1}{1 - \frac{\zeta - z_0}{z - z_0}} =
+        \sum\limits_{n=0}^{+\infty} \dfrac{(\zeta - z_0)^n}{(z - z_0)^{n+1}}.
+    \end{equation}
+
+    Ряд в правой части \eqref{22_eq:laurent_geom} сходится равномерно на \(|\zeta - z_0| = r_1\) по
+    признаку Вейерштрасса (утверждение \ref{10:weierstrass_m_test}), так как
+    \(\left|\dfrac{\zeta - z_0}{z - z_0}\right| = \dfrac{r_1}{|z - z_0|} < 1\). Тогда из
+    \eqref{22_eq:laurent_geom} следует:
+    \begin{equation}\label{22_eq:laurent_geom_f}
+        - \dfrac{f(\zeta)}{2 \pi i} \dfrac{1}{\zeta - z} = \sum\limits_{n=0}^{+\infty}
+        \dfrac{f(\zeta)}{2 \pi i} \dfrac{(\zeta - z_0)^n}{(z - z_0)^{n+1}}.
+    \end{equation}
+
+    Этот ряд сходится равномерно на окружности \(|\zeta - z_0| = r_1\) в силу ограниченности
+    \(f(\zeta)\). Интегрируя \eqref{22_eq:laurent_geom_f} почленно (утверждение
+    \ref{11:int_term_by_term}), имеем:
+    \begin{align}\label{22_eq:laurent_N1}
+        N_1 &= \sum\limits_{n=0}^{+\infty} \left(\dfrac{1}{2 \pi i}\int\limits_{|\zeta - z_0| = r_1}
+        f(\zeta) (\zeta - z_0)^n d\zeta\right) (z-z_0)^{-n-1} = \nonumber \\
+        &= \sum\limits_{m = -\infty}^{-1} \left(\dfrac{1}{2 \pi i} \int\limits_{|\zeta - z_0| = r_1}
+        \dfrac{f(\zeta) d\zeta}{(\zeta - z_0)^{m+1}}\right) (z-z_0)^m.
+    \end{align}
+
+    Итак, доказана возможность разложения в ряд Лорана для любого \(z \in \{R_1 < |z-z_0| < R_2\}\).
+    Осталось доказать, что в формулах \eqref{22_eq:laurent_c_n_r2} и \eqref{22_eq:laurent_N1} можно
+    взять любое \(\rho \in (R_1, R_2)\).
+
+    Зафиксируем \(R_1 < \rho_1 < \rho_2 < R_2\) и зафиксируем \(n \in \Z\). Функция \(g(\zeta) =
+    \dfrac{1}{2 \pi i} \dfrac{f(\zeta)}{(\zeta - z_0)^{n+1}}\) регулярна в замыкании ОСПГ
+    \(\rho_1 \le |\zeta - z_0| \le \rho_2\). По интегральной теореме Коши для этой ОСПГ (утверждение
+    \ref{17:int_koshi_ogr_ospg}, пример \ref{17:ex_ring}) имеем:
+    \[
+        \int\limits_{|\zeta - z_0| = \rho_1} g(\zeta) d\zeta =
+        \int\limits_{|\zeta - z_0| = \rho_2} g(\zeta) d\zeta.
+    \]
+
+    Докажем единственность разложения в ряд Лорана. Зафиксируем \(\rho \in (R_1, R_2)\). Тогда
+    \(\int\limits_{|z-z_0| = \rho} \dfrac{dz}{z-z_0} = 2 \pi i\). Пусть в кольце есть два разложения
+    \(\sum\limits_{n = -\infty}^{+\infty} c_n (z-z_0)^n \equiv \sum\limits_{n = -\infty}^{+\infty}
+    d_n (z\hm-z_0)^n\). Зафиксируем \(m \in \Z\). Тогда \(\sum\limits_{n = -\infty}^{+\infty} c_n
+    (z-z_0)^{m+n} \equiv \sum\limits_{n = -\infty}^{+\infty} d_n (z-z_0)^{m+n}\). Поскольку ряды
+    Лорана сходятся равномерно на компакте \(|z-z_0| = \rho\), интегрируя почленно по окружности
+    \(|z-z_0| = \rho\) (утверждение \ref{11:int_term_by_term}), получаем
+    \(\sum\limits_{n = -\infty}^{+\infty} c_n \int\limits_{|z-z_0| = \rho} (z-z_0)^{m+n} dz =
+    \sum\limits_{n = -\infty}^{+\infty} d_n \int\limits_{|z-z_0| = \rho}(z-z_0)^{m+n} dz\). Все
+    интегралы занулятся, за исключением \(n+m = -1\), так как при всех остальных \(n\)
+    подынтегральная функция имеет первообразную (утверждение \ref{12:int_kontur}), а значит,
+    \(c_{-m-1} \cdot 2 \pi i = d_{-m-1} \cdot 2 \pi i\). В силу произвольности \(m\) получаем
+    \(c_n = d_n\), \(\forall n \in \Z\).
+\end{proof}
+
+Рассмотрим неравенство Коши для коэффициентов ряда Лорана. Пусть \(\rho \in (R_1, R_2)\) фиксировано
+и \(M(\rho) = \max\limits_{|\zeta - z_0| = \rho} |f(\zeta)|\). По формулам об оценке интегралов
+\eqref{11_eq:int_estimate} и \eqref{22_eq:laurent_coeffs} получаем следующее:
+\begin{equation}\label{22:cauchy_unequality}
+    |c_n| = \left|\dfrac{1}{2 \pi i} \int\limits_{|\zeta - z_0| = \rho} \dfrac{f(\zeta) d\zeta}
+    {(\zeta - z_0)^{n+1}}\right| \le \dfrac{1}{2 \pi} \dfrac{M(\rho)}{\rho^{n+1}} 2\pi \rho =
+    \dfrac{M(\rho)}{\rho^{n}}.
+\end{equation}

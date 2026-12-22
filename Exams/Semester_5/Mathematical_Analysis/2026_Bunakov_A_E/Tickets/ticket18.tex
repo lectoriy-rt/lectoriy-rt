@@ -1,0 +1,118 @@
+\Section{Принцип аргумента. Теорема Руше и её применение для доказательства основной теоремы
+алгебры}
+
+\begin{statement}[Принцип аргумента]\label{27:principe_of_argument}
+Пусть выполняется:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(G\)~--- ограниченная ОСПГ;
+\item \(f(z)\) регулярна в \(\overline{G}\) за исключением, быть может, полюсов;
+\item \(\forall z \in \partial G \colon f(z) \ne 0\).
+\end{enumerate}
+Тогда:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(f(z)\) имеет в \(G\) конечное число полюсов и конечное число нулей;
+\item \(\darg{\partial G}{f(z)} = 2\pi(N-P)\), где \(N\)~--- число нулей с учётом их порядка,
+    \(P\)~--- число полюсов с учётом их порядка.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item Пусть полюсов бесконечно много. Тогда, так как \(\overline{G}\)~--- компакт, \(\exists z^*
+    \in \overline{G}\)~--- предельная точка полюсов. Но \(z^*\) не может лежать в \(\overline{G}\),
+    так как она является неизолированной особой точкой, а значит, \(f(z)\) не может быть в ней ни
+    регулярной, ни иметь полюс (противоречие с условием 2).
+
+    Пусть нулей бесконечно много. Тогда аналогично существует \(z^{**} \in \overline{G}\)~---
+    предельная точка нулей. В силу условия 3 она не может лежать на границе, тогда \(z^{**} \in G\).
+    Точка \(z^{**}\) не может быть полюсом (иначе \(|f(z)| \to \infty\) при \(z \to z^{**}\)),
+    поэтому \(z^{**} \in D\), где \(D = G \setminus \{\text{полюса}\}\)~--- область. По теореме
+    единственности (утверждение \ref{20:uniqueness}) \(f(z) \equiv 0\) в \(D\), а значит, по
+    непрерывности \(f(z) \equiv 0\) на \(\partial G\). Это также противоречит условию 3.
+\item Пусть \(F(z) = \dfrac{f'(z)}{f(z)}\). Рассмотрим (теорема Коши о вычетах, утверждение
+    \ref{24:th_koshi_residue}) \(\int\limits_{\partial G} \dfrac{f'(z)}{f(z)} \, dz =
+    \int\limits_{\partial G} F(z) \, dz = 2 \pi i \left(\sum \res\limits_{\text{нули \(f\)}} F(z) +
+    \sum \res\limits_{\text{полюса \(f\)}} F(z)\right)\).
+
+    Обозначим нули \(f\) как \(a_1, \dots, a_k\), их порядки как \(n_1, \dots, n_k\) соответственно.
+    Тогда \(\sum\limits_{l = 1}^k n_l = N\). В окрестности нуля \(a_l\) имеем \(f(z) = (z -
+    a_l)^{n_l} \cdot g_l(z)\), при этом \(g_l(z)\) регулярна в \(a_l\) и \(g_l(a_l) \ne 0\). Тогда
+    \(f'(z) = n_l(z-a_l)^{n_l - 1} \cdot g_l(z) + (z - a_l)^{n_l} \cdot g_l'(z)\) и \(F(z) =
+    \dfrac{n_l}{z-a_l} + \dfrac{g_l'(z)}{g_l(z)}\), а значит, \(\res\limits_{z = a_l} F(z) =
+    \res\limits_{z = a_l} \dfrac{n_l}{z - a_l} + \res\limits_{z = a_l} \dfrac{g_l'(z)}{g_l(z)} =
+    n_l\). Второе слагаемое равно нулю, так как вычет регулярной функции равен нулю (замечание
+    \ref{24:note_res_reg}).
+
+    Обозначим полюса \(f\) как \(b_1, \dots, b_s\) и их порядки как \(p_1, \dots, p_s\), тогда
+    \(\sum\limits_{l = 1}^s p_l = P\). В проколотой окрестности \(\mathring{B}(b_l)\) имеем
+    \(f(z) = (z - b_l)^{-p_l} h(z)\), где \(h(z)\) регулярна в \(B(b_l)\) и \(h(b_l) \ne 0\), а
+    значит, \(F(z) = \dfrac{-p_l}{z - b_l} + \dfrac{h'(z)}{h(z)}\). Тогда \(\res\limits_{z = b_l}
+    F(z) = -p_l\).
+
+    По теореме Коши о вычетах (утверждение \ref{24:th_koshi_residue}) \(\int\limits_{\partial G}
+    F(z) \, dz = 2 \pi i \sum \res F(z) = 2\pi i (N-P)\), а значит (замечание
+    \ref{26:note_darg_knd}), \(\darg{\partial G} f(z) = 2 \pi (N - P)\).
+\end{enumerate}
+\end{proof}
+
+\begin{statement}[Теорема Руше]\label{27:th_rusche}
+Пусть выполняется:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(G\)~--- ограниченная ОСПГ;
+\item \(f(z), g(z)\) регулярны в \(\overline{G}\);
+\item \(\forall z \in \partial G \colon |g(z)| < |f(z)|\).
+\end{enumerate}
+Тогда:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item \(f(z)\) и \(f(z) + g(z)\) не имеют нулей на границе \(G\);
+\item в \(G\) функции \(f(z)\) и \(f(z) + g(z)\) имеют одинаковое число нулей с учётом их порядка.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+\item Пусть найдётся такое \(z_0 \in \partial G\), что \(f(z_0) = 0\). Тогда \(|g(z_0)| < |f(z_0)| =
+    0\)~--- противоречие (модуль комплексного числа~--- неотрицательная функция). Пусть найдётся
+    такое \(z_1 \in \partial G\), что \(f(z_1) + g(z_1) = 0\). Тогда \(f(z_1) = -g(z_1)\) и
+    \(|f(z_1)| = |g(z_1)|\)~--- противоречие с условием 3.
+\item Пусть \(N_{f+g}\)~--- число нулей \(f+g\) в \(G\), \(N_f\)~--- число нулей \(f\) в \(G\). По
+    логарифмическому тождеству (утверждение \ref{26:log_identity})
+    \begin{equation}\label{27_eq:darg_for_rusche}
+        \darg{\partial G}{(f+g)} = \darg{\partial G}{f\left(1 + \dfrac{g}{f}\right)} =
+        \darg{\partial G}{f} + \darg{\partial G}{\left(1 + \dfrac{g}{f}\right)}.
+    \end{equation}
+
+    По принципу аргумента (утверждение \ref{27:principe_of_argument}) \(\darg{\partial G}{(f+g)} =
+    2\pi N_{f+g}\), \(\darg{\partial G}{f} = 2 \pi N_f\). Пусть \(\partial G = \gamma_1 \cup \dots
+    \cup \gamma_m\). Тогда (замечание \ref{26:note_darg_knd}) \(\darg{\partial G}{\left(1 +
+    \dfrac{g}{f}\right)} = \sum\limits_{k = 1}^m \darg{\gamma_k}{\left(1 + \dfrac{g}{f}\right)}\).
+    Обозначив \(w = h(z) = \left(1 + \dfrac{g}{f}\right)\), \(\Gamma_k = h(\gamma_k)\), получим:
+    \(\darg{\partial G}{\left(1 + \dfrac{g}{f}\right)} = \sum\limits_{k = 1}^m \darg{\Gamma_k}{w}\).
+    При этом \(|w - 1| = \left|\dfrac{g(z)}{f(z)}\right| < 1\). Так как все контуры \(\Gamma_k\)
+    находятся в этой области (\(|w - 1| < 1\)), не содержащей точку \(w = 0\), то \(I_k =
+    \int\limits_{\Gamma_k} \dfrac{dw}{w} = 0\) вследствие регулярности подынтегральной функции в
+    указанной односвязной области (теорема \ref{17:cauchy_simply_connected}), а значит, и
+    \(\darg{\partial G}{\left(1 + \dfrac{g}{f}\right)} = \sum\limits_{k = 1}^m \im I_k = 0\). Тогда
+    \eqref{27_eq:darg_for_rusche} переписывается в виде \(2 \pi N_{f+g} = 2\pi N_f + 0\), откуда
+    вытекает доказываемое равенство.
+\end{enumerate}
+\end{proof}
+
+\begin{statement}[Основная теорема алгебры]\label{27:fta}
+Любой многочлен \(P(z)\) степени \(n \ge 1\) с комплексными коэффициентами имеет в комплексной
+плоскости ровно \(n\) корней с учётом их кратности.
+\end{statement}
+
+\begin{proof}
+Представим многочлен в виде \(P(z) = z^n + a_{n-1}z^{n-1} + \dots + a_1 z + a_0\). Пусть \(R >
+\max \left\{1, \sum\limits_{k=0}^{n-1} |a_k|\right\}\). Применим теорему Руше (утверждение
+\ref{27:th_rusche}) для \(G = \{|z| < R\}\), \(f = z^n\). На границе \(G\), то есть при \(|z| = R\),
+верно \(|g(z)| \le |a_{n-1}||z^{n-1}| + \dots + |a_1||z| + |a_0| = |a_{n-1}| R^{n-1} + \dots +
+|a_1| R + |a_0| \le R^{n-1}(|a_{n-1}| + \dots + |a_0|) < R^n = |f(z)|\). Тогда количество корней
+\(P(z) = 0\) совпадает с количеством корней \(z^n = 0\) в \(G\), то есть равно \(n\).
+\end{proof}
+
+\begin{note}
+Помимо основного утверждения \ref{27:fta}, доказано, что все нули многочлена лежат в круге \(|z| \le
+\max\left\{1, \sum\limits_{k=0}^{n-1} |a_k|\right\}\).
+\end{note}

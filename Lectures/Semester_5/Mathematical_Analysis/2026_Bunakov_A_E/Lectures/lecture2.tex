@@ -1,26 +1,26 @@
-\Section{Множества и кривые в \(\Co\)}
+\Section{Множества и кривые в \texorpdfstring{\(\Co\)}{C}}
 
-\begin{definition}
+\begin{definition}\label{6:eps_nbhd}
 \textit{\(\epsilon\)-окрестностью точки \(z_0\)} будем называть множество \(B_\epsilon(z_0) \hm= \{z
 \in \Co \colon |z - z_0| < \epsilon\}\).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{6:extended_C}
 \textit{Бесконечно удалённую точку на комплексной плоскости} будем обозначать знаком \(\infty\).
-\(\overline{\Co} = \Co \cup \{\infty\}\)~--- расширенная комплексная плоскость.
+\(\overline{\Co} = \Co \cup \{\infty\}\)~--- \textit{расширенная комплексная плоскость}.
 \end{definition}
 
 В случае \(\epsilon\)-окрестности бесконечно удалённой точки имеем дело с множеством \(B_\epsilon
 (\infty) \hm= \{z \in \Co \colon |z| > \epsilon\} \cup \{\infty\}\).
 
-\begin{definition}
+\begin{definition}\label{6:punctured_nbhd}
 \textit{Проколотой \(\epsilon\)-окрестностью точки \(z_0 \in \overline{\Co}\)} будем называть
 множество \(\mathring{B}_\epsilon(z_0) = B_\epsilon(z_0) \setminus \{z_0\}\).
 \end{definition}
 
-\begin{definition}
-\textit{Множество \(D \subset \oCo\)} называется \textit{открытым}, если \(\forall z_0 \in D \
-\exists \epsilon \hm> 0 \colon B_\epsilon(z_0) \subset D\).
+\begin{definition}\label{6:open_set}
+Множество \(D \subset \oCo\) называется \textit{открытым}, если \(\forall z_0 \in D \ \exists
+\epsilon \hm> 0 \colon B_\epsilon(z_0) \subset D\).
 \end{definition}
 
 \begin{definition}
@@ -34,12 +34,12 @@ D \hm\subset B_R(0)\).
 отметить, что предельные точки могут как принадлежать, так и не принадлежать множеству.
 \end{definition}
 
-\begin{definition}
-\textit{Точка \(z_0 \in \oCo\)} называется \textit{граничной} для множества \(D\), если \(\forall
-\epsilon > 0\) \(B_\epsilon(z_0)\) содержит точки как из \(D\), так и вне \(D\).
+\begin{definition}\label{6:def_boundary_point}
+Точка \(z_0 \in \oCo\) называется \textit{граничной} для множества \(D\), если \(\forall \epsilon >
+0\) окрестность \(B_\epsilon(z_0)\) содержит точки как из \(D\), так и вне \(D\).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{6:def_boundary}
 \textit{Границей множества \(D\)} будем называть множество \(\partial D\), состоящее из всех
 граничных точек множества \(D\).
 \end{definition}
@@ -51,47 +51,47 @@ D \hm\subset B_R(0)\).
 
 Перейдём к рассмотрению кривых на комплексной плоскости.
 
-\begin{definition}
+\begin{definition}\label{6:def_curve}
 \textit{Кривой \(\gamma\)} будем называть непрерывное отображение некоторого отрезка \([a, b]\) в
-\(\Co\). Выражение \(z = z(t) = x(t) + iy(t)\), где \(x, y\)~--- непрерывные на \([a,b]\) функции,
+\(\Co\). Выражение \(z = z(t) = x(t) + iy(t)\), где \(x, y\)~--- непрерывные на \([a, b]\) функции,
 будем называть \textit{параметрическим отображением \(\gamma\)}. Кривую с ориентацией, обратной
-ориентации \(\gamma\), будем обозначать \(\gamma^{-1}\), ей характерна параметризация \(z = z(-t)\).
+ориентации \(\gamma\), будем обозначать \(\gamma^{-1}\), ей характерна параметризация
+\(z = z(-t)\), \(t \in [-b, -a]\).
 Составную кривую \(\gamma\), состоящую из кривых \(\gamma_1, \dots, \gamma_n\), будем обозначать
 \(\gamma = \gamma_1 \gamma_2 \dots \gamma_n\).
 \end{definition}
 
-\begin{definition}
-\textit{Кривую \(\gamma\)} будем называть \textit{замкнутой} или \textit{контуром}, если \(z(a) \hm=
-z(b)\).
+\begin{definition}\label{6:def_contour}
+Кривую \(\gamma\) будем называть \textit{замкнутой} или \textit{контуром}, если \(z(a) \hm= z(b)\).
 \end{definition}
 
-\begin{definition}
-\textit{Незамкнутую кривую \(\gamma\)} будем называть \textit{простой (жордановой)}, если отображение
+\begin{definition}\label{6:def_simple_open}
+Незамкнутую кривую \(\gamma\) будем называть \textit{простой (жордановой)}, если отображение
 \(z(t)\) инъективно.
 \end{definition}
 
-\begin{definition}
-\textit{Замкнутую кривую \(\gamma\)} будем называть \textit{простой}, если сужение отображения
-\(z(t)\) на \([a, b)\) инъективно.
+\begin{definition}\label{6:def_simple_closed}
+Замкнутую кривую \(\gamma\) будем называть \textit{простой}, если сужение отображения \(z(t)\) на
+\([a, b)\) инъективно.
 \end{definition}
 
-\begin{definition}
-\textit{Кривую \(\gamma\)} будем называть \textit{непрерывно дифференцируемой}, если функции
-\(x, y\) в отображении \(z\) непрерывно дифференцируемы. Если при этом их производные одновременно
-не обращаются в нуль \(\forall t \in [a,b]\), то \textit{кривую} будем называть \textit{гладкой}.
+\begin{definition}\label{6:def_smooth_curve}
+Кривую \(\gamma\) будем называть \textit{непрерывно дифференцируемой}, если функции \(x, y\) в
+отображении \(z\) непрерывно дифференцируемы. Если при этом их производные одновременно не
+обращаются в нуль \(\forall t \in [a, b]\), то кривую будем называть \textit{гладкой}.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{6:def_curve_dir}
 \textit{Направлением кривой} в точке \(z(t)\) будем называть \(\arg{z'(t)}\).
 \end{definition}
 
-\begin{definition}
-\textit{Составную кривую \(\gamma\)} будем называть \textit{кусочно непрерывно дифференцируемой
-(КНД)}, если \(\gamma\) состоит из конечного числа непрерывно дифференцируемых кривых. Аналогично
-вводится определение кусочно-гладкой кривой.
+\begin{definition}\label{6:def_knd}
+Составную кривую \(\gamma\) будем называть \textit{кусочно непрерывно дифференцируемой (КНД)}, если
+\(\gamma\) состоит из конечного числа непрерывно дифференцируемых кривых. Аналогично вводится
+определение \textit{кусочно-гладкой кривой}.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{6:domain}
 Открытое множество \(D \subset \oCo\) будем называть \textit{областью}, если множество \(D \setminus
 \{\infty\}\) линейно связно, то есть любые две точки \(z_1, z_2 \in D \setminus \{\infty\}\) можно
 соединить конечнозвенной ломаной \(\gamma \subset D \setminus \{\infty\}\).
@@ -126,7 +126,7 @@ z(b)\).
 \end{minipage}
 \end{example}
 
-\begin{definition}
+\begin{definition}\label{6:simply_connected}
 Область \(D \subset \Co\) будем называть \textit{односвязной}, если любой простой контур из \(D\)
 можно непрерывно деформировать в точку, оставаясь при этом в \(D\).
 \end{definition}
@@ -347,15 +347,15 @@ f(z) = A\).
 
 \Section{Дифференцирование по комплексной переменной}
 
-\begin{definition}
+\begin{definition}\label{9:def_dif}
 Пусть \(f(z)\) определена в некоторой окрестности точки \(z_0\). Функцию \(f\) будем называть
-дифференцируемой, если существует \(\lim\limits_{\Delta z \to 0}
+\textit{дифференцируемой}, если существует \(\lim\limits_{\Delta z \to 0}
 \dfrac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} = A \in \Co\). Число \(A = f'(z_0)\) будем называть
-производной функции \(f\) в точке \(z_0\). Обозначать будем \(f \in D(z_0)\).
+\textit{производной функции \(f\) в точке \(z_0\)}. Обозначать будем \(f \in D(z_0)\).
 \end{definition}
 
 \begin{definition}\label{9:alt_dif}
-Функцию \(f\) будем называть дифференцируемой, если существуют такое число \(A\) и функции
+Функцию \(f\) будем называть \textit{дифференцируемой}, если существуют такое число \(A\) и функции
 \(\alpha(\Delta z)\), \(\hat{\alpha}(\Delta z)\), определённые в некоторой окрестности нуля и
 непрерывные в нём, причём \(\alpha (0) = \hat{\alpha} (0) = 0\), и выполняется: \(f(z_0 + \Delta z)
 - f(z_0) \hm= A\Delta z + \alpha (\Delta z) |\Delta z| = A\Delta z + \hat{\alpha}(\Delta z) \cdot

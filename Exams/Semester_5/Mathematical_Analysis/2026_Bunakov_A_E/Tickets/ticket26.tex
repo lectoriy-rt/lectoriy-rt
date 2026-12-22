@@ -1,0 +1,116 @@
+\Section{Теорема Римана о существовании и единственности конформного отображения (без
+доказательства). Принцип соответствия границ}
+
+\begin{statement}[Теорема Римана о конформных отображениях]\label{32:riemann}
+\textit{(Без доказательства.)} Пусть выполняется:
+\begin{enumerate}[wide=20pt, itemsep=0ex]
+    \item \(D, G\)~--- односвязные области в \(\oCo\), граница каждой из которых состоит более чем
+        из одной точки;
+    \item \(z_0 \in D\), \(z_0 \ne \infty\), \(w_0 \in G\), \(w_0 \ne \infty\), \(\alpha \in \R\).
+\end{enumerate}
+Тогда \(\exists! \, w = f(z)\colon D \to G\)~--- конформное отображение, удовлетворяющее следующим
+условиям: \(w_0 = f(z_0)\), \(\arg{f'(z_0)} = \alpha\).
+\end{statement}
+
+\begin{note}\label{32:no_C_to_bounded}
+Докажем, что если \(G \subset \Co\)~--- ограниченная область, то не существует конформного
+отображения \(\Co\) на \(G\).
+\end{note}
+
+\begin{proof}
+От противного. Если такое отображение \(w = f(z)\) существует, то \(\exists C > 0\colon \forall z
+\in \Co \to |f(z)| < C\) в силу ограниченности области \(G\), но \(f(z)\) целая, а значит, по
+теореме Лиувилля (следствие \ref{28:liouville}) \(f(z) \equiv \mathrm{const}\), что противоречит
+однолистности, а значит, и конформности.
+\end{proof}
+
+\begin{statement}[Принцип соответствия границ]\label{34:boundary_correspondence}
+Пусть:
+\begin{enumerate}
+    \item \(D\), \(G\)~--- ограниченные односвязные ОСПГ в \(\Co\);
+    \item \(w = f(z)\) регулярно в \(\overline{D}\);
+    \item \(f(z)\) взаимно однозначно отображает \(\partial D\) на \(\partial G\) с сохранением
+        ориентации.
+\end{enumerate}
+Тогда \(w = f(z)\)~--- конформное отображение \(D\) на \(G\).
+\end{statement}
+
+\begin{proof}
+Докажем, что \(f(z)\) однолистна в \(D\) и \(f(D) = G\).
+
+\begin{center}
+\begin{tikzpicture}[
+    >=stealth,
+    thick,
+    % Стиль для стрелки обхода против часовой стрелки на контуре
+    contour arrow/.style={
+        postaction={decorate},
+        decoration={
+            markings,
+            mark=at position 0.08 with {\arrow{>}}
+        }
+    }
+]
+
+    % Левая область D
+    \begin{scope}[shift={(0,0)}]
+        \draw[contour arrow] plot[smooth cycle, tension=0.7] coordinates {
+            (1.6, 0)
+            (1.1, 1.2)
+            (-0.3, 1.5)
+            (-1.5, 1.0)
+            (-1.7, -0.2)
+            (-0.9, -1.2)
+            (0.3, -1.4)
+            (1.3, -0.8)
+        };
+
+        % Подписи для D и \partial D
+        \node at (1.1, -1.5) {$D$};
+        \node at (2.1, 0.7) {$\partial D$};
+    \end{scope}
+
+    % Правая область G
+    \begin{scope}[shift={(6.2,0)}]
+        \draw[contour arrow] plot[smooth cycle, tension=0.75] coordinates {
+            (1.6, 0)
+            (1.2, 1.1)
+            (0.4, 1.0)
+            (-0.4, 1.4)
+            (-1.4, 0.8)
+            (-1.8, -0.3)
+            (-1.0, -1.3)
+            (0.4, -1.5)
+            (1.5, -0.8)
+        };
+
+        % Подписи для G и \partial G
+        \node at (1.5, -1.5) {$G$};
+        \node at (2.0, 0.8) {$\partial G$};
+
+        % Точка w_0 внутри области G
+        \fill (0.2, -0.1) circle (1.2pt) node[below] {$w_0$};
+
+        % Точка w_{00} вне области G
+        \fill (2.5, 0.6) circle (1.2pt) node[below right] {$w_{00}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Докажем, что \(\forall w_0 \in G\colon f(z) = w_0\) имеет ровно один корень в \(D\). Так как
+\(f(\partial D) = \partial G\), то \(f(z) - w_0 \ne 0\) на \(\partial D\). В силу принципа аргумента
+(утверждение \ref{27:principe_of_argument}) \(\darg{\partial D}{f(z) - w_0} = 2\pi N\), где
+\(N\)~--- число корней \(f(z) - w_0 = 0\) в \(D\). При этом \(\darg{\partial D}{f(z) - w_0} =
+\darg{\partial G}{w - w_0} = 2\pi\) (по принципу аргумента для функции \(w - w_0\) в \(G\), имеющей
+единственный простой нуль \(w_0 \in G\)), откуда \(N = 1\). Аналогично для любого \(w_{00} \in \Co
+\setminus \overline{G}\) имеем \(\darg{\partial D}{f(z) - w_{00}} = \darg{\partial G}{w - w_{00}} =
+0\), поэтому уравнение \(f(z) = w_{00}\) не имеет корней в \(D\). Кроме того, по принципу сохранения
+области (утверждение \ref{30:domain_preservation}) множество \(f(D)\) открыто (так как \(f \not\equiv
+\mathrm{const}\)), а значит, \(f(D) \cap \partial G = \emptyset\): иначе окрестность точки \(f(z_1)
+\in f(D) \cap \partial G\) содержала бы точки из \(\Co \setminus \overline{G}\), что противоречит
+отсутствию корней в \(\Co \setminus \overline{G}\). Следовательно, \(f(D) = G\), и каждое значение
+\(w_0 \in G\) принимается в \(D\) ровно один раз, откуда вытекает однолистность \(f\) в \(D\).
+
+Конформность следует из глобального варианта теоремы об обратной функции (утверждение
+\ref{30:global_inverse_func}; а именно то, что \(f'(z) \ne 0\)).
+\end{proof}

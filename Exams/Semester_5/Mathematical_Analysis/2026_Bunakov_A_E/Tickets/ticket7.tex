@@ -1,0 +1,74 @@
+\Section{Интеграл типа Коши. Представление регулярной функции степенным рядом, её бесконечная
+дифференцируемость}
+
+Пусть \(\gamma\)~--- КНД кривая, \(f \in C(\gamma)\). Для \(z \notin \gamma\) определим
+\textit{интеграл Коши}:
+\begin{equation}\label{14_eq:cauchy_type}
+    F(z) = \dfrac{1}{2 \pi i} \int\limits_\gamma \dfrac{f(\zeta)}{\zeta - z} d\zeta.
+\end{equation}
+
+\begin{statement}\label{14:int_koshi}
+    Если \(B_R (z_0) \cap \gamma = \emptyset\), то \(F(z)\) из \eqref{14_eq:cauchy_type}
+    представляется в \(B_R(z_0)\) степенным рядом \(F(z) = \sum\limits_{n=0}^\infty{c_n(z-z_0)^n}\),
+    где \(c_n = \dfrac{1}{2 \pi i} \int\limits_\gamma \dfrac{f(\zeta) d\zeta}{(\zeta - z_0)^{n+1}}\).
+\end{statement}
+
+\begin{proof}
+    Обозначим за \(d = \min\limits_\gamma |\zeta - z_0| > 0\). Зафиксируем \(z \in B_R(z_0)\). Тогда
+    \(\forall \zeta \in \gamma \colon \dfrac{1}{\zeta - z} \hm= \dfrac{1}{(\zeta-z_0) - (z-z_0)} =
+    \dfrac{1}{(\zeta-z_0)\left(1 - \dfrac{z-z_0}{\zeta-z_0}\right)} = \sum\limits_{n=0}^\infty
+    \dfrac{(z-z_0)^n}{(\zeta - z_0)^{n+1}}\). Домножим обе части выражения на
+    \(\dfrac{f(\zeta)}{2\pi i}\). Тогда получим \(\dfrac{1}{2\pi i} \dfrac{f(\zeta)}{\zeta - z} =
+    \dfrac{1}{2 \pi i} \sum\limits_{n=0}^\infty \dfrac{(z-z_0)^n \cdot f(\zeta)}{(\zeta -
+    z_0)^{n+1}}\). Обозначив член ряда за \(A_n\), а также \(M = \max\limits_\gamma |f(\zeta)|\),
+    можно получить оценку \(|A_n| \le \dfrac{1}{2\pi}\left|\dfrac{z-z_0}{d}\right|^n \cdot
+    \dfrac{M}{d}\). При этом ряд \(\sum\limits_{n=0}^\infty \left|\dfrac{z-z_0}{d}\right|^n\)
+    сходится, так как \(\left|\dfrac{z-z_0}{d}\right| < 1\) (поскольку \(|z - z_0| < R \le d\)), а
+    значит, по признаку Вейерштрасса (утверждение \ref{10:weierstrass_m_test}) ряд в правой части
+    сходится равномерно по \(\zeta \in \gamma\).
+    Почленным интегрированием (утверждение \ref{11:int_term_by_term}) легко получить:
+    \[
+        F(z) = \dfrac{1}{2\pi i} \int\limits_\gamma \dfrac{f(\zeta)}{\zeta - z} d\zeta =
+        \sum\limits_{n=0}^\infty \left(\dfrac{1}{2 \pi i} \int\limits_\gamma \dfrac{f(\zeta) d\zeta}
+        {(\zeta - z_0)^{n+1}}\right)(z-z_0)^n = \sum\limits_{n=0}^\infty c_n (z-z_0)^n. \qedhere
+    \]
+\end{proof}
+
+\begin{corollary}\label{14:inf_dif_int_koshi}
+    С учётом параграфа \ref{sec:power_series} (утверждение \ref{13:power_series_diff}, следствие
+    \ref{13:taylor_series}) можно получить, что интеграл Коши~--- бесконечно дифференцируемая функция,
+    а её \(n\)-я производная равна
+    \[
+        F^{(n)}(z) = \dfrac{n!}{2 \pi i} \int\limits_\gamma \dfrac{f(\zeta)}{(\zeta - z)^{n+1}}
+        d\zeta.
+    \]
+\end{corollary}
+
+\begin{corollary}\label{16:inf_dif_reg_func}
+    Правая часть (\(*\)) утверждения \ref{16:cauchy_rect}~--- интеграл Коши. Тогда, используя
+    следствие \ref{14:inf_dif_int_koshi}, получаем следующий результат: регулярная в прямоугольнике
+    \(\Pi\) функция \(f(z)\) бесконечно дифференцируема в \(\intc(\Pi)\).
+
+    В том же следствии \ref{14:inf_dif_int_koshi} приводилась формула производной интеграла Коши,
+    а значит, \(f^{(n)}(z) = \dfrac{n!}{2 \pi i} \int\limits_{\partial \Pi} \dfrac{f(\zeta) d\zeta}
+    {(\zeta - z)^{n+1}}\).
+
+    Обобщением данного факта является следующее: регулярная в области \(G\) функция \(f(z)\)
+    бесконечно дифференцируема в ней, так как любая точка области~--- внутренняя, а значит, найдётся
+    прямоугольник, полностью лежащий в \(G\).
+\end{corollary}
+
+\begin{corollary}\label{18:reg_power_series}
+    Если \(f(z)\) регулярна в круге \(K = \{z \in \Co \colon |z-z_0| < R\}\), то
+    \(f(z) \hm= \sum\limits_{n = 0}^\infty \dfrac{f^{(n)}(z_0)}{n!} (z-z_0)^n\).
+\end{corollary}
+
+\begin{proof}
+    Зафиксируем \(R_1 \in (0, R)\). Так как \(f(z)\) регулярна в замкнутом круге \(|z-z_0| \le
+    R_1\), то для открытого круга \(K'\colon |z-z_0| < R_1\) по утверждению \ref{18:int_formula}
+    \(\forall z \in K' \rightarrow f(z) = \dfrac{1}{2 \pi i} \int\limits_{|\zeta-z_0|=R_1}
+    \dfrac{f(\zeta) d\zeta}{\zeta - z}\). Тогда из утверждения \ref{14:int_koshi} \(f(z)\)
+    представима степенным рядом в \(K'\), а в силу произвольности \(R_1 \in (0, R)\)~--- и во всём
+    круге \(K\). Коэффициенты разложения равны \(\dfrac{f^{(n)}(z_0)}{n!}\) по следствию
+    \ref{13:taylor_series}.
+\end{proof}

@@ -1,0 +1,106 @@
+\Section{Первообразная, условия её существования. Формула Ньютона--Лейбница. Теорема Мореры}
+
+\begin{definition}\label{12:def_antiderivative}
+    Функция \(F(z)\) называется \textit{первообразной} для непрерывной в области \(G \subset \Co\)
+    функции \(f(z)\), если \(F'(z) = f(z)\) для любого \(z \in G\).
+\end{definition}
+
+\begin{statement}\label{12:antideriv_unique}
+    Пусть \(f(z)\) имеет первообразную \(F_1(z)\). Тогда \(\forall C \in \Co \rightarrow F_1 + C\)
+    ~--- первообразная \(f(z)\), и если \(F_2\) также является первообразной \(f(z)\), то верно
+    \(F_2(z) - F_1(z) \hm= \mathrm{const}\) в области \(G\).
+\end{statement}
+
+\begin{proof}
+    Первая часть доказываемого утверждения очевидна из определения первообразной.
+
+    Пусть \(F_2(z) - F_1(z) = F(z)\). Так как \(F_1'(z) = F_2'(z) = f(z)\), то \(F'(z) = 0\).
+    Для доказательства необходимо получить, что \(F(z) = \mathrm{const}\). Пусть \(F(z) =
+    U(x, y) + iV(x, y)\). Из утверждения \ref{9:Koshi_Riman} \(F'(z) = U_x + iV_x = U_x - iU_y\). Так
+    как \(F'(z) = 0\), то \(U_x = 0\) и \(U_y = 0\). Зафиксируем точки \((x_0, y_0), \, (x_{00},
+    y_{00}) \in G\). Эти две точки можно соединить в \(G\) конечнозвенной ломаной (кусочно-гладкой
+    кривой). На каждом её гладком звене \(x = x(t), \, y = y(t), \, \alpha \le t \le \beta\) для
+    \(\Phi(t) = U(x(t), y(t))\) имеем \(\Phi'(t) = U_x x' + U_y y' = 0\) на \([\alpha, \beta]\).
+    Тогда \(U\) принимает одинаковые значения на концах каждого звена, а значит, \(U(x_0, y_0) =
+    U(x_{00}, y_{00})\). Так как \(G\)~--- область, то в любых точках
+    \(U\) совпадает, а значит, равна постоянной. Аналогично для \(V\). Тогда \(F = \mathrm{const}
+    \in \Co\).
+\end{proof}
+
+\begin{statement}\label{12:int_kontur} \leavevmode
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item Если непрерывная в области \(G\) функция \(f(z)\) имеет в ней первообразную \(F(z)\),
+        то \(\int\limits_\gamma f(z) dz = 0\) для любого КНД контура в \(G\).
+        \item Если \(f(z)\) непрерывна в области \(G\) и \(\int\limits_\gamma f(z) dz = 0\) для
+        любой простой замкнутой конечнозвенной ломаной в \(G\), то \(f\) имеет первообразную.
+    \end{enumerate}
+\end{statement}
+
+\begin{proof}
+    \begin{enumerate}[wide=5pt, label=\arabic*., itemsep=0ex]
+        \item \(\Phi(t) = F(z(t))\), где \(F\)~--- первообразная \(f\); \(z = z(t)\), \(t \in
+        [\alpha, \beta]\)~--- параметризация \(\gamma\). \(\Phi'(t) = F'(z(t))z'(t) = f(z(t))
+        z'(t)\). Пусть \(z_0 = z(\alpha), \, z_{00} = z(\beta)\), тогда \(F(z_{00}) - F(z_0) \hm=
+        F(z(\beta)) - F(z(\alpha)) = \Phi(\beta) - \Phi(\alpha) = \int\limits_\alpha^\beta
+        \Phi'(t) dt = \int\limits_\alpha^\beta f(z(t))z'(t)dt = \int\limits_\gamma f(z)dz\). Итак,
+        если непрерывная \(f\) имеет первообразную, то справедлива формула Ньютона--Лейбница:
+        \(F(z_{00}) - F(z_0) = \int\limits_\gamma f(z)dz\), где \(\gamma\)~--- КНД кривая,
+        соединяющая \(z_0, \, z_{00}\).
+
+        \item а) Из условий следует, что для любой замкнутой конечнозвенной ломаной (возможно,
+        непростой) будет выполняться \(\int\limits_\gamma f(z)dz = 0\), так как ломаная разобьётся
+        на конечное число многоугольников, стороны которых будут представлять собой контуры.
+
+        б) Тогда верно, что \(\int\limits_{\gamma_1} f(z)dz = \int\limits_{\gamma_2} f(z)dz\) для
+        любых конечнозвенных ломаных, соединяющих две точки \(z_0, \, z_{00}\). Зафиксируем точку
+        \(z_0 \in G\). \(\forall z \in G\) определим \(F(z) = \int\limits_{z_0}^{z} f(\zeta) d\zeta\)
+        по \(\gamma \subset G\)~--- конечнозвенной ломаной, соединяющей \(z_0\) и \(z\). Докажем,
+        что \(F'(z) = f(z)\). Зафиксируем \(\epsilon > 0\). Выберем \(\delta > 0\) такое, что
+        \(B_\delta(z) \subset G\) и \(\forall \Delta z \in B_\delta(0) \rightarrow |f(z+\Delta z) -
+        f(z)| < \epsilon\). Теперь зафиксируем \(\Delta z \in \mathring{B}_\delta (0)\). Тогда
+        (оценка \eqref{11_eq:int_estimate}) \(\left|\dfrac{F(z+\Delta z) - F(z)}{\Delta z} -
+        f(z)\right| = \left|\dfrac{1}{\Delta z}\left(\int\limits_{z_0}^{z+\Delta z} f(w)dw -
+        \int\limits_{z_0}^{z} f(w) \, dw\right) - f(z)\right| \hm= \left|\dfrac{1}{\Delta z}
+        \left(\int\limits_{z}^{z+\Delta z} (f(w) - f(z))dw\right)\right| \le \epsilon\). В силу
+        произвольности \(\epsilon\) получаем определение того, что \(f(z)\)~--- производная \(F(z)\).
+    \end{enumerate}
+\end{proof}
+
+\begin{example}\label{12:ex_no_antideriv}
+    \(f(z) = \dfrac{1}{z-a}\) не имеет первообразной в \(\Co \setminus \{a\}\), так как
+    \(\int\limits_\gamma \dfrac{dz}{z-a} = 2\pi i \ne 0\) в соответствии с примером
+    \ref{11:int_square} (утверждение \ref{12:int_kontur}).
+\end{example}
+
+\begin{corollary}\label{17:regular_to_int}
+    Функция, регулярная в односвязной области, имеет первообразную в этой области.
+\end{corollary}
+
+\begin{proof}
+    Пусть \(f\) регулярна в односвязной области \(G\), и возьмём КНД контур \(\gamma \subset G\).
+    Тогда \(\int\limits_\gamma f dz = 0\) (теорема \ref{17:cauchy_simply_connected}). Так как
+    регулярная функция непрерывна, то из утверждения \ref{12:int_kontur} вытекает, что \(f\) имеет
+    первообразную.
+\end{proof}
+
+\begin{note}
+    Следствие \ref{17:regular_to_int} неверно для неодносвязной области.
+\end{note}
+
+\begin{example}
+    \(f(z) = e^{\ctg{z}}\) имеет первообразную в верхней полуплоскости комплексной плоскости
+    \(\{z \colon \im z > 0\}\).
+\end{example}
+
+\begin{corollary}[Теорема Мореры]\label{16:morera}
+    Если \(f(z) \in C(G)\), где \(G\)~--- область, и для любой простой замкнутой ломаной \(\gamma
+    \subset G\) верно, что \(\int\limits_\gamma f(z) dz = 0\), то \(f\) регулярна в \(G\).
+\end{corollary}
+
+\begin{proof}
+    В связи с пунктом 2 утверждения \ref{12:int_kontur} \(f(z)\) имеет первообразную в области
+    \(G\), но тогда сама первообразная \(F(z)\) регулярна в \(G\). В силу следствия
+    \ref{16:inf_dif_reg_func} \(F(z)\) принадлежит классу бесконечно дифференцируемых функций
+    (обозначать будем \(F(z) \in C^\infty(G)\)). Но тогда и \(f(z)\), будучи производной её
+    первообразной, также принадлежит этому классу и, в частности, регулярна в \(G\).
+\end{proof}

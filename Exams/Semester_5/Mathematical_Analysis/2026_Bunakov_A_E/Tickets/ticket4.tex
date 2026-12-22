@@ -1,0 +1,104 @@
+\Section{Интегральная теорема Коши для односвязной области и для области с простой границей}
+
+\begin{definition}\label{6:simply_connected}
+Область \(D \subset \Co\) будем называть \textit{односвязной}, если любой простой контур из \(D\)
+можно непрерывно деформировать в точку, оставаясь при этом в \(D\).
+\end{definition}
+
+Здесь и далее теоремы, помеченные (МА),~--- теоремы, которые доказывались в курсе математического
+анализа. Их доказательство не требуется на экзамене, но они сами используются в доказательстве
+утверждений.
+
+\begin{theorem}[МА]\label{17:ma}
+    Пусть \(P(x, y), \, Q(x, y) \in C^1(G)\), где \(G \subset \R^2\)~--- односвязная область,
+    \(C^1\)~--- класс непрерывно дифференцируемых функций, и \(P_y \equiv Q_x\) в \(G\). Тогда для
+    любой замкнутой КНД кривой \(\gamma\) выполняется \(\int\limits_\gamma P\,dx + Q\,dy = 0\).
+\end{theorem}
+
+\begin{theorem}[Интегральная теорема Коши для односвязной области]\label{17:cauchy_simply_connected}
+    Пусть \(G \subset \Co\)~--- односвязная область и \(f(z)\) регулярна в ней. Тогда для любого КНД
+    контура \(\gamma \subset G\) выполняется \(\int\limits_\gamma f(z) dz = 0\).
+\end{theorem}
+
+\begin{proof}
+    \(f(z) \in C^\infty(G)\) (следствие \ref{16:inf_dif_reg_func}). Пусть \(f(z) = u(x, y) +
+    i v(x, y)\), тогда \(u, v \in C^\infty(G)\). Для любого КНД контура можно расписать
+    \(\int\limits_\gamma f(z) dz = \int\limits_\gamma u\,dx - v\,dy + i\int\limits_\gamma v\,dx +
+    u\,dy\). Приняв в теореме \ref{17:ma} \(P = u\), \(Q = -v\), а также использовав соотношения из
+    утверждения \ref{9:Koshi_Riman}, получим, что первый интеграл равен \(0\). Аналогично можно
+    поступить со вторым интегралом. Таким образом, \(\int\limits_\gamma f(z) dz = 0\).
+\end{proof}
+
+\begin{example}
+    Односвязность области в условии теоремы \ref{17:cauchy_simply_connected} существенна. Например,
+    функция \(f(z) = \dfrac{1}{z}\) регулярна в \(G = \Co \setminus \{0\}\), но \(\int\limits_\gamma
+    \dfrac{dz}{z} = 2\pi i \ne 0\). Здесь был использован результат из примера \ref{11:int_square}.
+\end{example}
+
+\begin{definition}\label{6:def_boundary_point}
+Точка \(z_0 \in \oCo\) называется \textit{граничной} для множества \(D\), если \(\forall \epsilon >
+0\) окрестность \(B_\epsilon(z_0)\) содержит точки как из \(D\), так и вне \(D\).
+\end{definition}
+
+\begin{definition}\label{6:def_boundary}
+\textit{Границей множества \(D\)} будем называть множество \(\partial D\), состоящее из всех
+граничных точек множества \(D\).
+\end{definition}
+
+\begin{definition}\label{17:def_ospg}
+    Область \(G \subset \R^2\) называется \textit{областью с простой границей (ОСПГ)}, если
+    \(\partial G = \gamma_1 \cup \dots \cup \gamma_n\), где \(\gamma_1, \dots, \gamma_n\)~---
+    простые попарно не пересекающиеся контуры. Границу \(\partial G\) будем называть \textit{положительно
+    ориентированной}, если при обходе любой \(\gamma_k, \, k \in \overline{1, n}\) область \(G\)
+    остаётся слева.
+\end{definition}
+
+\begin{example}
+    Множество \(B_1(0)\) с границей в виде окружности является ОСПГ. Множество \(\mathring{B}_1(0)\)
+    не является ОСПГ, так как её граница представима в виде окружности и точки (точку контуром не
+    считаем). Множество \(\{z \colon \im z > 0\}\) не является ОСПГ, так как его граница~--- прямая.
+    Множество \(G = \{z \in \Co \colon |z| > 1\} \cup \{\infty\}\) является ОСПГ. При этом множество
+    \(G = \{z \in \Co \colon |z| > 1\}\) не является ОСПГ.
+\end{example}
+
+\begin{theorem}[МА]\label{17:ma_2}
+    Пусть \(D, G \subset \R^2\)~--- области, причём \(G\)~--- ограниченная ОСПГ и \(\overline{G}
+    \subset D\), а также \(P, Q \in C^1(D)\). Тогда выполняется следующее равенство:
+    \[
+        \ointctrclockwise\limits_{\partial G} P\,dx + Q\,dy = \iint\limits_G
+        \left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)dx\,dy.
+    \]
+\end{theorem}
+
+\begin{statement}[Интегральная теорема Коши для ограниченной ОСПГ]\label{17:int_koshi_ogr_ospg}
+    Пусть \(G \subset \Co\)~--- ограниченная ОСПГ и \(f\) регулярна в \(\overline{G}\). Тогда
+    \(\int\limits_{\partial G} f dz = 0\).
+\end{statement}
+
+\begin{proof}
+    Так как \(f\) регулярна на \(\overline{G}\), существует открытое множество (область) \(D
+    \supset \overline{G}\), в котором \(f\) регулярна. Пусть \(f(z) = u(x, y) + i v(x, y)\); по
+    следствию \ref{16:inf_dif_reg_func} \(u, v \in C^\infty(D) \subset C^1(D)\). Тогда
+    \(\int\limits_{\partial G} f dz = \int\limits_{\partial G} (u\,dx - v\,dy) + i
+    \int\limits_{\partial G} (v\,dx + u\,dy) = I_1 + iI_2\). По теореме \ref{17:ma_2} для области
+    \(G\), \(P = u\), \(Q = -v\) выполняется \(I_1 = \int\limits_{\partial G} (u\,dx - v\,dy) \hm=
+    \iint\limits_G (-v_x - u_y)\,dx\,dy \equiv 0\) (здесь учтено \(u_y = -v_x\) из утверждения
+    \ref{9:Koshi_Riman}). Аналогично с \(I_2\). Таким образом, \(\int\limits_{\partial G} f dz =
+    0 + i \cdot 0 = 0\).
+\end{proof}
+
+\begin{example}\label{17:ex_ring}
+    Пусть \(f\) регулярна в замыкании кольца \(0 < r_1 < |z-z_0| < r_2\) и \(n \in \Z\). Тогда
+    \(\int\limits_{C_1} \dfrac{f(z) dz}{(z-z_0)^n} = \int\limits_{C_2} \dfrac{f(z) dz}{(z-z_0)^n}\),
+    где \(C_1, C_2\)~--- границы кольца с радиусами \(r_1\) и \(r_2\) соответственно с одинаковыми
+    ориентациями.
+\end{example}
+
+\begin{proof}
+    Обозначим подынтегральную функцию \(g(z) = \dfrac{f(z)}{(z-z_0)^n}\). Она является регулярной в
+    замыкании этого кольца (\(f\)~--- регулярна в замыкании кольца, а выражение в знаменателе не
+    обращается в нуль на множестве интегрирования), при этом само кольцо~--- ограниченная ОСПГ.
+    Тогда из утверждения \ref{17:int_koshi_ogr_ospg} следует, что \(\int\limits_{C_2 \cup
+    (C_1)^{-1}} g(z) dz = 0\). Раскрыв данное выражение по свойствам интеграла вдоль кривой второго
+    рода, получим доказываемое равенство.
+\end{proof}

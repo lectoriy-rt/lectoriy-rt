@@ -1,0 +1,138 @@
+\Section{Дробно-линейная функция и её свойства: 1) конформность; 2) образы прямых и окружностей}
+
+Введём \textit{линейное отображение (ЛО)}:
+\begin{equation}\label{33_eq:lo}
+\begin{cases}
+    w = az + b, & a \ne 0, \\
+    w(\infty) = \infty.
+\end{cases}
+\end{equation}
+
+Отметим, что \(w'(z) \equiv a \ne 0\) и \(\infty\) является полюсом первого порядка. При этом ЛО
+однолистно. Таким образом, мы доказали, что ЛО конформно в \(\oCo\). При этом \eqref{33_eq:lo} можно
+разложить как композицию трёх отображений: поворота \(z_1 = ze^{i \arg{a}}\), растяжения
+\(z_2 = z_1 |a|\) и сдвига \(w = z_2 + b\). Из этого следует, что образ окружности есть окружность и
+образ прямой есть прямая.
+
+Введём \textit{дробно-линейное отображение (ДЛО)}:
+\begin{equation}\label{33_eq:dlo}
+\begin{cases}
+    w = \dfrac{az + b}{cz + d}, & c \ne 0, \\
+    w\left(-\dfrac{d}{c}\right) = \infty, \\
+    w(\infty) = \dfrac{a}{c}, \\
+    \Delta = \begin{vmatrix} a & b \\ c & d \end{vmatrix} \ne 0.
+\end{cases}
+\end{equation}
+
+Условие \(c \ne 0\) важно, иначе получаем ЛО \eqref{33_eq:lo}. Условие \(\Delta \ne 0\) важно, иначе
+получаем \(w = \mathrm{const}\), что является нарушением однолистности.
+
+Стоит отметить, что ЛО является частным случаем ДЛО.
+
+\begin{statement}\label{33:dlo_inj}
+ДЛО \eqref{33_eq:dlo} инъективно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+В точку \(w = \infty\) отображается только точка \(z = -\dfrac{d}{c}\). \(w(\infty) = \dfrac{a}{c}\)
+и при этом \(w(z) \ne \dfrac{a}{c}\) при \(z \ne \infty\). При \(z_1, z_2 \ne -\dfrac{d}{c},
+\infty\) получим, что условие \(w(z_1) = w(z_2)\) верно тогда и только тогда, когда
+\(\Delta\cdot(z_2 - z_1) = 0\). Так как \(\Delta \ne 0\), то \(z_1 = z_2\).
+\end{proof}
+
+\begin{statement}\label{33:dlo_surj}
+ДЛО сюръективно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+Существует обратное отображение \(z(w) = \dfrac{dw - b}{-cw + a}\), при этом \(z(\infty) =
+-\dfrac{d}{c}\) и \(z\left(\dfrac{a}{c}\right) = \infty\).
+\end{proof}
+
+\begin{statement}\label{33:dlo_cont}
+ДЛО непрерывно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+\(\lim\limits_{z \to -\frac{d}{c}} w(z) = \infty\), \(\lim\limits_{z \to \infty} w(z) =
+\dfrac{a}{c}\). В остальных случаях \(w(z)\) непрерывно как отношение непрерывных функций.
+\end{proof}
+
+\begin{statement}\label{33:dlo_conf}
+ДЛО конформно в \(\oCo\).
+\end{statement}
+
+\begin{proof}
+Верно, так как:
+\begin{enumerate}
+    \item если \(z_0 \ne -\dfrac{d}{c}, \infty\), то \(w'(z_0) = \dfrac{\Delta}{(cz_0 + d)^2} \ne 0\);
+    \item \(-\dfrac{d}{c}\)~--- полюс первого порядка;
+    \item \(\infty\)~--- УОТ, при этом \(\res\limits_{z = \infty} w(z) = \dfrac{\Delta}{c^2} \ne 0\).
+\end{enumerate}
+Однолистность достигается за счёт инъективности (утверждение \ref{33:dlo_inj}).
+\end{proof}
+
+\begin{statement}[Групповое свойство ДЛО]\label{33:dlo_group}
+Матрицей, присоединённой к ДЛО \(w(z) = \dfrac{az + b}{cz + d}\), является матрица
+\[
+    A = \begin{pmatrix}
+        a & b \\
+        c & d
+    \end{pmatrix}, \quad \Delta = ad - bc \ne 0.
+\]
+Пусть \(w(z) = \dfrac{az + b}{cz + d}\), \(z(\zeta) = \dfrac{a_1\zeta + b_1}{c_1\zeta + d_1}\)~---
+ДЛО, тогда \(w(z(\zeta))\)~--- ДЛО, и матрица \(A_2\), присоединённая к \(w(z(\zeta))\), равна
+\[
+    A_2 = A \cdot A_1 = \begin{pmatrix}
+        a & b \\
+        c & d
+    \end{pmatrix} \cdot \begin{pmatrix}
+        a_1 & b_1 \\
+        c_1 & d_1
+    \end{pmatrix} = \begin{pmatrix}
+        aa_1 + bc_1 & ab_1 + bd_1 \\
+        ca_1 + dc_1 & cb_1 + dd_1
+    \end{pmatrix}.
+\]
+Таким образом, все ДЛО относительно операции суперпозиции формируют группу. При этом \(f(z) \equiv
+z\) играет роль нейтрального элемента. Также есть свойство ассоциативности: \(w(z(\zeta)) =
+(w(z))(\zeta)\). При этом группа не абелева, так как в общем случае \(w(z(\zeta)) \ne
+z(w(\zeta))\). Стоит отметить, что ЛО~--- подгруппа группы ДЛО.
+\end{statement}
+
+Здесь и далее будем обозначать через \(\oo\) \textit{обобщённую окружность}, то есть окружность или
+прямую, дополненную точкой \(\infty\).
+
+\begin{statement}[Круговое свойство ДЛО]\label{33:dlo_circle}
+Образом \(\oo\) при ДЛО является \(\oo\).
+\end{statement}
+
+\begin{proof}
+Будем доказывать для случая, когда ДЛО не является ЛО. Тогда \(w(z) = \dfrac{az + b}{cz + d} =
+\dfrac{1}{c} \dfrac{acz + bc}{cz + d} = \dfrac{a}{c} - \dfrac{\Delta}{c(cz + d)}\). Тогда всё
+преобразование есть суперпозиция \(z_1 = cz + d\), \(z_2 = \dfrac{1}{z_1}\), \(z_3 = \dfrac{a}{c} -
+\dfrac{\Delta}{c} z_2\). Первое и третье преобразования являются ЛО и переводят окружности в
+окружности и прямые в прямые. Тогда нужно доказать, что отображение вида \(z = \dfrac{1}{w}\)
+отображает \(\oo\) в \(\oo\).
+
+Пусть \(z = x + iy\), \(w = u + iv\). Из аналитической геометрии известно, что уравнение
+\begin{equation}\label{33_eq:circle}
+    A(x^2 + y^2) + Bx + Cy + D = 0
+\end{equation}
+задаёт окружность или прямую в \(\R^2\) тогда и только тогда, когда \(B^2 + C^2 > 4AD\), где
+\(A, B, C, D \in \R\). \(z = \dfrac{1}{w}\), тогда \(x + iy = \dfrac{1}{u + iv} = \dfrac{u}{u^2 +
+v^2} + i\dfrac{-v}{u^2 + v^2}\). Подставим это в \eqref{33_eq:circle}:
+\begin{equation*}
+    A\left(\left(\dfrac{u}{u^2 + v^2}\right)^2 + \left(\dfrac{-v}{u^2 + v^2}\right)^2\right) +
+    B\dfrac{u}{u^2 + v^2} + C\dfrac{-v}{u^2 + v^2} + D = 0,
+\end{equation*}
+\begin{equation}\label{33_eq:circle_transformed}
+    D(u^2 + v^2) + Bu - Cv + A = 0.
+\end{equation}
+Уравнение \eqref{33_eq:circle_transformed} задаёт окружность или прямую в \(\R^2\) тогда и только
+тогда, когда \(B^2 + (-C)^2 > 4AD\), что эквивалентно условию для \eqref{33_eq:circle}. Таким
+образом, отображение \(z = \dfrac{1}{w}\) переводит точки \(\oo\) в точки \(\oo\). При этом,
+рассуждая для обратного отображения \(w = \dfrac{1}{z}\), получаем, что оно также переводит точки
+\(\oo\) в точки \(\oo\). Тогда такие отображения переводят \(\oo\) целиком в \(\oo\). Так как ДЛО
+является суперпозицией таких отображений, то оно также переводит \(\oo\) в \(\oo\).
+\end{proof}

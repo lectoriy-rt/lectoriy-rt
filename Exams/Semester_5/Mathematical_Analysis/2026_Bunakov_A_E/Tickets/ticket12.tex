@@ -1,0 +1,183 @@
+\Section{Классификация изолированных особых точек однозначного характера по структуре главной
+части лорановского разложения. Теорема Сохоцкого}
+
+\begin{definition}\label{23:def_isp}
+    Точка \(z_0 \in \oCo\) называется \textit{изолированной особой точкой (ИОТ)} для \(f(z)\), если
+    существует \(\mathring{B}_R(z_0)\) такая, что \(f(z)\) регулярна в \(\mathring{B}_R(z_0)\), но
+    не регулярна или не определена в \(z_0\).
+\end{definition}
+
+Тип ИОТ будем определять по пределу функции \(f(z)\) при \(z \rightarrow z_0\). Если \(\exists
+\lim\limits_{z \rightarrow z_0} f(z) \hm= A \in \Co\), то \(z_0\) называется \textit{устранимой
+особой точкой (УОТ)}. Если \(\exists \lim\limits_{z \rightarrow z_0} f(z) = \infty\), то \(z_0\)
+называется \textit{полюсом}. Если предела не существует, то \(z_0\) называется \textit{существенной
+особой точкой (СОТ)}.
+
+\begin{statement}\label{23:ISP_of_1/z}
+    Точка \(w_0 = \infty\) есть ИОТ для \(f(w)\) тогда и только тогда, когда точка \(z_0 = 0\) есть
+    ИОТ того же типа для \(f\left(\dfrac{1}{z}\right)\).
+\end{statement}
+
+\begin{proof}
+    Доказательство вытекает из того, что функция \(w = \dfrac{1}{z}\) взаимно однозначно отображает
+    \(\mathring{B}_\epsilon(0)\) на \(\mathring{B}_{\frac{1}{\epsilon}}(\infty)\) и является
+    регулярной в этой окрестности (обратная функция также регулярна), а значит, \(\lim\limits_{w
+    \rightarrow \infty} f(w) = \lim\limits_{z \rightarrow 0} f\left(\dfrac{1}{z}\right)\).
+\end{proof}
+
+Пусть \(z_0 \ne \infty\)~--- ИОТ для \(f(z)\). Тогда в некотором кольце \(0 < |z - z_0| < R\)
+существует и единственно разложение (утверждение \ref{22:laurent_expansion}):
+\begin{equation}\label{eq_23:Laurent_series}
+    f(z) = \sum\limits_{n = -\infty}^{-1} c_n (z-z_0)^n + \sum\limits_{n=0}^{\infty} c_n (z-z_0)^n.
+\end{equation}
+
+\begin{definition}\label{23:def_principal_part}
+    Первый ряд называется \textit{главной частью ряда Лорана} \(f(z)\) в окрестности особой точки
+    \(z_0\). Второй ряд называется \textit{правильной частью ряда Лорана} \(f(z)\) в окрестности
+    особой точки \(z_0\).
+\end{definition}
+
+\begin{statement}\label{23:principal_part_of_bounded_reg_func}
+    Пусть регулярная функция \(f(z)\) ограничена в \(\mathring{B}_R(z_0)\). Тогда главная часть
+    \eqref{eq_23:Laurent_series} отсутствует.
+\end{statement}
+
+\begin{proof}
+    Имеем следующее: \(\exists M > 0 \colon \forall z \in \mathring{B}_R(z_0) \rightarrow |f(z)|
+    \le M\). Из неравенства Коши \eqref{22:cauchy_unequality} для \(n = -1, -2, \dots\) выполняется
+    \(|c_{n}| \le \dfrac{M}{\rho^{n}} = M\rho^{|n|}\). Переходя к пределу при \(\rho \rightarrow
+    +0\), получаем \(|c_n| = 0\), а значит, и \(c_n = 0\).
+\end{proof}
+
+\begin{statement}\label{23:sufficient_cond_of_removable_point}
+    Если главная часть в \eqref{eq_23:Laurent_series} отсутствует, то \(z_0\)~--- УОТ.
+\end{statement}
+
+\begin{proof}
+Пусть в \(\mathring{B}_R(z_0)\colon \, f(z) = \sum\limits_{n = 0}^{+\infty} c_n (z-z_0)^n\), то
+есть главная часть в разложении в ряд Лорана отсутствует. В силу теоремы Абеля (теорема
+\ref{13:abel}), если ряд сходится в \(\mathring{B}_R(z_0)\), то он сходится и в \(B_R(z_0)\). Его
+сумма непрерывна в \(B_R(z_0)\), а значит, \(\lim\limits_{z \to z_0} \sum\limits_{n = 0}^{+\infty}
+c_n (z-z_0)^n = c_0\), откуда \(z_0\)~--- УОТ.
+\end{proof}
+
+\begin{corollary}\label{23:criterion_removable_point}
+Из утверждений \ref{23:principal_part_of_bounded_reg_func} и
+\ref{23:sufficient_cond_of_removable_point} следует, что:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(z_0\)~--- УОТ тогда и только тогда, когда главная часть разложения в ряд Лорана
+    отсутствует;
+\item если \(f(z)\) ограничена в \(\mathring{B}_R(z_0)\), то \(z_0\)~--- УОТ.
+\end{enumerate}
+\end{corollary}
+
+\begin{statement}\label{23:pole_finite_part}
+Если \(z_0 \ne \infty\)~--- полюс, то главная часть ряда Лорана функции \(f(z)\) в \(\mathring{B}
+_R(z_0)\) содержит конечное (ненулевое) число слагаемых.
+\end{statement}
+
+\begin{proof}
+Пусть \(z_0 \ne \infty\)~--- полюс. Тогда \(\exists \mathring{B}_R(z_0) \colon \, \forall z \in
+\mathring{B}_R(z_0) \rightarrow |f(z)| > 1\). Обозначим \(g(z) = \dfrac{1}{f(z)}\). В
+\(\mathring{B}_R(z_0)\) имеем \(|g(z)| < 1\), а значит, по утверждениям
+\ref{23:principal_part_of_bounded_reg_func} и \ref{23:sufficient_cond_of_removable_point} \(z_0\)
+~--- УОТ \(g(z)\), откуда главная часть разложения \(g(z)\) отсутствует, то есть \(g(z) =
+\sum\limits_{n = 0}^{+\infty} c_n (z\hm-z_0)^n\) в \(\mathring{B}_R(z_0)\). Но по теореме Абеля
+(теорема \ref{13:abel}) ряд в правой части выражения сходится и в полной окрестности \(B_R(z_0)\) к
+некоторой регулярной функции \(\hat{g}(z)\colon \, \hat{g}(z) \equiv g(z)\) в
+\(\mathring{B}_R(z_0)\). Имеем \(\lim\limits_{z \to z_0} \hat{g}(z) = \lim\limits_{z \to z_0} g(z)
+= 0\), то есть \(c_0 = 0\). \(\hat{g}(z) \ne 0\) в \(\mathring{B}_R(z_0)\), то есть \(z = z_0\)~---
+нуль конечного порядка \(m\). Итак, \(\exists m \in \N\) такое, что в \(B_R(z_0)\) \(\hat{g}(z) =
+(z-z_0)^m\cdot[c_m + c_{m+1} (z - z_0) + \dots]\). Ряд в квадратных скобках также сходится в
+\(B_R(z_0)\), и его сумма~--- регулярная функция \(h(z)\) в \(B_R(z_0)\). Так как \(h(z_0) = c_m
+\ne 0\), существует \(B_{R_1}(z_0) \subset B_R(z_0)\), в которой \(h(z) \ne 0\) и \(w(z) =
+\dfrac{1}{h(z)}\)~--- регулярная функция. Тогда в \(\mathring{B}_{R_1}(z_0)\) имеем \(f(z) =
+\dfrac{w(z)}{(z-z_0)^m} \hm= \dfrac{a_0 + a_1 (z - z_0) + \dots}{(z-z_0)^m} =
+\dfrac{a_0}{(z-z_0)^m} + \dots + a_m + \dots\), причём \(a_0 = w(z_0) = \dfrac{1}{c_m} \ne 0\).
+\end{proof}
+
+\begin{definition}\label{23:def_pole_order}
+Точка \(z_0\)~--- \textit{полюс порядка \(m\)} (\(m \in \N\)), если в разложении в ряд Лорана
+\eqref{eq_23:Laurent_series} \(c_{-m} \ne 0\) и \(c_n = 0\) для всех \(n < -m\).
+\end{definition}
+
+\begin{statement}\label{23:finite_part_pole}
+Если ряд Лорана функции \(f(z)\) в \(\mathring{B}_R(z_0)\) имеет конечное (ненулевое) число
+слагаемых в главной части, то \(z_0\)~--- полюс.
+\end{statement}
+
+\begin{proof}
+Пусть \(m \in \N\) и \(c_{-m} \ne 0\), тогда \(f(z) = \dfrac{c_{-m}}{(z-z_0)^m} + \dots +
+\dfrac{c_{-1}}{z-z_0} + c_0 + c_1 (z - z_0) + \dots = \dfrac{c_{-m} + c_{-m+1}(z-z_0) + \dots}
+{(z - z_0)^m}\). По теореме Абеля (теорема \ref{13:abel}) степенной ряд числителя сходится и в
+полной окрестности \(B_R(z_0)\). Его сумма непрерывна в этой окрестности, а значит,
+\(\lim\limits_{z \to z_0} [c_{-m} + c_{-m +1} (z-z_0) + \dots] = c_{-m} \ne 0\). Тогда
+\(\lim\limits_{z \to z_0} f(z) = \infty\), то есть \(z_0\)~--- полюс по определению.
+\end{proof}
+
+\begin{corollary}\label{23:criterion_pole}
+Из утверждений \ref{23:pole_finite_part} и \ref{23:finite_part_pole} следует, что \(z_0 \ne \infty\)
+~--- полюс \(f(z)\) тогда и только тогда, когда главная часть разложения в ряд Лорана \(f(z)\) в
+окрестности \(\mathring{B}_R(z_0)\) содержит конечное (ненулевое) число слагаемых.
+\end{corollary}
+
+\begin{corollary}\label{23:criterion_essential_point}
+Из следствий \ref{23:criterion_removable_point} и \ref{23:criterion_pole} получается, что ИОТ
+\(z_0 \ne \infty\) является СОТ тогда и только тогда, когда главная часть ряда Лорана имеет
+бесконечное число слагаемых.
+\end{corollary}
+
+\begin{note}\label{23:note_inf_isp}
+В силу утверждения \ref{23:ISP_of_1/z} результаты следствий \ref{23:criterion_removable_point},
+\ref{23:criterion_pole} и \ref{23:criterion_essential_point} верны и для \(z = \infty\), если под
+главной частью ряда Лорана \(\sum\limits_{n=-\infty}^{+\infty} c_n z^n\) функции \(f(z)\) в
+\(\mathring{B}_R(\infty)\) понимать сумму по положительным степеням \(\sum\limits_{n=1}^{+\infty}
+c_n z^n\): её коэффициенты совпадают с коэффициентами главной части разложения \(f\left(\dfrac{1}
+{w}\right)\) в \(\mathring{B}_{\frac{1}{R}}(0)\).
+\end{note}
+
+\begin{statement}[Теорема Сохоцкого]\label{23:sokhotski}
+Пусть \(z_0 \ne \infty\)~--- СОТ \(f(z)\). Тогда \(\forall A \in \oCo \; \exists \{z_n\} \colon
+z_n \ne z_0, \, z_n \to z_0, \, f(z_n) \to A\) при \(n \to \infty\).
+\end{statement}
+
+\begin{proof}
+\textit{Пусть \(A \ne \infty\).} \textbf{От противного:} пусть такой \(\{z_n\}\) не существует для
+этого \(A\). Пусть \(f\) регулярна в \(\mathring{B}_R(z_0)\). Сформулируем некоторое утверждение:
+\begin{equation*}
+    \forall \delta \in (0, R) \; \forall \epsilon > 0 \; \exists z \in \mathring{B}_\delta(z_0)
+    \colon |f(z) - A| < \epsilon. \tag{S} \label{eq_23:auxillary_statement}
+\end{equation*}
+
+Если \eqref{eq_23:auxillary_statement} верно, то существует нужная нам последовательность
+\(\{z_n\}\) (достаточно взять \(\delta = \epsilon = \dfrac{1}{n} < R\)). Если такой \(\{z_n\}\) не
+существует, то неверно \eqref{eq_23:auxillary_statement}, то есть верно его отрицание:
+\begin{equation*}
+    \exists \delta_0 \in (0, R) \; \exists \epsilon_0 > 0 \colon \; \forall z \in
+    \mathring{B}_{\delta_0}(z_0) \to |f(z) - A| \ge \epsilon_0. \tag{S'}
+    \label{eq_23:negation_auxillary_statement}
+\end{equation*}
+
+В \(\mathring{B}_{\delta_0}(z_0)\) определим \(g(z) = \dfrac{1}{f(z) - A}\). В
+\(\mathring{B}_{\delta_0}(z_0)\) \(|g(z)| \le \dfrac{1}{\epsilon_0}\), то есть \(g(z)\) ограничена,
+значит, \(z_0\)~--- УОТ для \(g(z)\) (следствие \ref{23:criterion_removable_point}), а значит,
+\(\exists \lim\limits_{z \to z_0} \dfrac{1}{f(z) - A} = B \ne \infty\).
+
+Возможны только два случая:
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \(B \ne 0\). Тогда \(\exists \lim\limits_{z \to z_0} f(z) = A + \dfrac{1}{B} \in \Co\), то
+    есть \(z_0\)~--- УОТ для \(f(z)\). Противоречие с условием, что \(z_0\)~--- СОТ для \(f(z)\).
+\item \(B = 0\). Тогда \(\exists \lim\limits_{z \to z_0} (f(z) - A) = \infty\). Так как \(A \ne
+    \infty\), то \(\lim\limits_{z \to z_0} f(z) = \infty\), то есть \(z_0\)~--- полюс для \(f(z)\).
+    Противоречие с условием, что \(z_0\)~--- СОТ для \(f(z)\).
+\end{enumerate}
+
+\textit{Для \(A = \infty\):} если такой \(\{z_n\}\) не существует, то \(f(z)\) ограничена в
+некоторой проколотой окрестности \(\mathring{B}_{\delta_0}(z_0)\), то есть \(z_0\)~--- УОТ для
+\(f(z)\) (следствие \ref{23:criterion_removable_point}). Получили противоречие.
+\end{proof}
+
+\begin{corollary}\label{23:sokhotski_inf}
+В силу утверждения \ref{23:ISP_of_1/z} теорема Сохоцкого (утверждение \ref{23:sokhotski}) остаётся
+верной и для \(z = \infty\).
+\end{corollary}

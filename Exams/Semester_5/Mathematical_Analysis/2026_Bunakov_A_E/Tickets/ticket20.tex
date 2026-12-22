@@ -1,0 +1,97 @@
+\Section{Принцип максимума модуля регулярной функции. Принцип максимума и минимума гармонической
+функции}
+
+\begin{statement}[Принцип максимума модуля регулярной функции]\label{31:max_modulus}
+Пусть \(D \subset \Co\)~--- ограниченная область, функция \(f(z) \not\equiv \mathrm{const}\)
+регулярна в \(D\) и непрерывна в \(\overline{D}\). Тогда \(\forall z \in D \colon |f(z)| <
+\max\limits_{\zeta \in \partial D} |f(\zeta)|\).
+\end{statement}
+
+\begin{proof}
+От противного. Пусть \(\exists z_0 \in D\colon |f(z_0)| = \max\limits_{z \in \overline{D}} |f(z)|\).
+Покажем, что это невозможно. Пусть \(w_0 = f(z_0)\). Так как \(f(z) \not\equiv \mathrm{const}\), то
+по принципу сохранения области (утверждение \ref{30:domain_preservation}) \(G = f(D)\)~--- область.
+Тогда \(\exists \epsilon > 0\colon \overline{B_\epsilon(w_0)} \subset G\). В случае \(w_0 = 0\)
+имеем \(|f(z_0)| = 0\). Тогда \(\exists z_1 \in D\colon |f(z_1)| > 0\), иначе \(f(z) \equiv 0\), что
+противоречит условиям. Пусть \(w_0 \ne 0\). Положим \(\hat{w} = w_0 \cdot
+\dfrac{|w_0| + \epsilon}{|w_0|}\). Тогда \(|\hat{w} - w_0| = \epsilon\), а значит, \(\hat{w} \in
+\overline{B_\epsilon(w_0)}\). Тогда \(\exists \hat{z} \in D\colon f(\hat{z}) = \hat{w}\).
+\(|f(\hat{z})| = |\hat{w}| = |w_0| + \epsilon = |f(z_0)| + \epsilon\), что противоречит выбору
+\(z_0\).
+\end{proof}
+
+\begin{lemma}[Задача 3 из первого задания]\label{31:harmonic_uniqueness}
+Пусть функции \(u(x, y)\) и \(v(x, y)\), гармонические в области \(D\), совпадают в ней в
+окрестности некоторой точки \((x_0, y_0) \in D\). Тогда \(u(x, y) \equiv v(x, y)\) в области \(D\).
+\end{lemma}
+
+\begin{proof}
+Рассмотрим функцию \(w(x, y) = u(x, y) - v(x, y)\). Она гармоническая в области \(D\) (в частности,
+\(w \in C^2(D)\) и \(w_{xx} + w_{yy} = 0\)) и \(w(x, y) \equiv 0\) в некоторой окрестности
+\(B_r(x_0, y_0) \subset D\). Определим в \(D\) комплекснозначную функцию \(g(z) = P(x, y) + i Q(x,
+y)\), где \(z = x + iy\), \(P(x, y) = w_x(x, y)\), \(Q(x, y) = -w_y(x, y)\). Поскольку \(w \in
+C^2(D)\), функции \(P, Q \in C^1(D)\) (а значит, дифференцируемы в каждой точке \(D\)). Проверим
+условия Коши--Римана (утверждение \ref{9:Koshi_Riman}):
+\[
+    P_x = w_{xx} = -w_{yy} = Q_y, \qquad P_y = w_{xy} = w_{yx} = -Q_x
+\]
+(равенство \(w_{xy} = w_{yx}\) выполняется в силу \(w \in C^2(D)\)). Следовательно, \(g(z)\)
+регулярна в области \(D\).
+
+Так как \(w(x, y) \equiv 0\) в \(B_r(x_0, y_0)\), то \(w_x \equiv 0\) и \(w_y \equiv 0\) в
+\(B_r(x_0, y_0)\), откуда \(g(z) \equiv 0\) в \(B_r(z_0)\) (\(z_0 = x_0 + iy_0\)). Поскольку \(z_0\)
+~--- предельная точка для \(B_r(z_0) \subset D\), по теореме единственности (утверждение
+\ref{20:uniqueness}) имеем \(g(z) \equiv 0\) во всей области \(D\), то есть \(w_x \equiv 0\) и
+\(w_y \equiv 0\) в \(D\). Так как \(D\)~--- область, аналогично доказательству утверждения
+\ref{12:antideriv_unique} получаем \(w(x, y) \equiv \mathrm{const}\) в \(D\). Учитывая
+\(w(x_0, y_0) = 0\), заключаем, что \(w(x, y) \equiv 0\), то есть \(u(x, y) \equiv v(x, y)\) в
+\(D\).
+\end{proof}
+
+\begin{statement}[Принцип максимума гармонической функции]\label{31:principe_of_maximum_garmonic_func}
+Пусть \(u(x, y) \not\equiv \mathrm{const}\)~--- гармоническая функция в ограниченной области
+\(D \subset \R^2\) и непрерывна в \(\overline{D}\). Тогда \(\forall (x, y) \in D\colon u(x, y) <
+\max\limits_{(x, y) \in \partial D} u(x, y)\).
+\end{statement}
+
+\begin{proof}
+От противного. Пусть \(\exists (x_0, y_0) \in D\colon \max\limits_{(x, y) \in \overline{D}} u(x, y)
+= u(x_0, y_0)\). Покажем, что это невозможно. Пусть \(B_R(x_0, y_0) \subset D\)~--- односвязная
+область, которую можно обозначить \(B_R(z_0)\). Тогда по утверждению \ref{19:harmonic_to_reg}
+\(\exists f(z)\), регулярная в \(B_R(z_0)\), такая, что \(\re f(z) = u(x, y)\). Имеем \(u(x, y)
+\not\equiv \mathrm{const}\) в круге \(B_R(z_0)\) (иначе по лемме \ref{31:harmonic_uniqueness} для
+гармонических функций \(u(x, y)\) и \(v(x, y) \equiv u(x_0, y_0)\) получаем \(u(x, y) \equiv
+\mathrm{const}\) в \(D\), что противоречит условию). Тогда \(f(z) \not\equiv \mathrm{const}\) в \(B_R(z_0)\). По принципу сохранения
+области (утверждение \ref{30:domain_preservation}) \(G = f(B_R(z_0))\)~--- область. Поэтому для
+\(w_0 = f(z_0)\) \(\exists \overline{B_\epsilon(w_0)} \subset G\). Обозначим \(z_0 = x_0 + iy_0\),
+\(w_0 = u_0 + iv_0\). Пусть \(\hat{w} = (u_0 + \epsilon, v_0)\). Тогда в \(B_R(z_0)\) существует
+\(\hat{z} = \hat{x} + i\hat{y}\colon f(\hat{z}) = \hat{w} = u_0 + \epsilon + iv_0\). Но
+\(f(\hat{z}) = u(\hat{x}, \hat{y}) + iv(\hat{x}, \hat{y})\). Значит, в \(B_R(z_0)\) существует
+\(\hat{z}\colon u(\hat{x}, \hat{y}) = u(x_0, y_0) + \epsilon > u(x_0, y_0)\). Получаем противоречие
+с выбором \((x_0, y_0)\).
+\end{proof}
+
+\begin{corollary}[Принцип минимума гармонической функции]\label{31:min_harmonic}
+В условиях утверждения \ref{31:principe_of_maximum_garmonic_func} верно \(\forall (x, y) \in D \colon
+u(x, y) > \min\limits_{(x, y) \in \partial D} u(x, y)\).
+\end{corollary}
+
+\begin{proof}
+Достаточно положить \(u_1(x, y) = -u(x, y)\) и применить утверждение
+\ref{31:principe_of_maximum_garmonic_func}.
+\end{proof}
+
+\begin{corollary}\label{31:no_local_extrema} \leavevmode
+\begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
+\item Для регулярной функции \(f(z) \not\equiv \mathrm{const}\) не существует даже локального
+    максимума модуля \(|f(z)|\) в области \(D\).
+\item Для гармонической функции в \(D\) \(u(x, y) \not\equiv \mathrm{const}\) не существует
+    локальных экстремумов в области \(D\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Иначе можно было бы рассмотреть окрестность локального максимума или экстремума и прийти к
+противоречию (утверждения \ref{31:max_modulus}, \ref{31:principe_of_maximum_garmonic_func} и
+следствие \ref{31:min_harmonic}).
+\end{proof}

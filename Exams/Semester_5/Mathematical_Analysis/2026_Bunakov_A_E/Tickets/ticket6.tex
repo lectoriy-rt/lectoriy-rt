@@ -1,0 +1,61 @@
+\Section{Степенные ряды. Теорема Абеля. Дифференцирование степенного ряда в круге его сходимости.
+Ряд Тейлора}\label{sec:power_series}
+
+В этом параграфе за \((*)\) будем принимать ряд \(\sum\limits_{n=0}^\infty{c_n(z-z_0)^n}\).
+
+\begin{theorem}[Теорема Абеля]\label{13:abel}
+    \textit{(Без доказательства.)} Если ряд \((*)\) сходится при некотором \(\tilde{z} \ne z_0\),
+    то:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item он абсолютно сходится для любого \(z \colon \, |z-z_0|<|\tilde{z} - z_0|\);
+        \item он равномерно сходится в любом круге \(|z-z_0| \le r < |\tilde{z} - z_0|\).
+    \end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{13:abel_div}
+    Если ряд \((*)\) расходится в точке \(\tilde{z} \ne z_0\), то он расходится для любого \(z
+    \colon \, |z-z_0| > |\tilde{z}-z_0|\).
+\end{corollary}
+
+\begin{corollary}\label{13:abel_abs}
+    Если ряд \((*)\) сходится в круге \(|z-z_0| < R\), то он сходится абсолютно.
+\end{corollary}
+
+\begin{statement}\label{13:power_series_diff}
+    Пусть ряд \(\sum\limits_{n=0}^\infty{c_n z^n}\) (обозначим его за \((1)\)) сходится в круге
+    \(|z| < R\) (обозначим его за \(K\)) к сумме \(S(z)\). Тогда:
+    \begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+        \item ряд \(\sum\limits_{n=1}^\infty{n c_n z^{n-1}}\) (обозначим его за \((2)\)) сходится
+        в том же круге к некоторой сумме \(S_1(z)\);
+        \item \(S'(z) \equiv S_1(z)\) в \(K\).
+    \end{enumerate}
+\end{statement}
+
+\begin{proof}
+    \begin{enumerate}[wide=5pt, label=\arabic*., itemsep=0ex]
+        \item Зафиксируем \(z \in K\) и докажем сходимость ряда \((2)\) в этой точке. При \(z = 0\)
+        сходимость очевидна. Пусть \(z \ne 0\); выберем точку \(\tilde{z} \in K\) такую, что \(|z| <
+        |\tilde{z}| < R\). Так как \(\dfrac{n}{|z|} \left|\dfrac{z}{\tilde{z}}\right|^n \to 0\) при
+        \(n \to \infty\), то \(|n c_n z^{n-1}| = \dfrac{n}{|z|} \left|\dfrac{z}{\tilde{z}}\right|^n
+        |c_n \tilde{z}^n| \le |c_n \tilde{z}^n|\) для всех достаточно больших \(n\). Так как ряд
+        \((1)\) сходится в точке \(\tilde{z} \in K\) абсолютно (следствие \ref{13:abel_abs}), то по
+        признаку сравнения ряд \((2)\) также сходится (и притом абсолютно).
+        \item \(S_1(z) \in C(K)\) (теорема \ref{13:abel}, утверждение \ref{10:unif_cont}). Пусть
+        \(\gamma\)~--- КНД контур в \(K\). Носитель \(\gamma\)~--- компакт, поэтому ряд \((2)\)
+        сходится равномерно на \(\gamma\) (теорема \ref{13:abel}). По утверждению
+        \ref{11:int_term_by_term} \(\int\limits_\gamma S_1(z) dz = \sum\limits_{n = 1}^\infty
+        \int\limits_\gamma n c_n z^{n-1} dz = 0\), так как при каждом \(n\) у подынтегральной
+        функции найдётся первообразная \(c_n z^n\) (определение \ref{12:def_antiderivative}), то
+        есть все члены суммы равны нулю (утверждение \ref{12:int_kontur}). В силу утверждения
+        \ref{12:int_kontur} \(S_1(z)\) имеет первообразную в \(K\), и одна из них равна \(\hat{S}(z)
+        = \int\limits_0^z{S_1(\zeta) d\zeta} = \sum\limits_{n=1}^\infty c_n z^n\). Отличие \(S(z)\)
+        и полученной первообразной~--- постоянная \(c_0\) (утверждение \ref{12:antideriv_unique}),
+        а значит, \(S(z)\)~--- также первообразная для \(S_1(z)\), то есть \(S'(z) \equiv S_1(z)\).
+    \end{enumerate}
+\end{proof}
+
+\begin{corollary}\label{13:taylor_series}
+    \(S(z)\) бесконечно дифференцируема в круге \(K\), причём \(n\)-кратным применением утверждения
+    \ref{13:power_series_diff} и подстановкой \(z = 0\) получаем \(c_n = \dfrac{S^{(n)}(0)}{n!}\),
+    то есть \(\sum\limits_{n=0}^\infty{c_n z^n}\)~--- ряд Тейлора своей суммы.
+\end{corollary}

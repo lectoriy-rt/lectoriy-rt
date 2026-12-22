@@ -305,7 +305,7 @@ re^{i\phi}\).
 \end{enumerate}
 \end{corollary}
 
-\begin{definition}
+\begin{definition}\label{3:def_arg0}
 \textit{Главным значением аргумента комплексного числа \(\arg_0{z}\)} будем называть значение его
 аргумента, лежащее в пределах \((-\pi, \pi]\).
 \end{definition}
@@ -316,7 +316,7 @@ re^{i\phi}\).
 \Section{Многозначные функции. \texorpdfstring{\(\Ln z\)}{Ln z} и \texorpdfstring{\(\sqrt[n]{z}\)}
 {sqrt[n](z)}}
 
-\begin{definition}
+\begin{definition}\label{4:def_Ln}
 \textit{Логарифмом комплексного числа \(z\)} назовём множество \(\Ln{z} = \{w \in \Co \colon e^w =
 z\}\).
 \end{definition}
@@ -331,7 +331,7 @@ z\}\).
     + 2\pi k), \ k \in \Z\}\).
 \end{enumerate}
 
-\begin{definition}
+\begin{definition}\label{4:def_ln0}
 \textit{Главным значением логарифма \(\ln_0{z}\) ненулевого комплексного числа \(z\)} будем называть
 число \(\ln_0{z} = \ln{|z|} + i \arg_0{z}\).
 \end{definition}
@@ -340,7 +340,7 @@ z\}\).
 \(\ln_0{(3 + 2i)} = \dfrac{1}{2} \ln{13} + i\arctg{\dfrac{2}{3}}\).
 \end{example}
 
-\begin{definition}
+\begin{definition}\label{4:def_root}
 \textit{Корнем \(n\)-й степени комплексного числа \(z\)} назовём множество \(\sqrt[n]{z} = \{w \in
 \Co \colon w^n = z\}\).
 \end{definition}
@@ -424,7 +424,8 @@ z\}\).
 \(f \in C^n[a, b] \ \overset{def}{=} g, h \in C^n[a, b]\).
 \end{definition}
 
-\begin{definition}
-\(\int\limits_{a}^{b} f(t) \,dt \overset{def}{=} \int\limits_{a}^{b} g(t) \,dt + i\int\limits_{a}^
-{b} h(t) \,dt\), при условии, что интегралы из правой части существуют.
+\begin{definition}\label{5:complex_real_int}
+\textit{Интегралом комплекснозначной функции вещественного переменного} называется
+\(\int\limits_{a}^{b} f(t) \,dt \overset{def}{=} \int\limits_{a}^{b} g(t) \,dt +
+i\int\limits_{a}^{b} h(t) \,dt\), при условии, что интегралы из правой части существуют.
 \end{definition}
