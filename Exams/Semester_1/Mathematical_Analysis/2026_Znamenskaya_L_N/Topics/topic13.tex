@@ -1,5 +1,1025 @@
-\Section{Кривые на плоскости и в пространстве. Теорема Лагранжа о среднем для вектор-функции.
-Гладкая кривая, касательная к гладкой кривой, допустимая замена параметра. Длина кривой.
-Производная переменной длины дуги. Натуральный параметр.
+\Section{Кривые на плоскости и в пространстве.
+Теорема Лагранжа о среднем для вектор-функции.
+Гладкая кривая, касательная к гладкой кривой, допустимая замена параметра.
+Длина кривой. Производная переменной длины дуги. Натуральный параметр.
 Кривизна кривой, формулы для ее вычисления.
 Сопровождающий трехгранник пространственной кривой. Формулы Френе}
+
+\begin{note}
+На всякий случай напомним два базовых факта:
+\begin{enumerate}
+    \item Если для двух ненулевых векторов \(\overline{\boldsymbol{r}}_{1}, \,
+    \overline{\boldsymbol{r}}_{2}\) их скалярное
+    произведение \((\overline{\boldsymbol{r}}_{1}, \, \overline{\boldsymbol{r}}_{2}) = 0\),
+    то  эти векторы ортогональны.
+    \item Векторное произведение \([\overline{\boldsymbol{r}}_{1}, \,
+    \overline{\boldsymbol{r}}_{2}]\) ортогонально
+    самим векторам \(\overline{\boldsymbol{r}}_{1}\) и \(\overline{\boldsymbol{r}}_{2}\).
+\end{enumerate}
+\end{note}
+
+\Subsection{Кривые на плоскости и в пространстве, вектор-функция}
+
+\begin{definition}
+Пусть на отрезке \([\alpha,\, \beta]\) задана система непрерывных функций
+\[
+x=u(t), \qquad y=v(t), \qquad z=w(t), \qquad \alpha\leq t\leq\beta.
+\]
+Каждому значению \(t\) соответствует точка пространства \(M(t)\) с координатами \((x,\, y,\, z)\).
+Точка \(M(t_1)\) предшествует точке \(M(t_2)\), если \(\alpha\leq t_1<t_2\leq\beta\).
+Полученное упорядоченное множество точек называется \textit{пространственной кривой}
+(или просто кривой) \(\Gamma\). Переменную \(t\) называют \textit{параметром},
+а систему уравнений --- \textit{параметрическими уравнениями} кривой.
+
+Если кривая лежит в некоторой плоскости (можно выбрать оси так, что \(z\equiv0\)),
+то она называется \textit{плоской}. Кривая называется \textit{дифференцируемой}
+(\textit{непрерывно дифференцируемой}), если функции \(u(t),\, v(t),\, w(t)\)
+дифференцируемы (непрерывно дифференцируемы) на \([\alpha,\,\beta]\).
+На концах отрезка производные понимаются как односторонние.
+\end{definition}
+
+\begin{note}
+Точки, отвечающие различным значениям параметра \(t\), считаются различными точками кривой,
+даже если их координаты полностью совпадают.
+\end{note}
+
+\begin{definition} \label{13:def_smooth}
+Точку \(M(t_0)\) дифференцируемой кривой называют \textit{особой}, если
+\(u'(t_0)=v'(t_0)=w'(t_0)=0\).
+Непрерывно дифференцируемая кривая без особых точек называется \textit{гладкой}.
+\end{definition}
+
+\begin{definition}
+Если при \(t_1\ne t_2\) точки \(M(t_1)\) и \(M(t_2)\) имеют одинаковые координаты,
+то общую им точку пространства называют \textit{точкой самопересечения}.
+Кривая без точек самопересечения называется \textit{простой}.
+\end{definition}
+
+\begin{definition}
+Точки \(M(\alpha)\) и \(M(\beta)\) называют \textit{началом} и \textit{концом} кривой.
+Если координаты этих точек совпадают, кривую называют \textit{замкнутой}.
+
+Простую замкнутую кривую называют \textit{контуром}.
+\end{definition}
+
+\begin{note}
+Если рассматривать физическую аналогию данных выше определений, считая параметром время,
+то получим следующее: кривая~--- это траектория движения тела. Особая точка~--- это точка,
+в которой у нас обнуляется скорость, то есть движение как бы прекращается.
+Точка самопересечения~--- это то место, куда мы возвращаемся снова, а замкнутая кривая~---
+это замкнутая траектория.
+\end{note}
+
+\begin{definition}
+Если каждому значению \(t\) из отрезка \([\alpha,\,\beta]\) поставлен в соответствие
+вектор \(\overline{\boldsymbol{r}}\), то говорят, что задана \textit{вектор-функция}
+\(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) скалярного аргумента \(t\).
+Положим \(\overline{\boldsymbol{r}}(t)=\overrightarrow{\boldsymbol{OM}(t)}\),
+где \(O\)~--- начало отсчета выбранной системы координат. Тогда кривая задается в виде
+\[
+\Gamma=\{\,\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t),\quad \alpha\leq t\leq\beta\,\},
+\qquad \overline{\boldsymbol{r}}(t)=(u(t),\,v(t),\,w(t)).
+\]
+\end{definition}
+
+\begin{definition}
+Введем понятия для вектор-функций, аналогичные понятиям для обычных функций:
+\begin{enumerate}
+    \item Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) называется
+    \textit{бесконечно малой} при \(t\to t_0\), если \(|\overline{\boldsymbol{r}}(t)|\to0\)
+    при \(t\to t_0\).
+    \item Вектор \(\overline{\boldsymbol{a}}\) называется \textit{пределом} вектор-функции
+    \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) в точке \(t_0\), если
+    \(\overline{\boldsymbol{r}}(t)-\overline{\boldsymbol{a}}\) бесконечно мала при \(t\to t_0\):
+    \(\displaystyle\lim_{t\to t_0}\overline{\boldsymbol{r}}(t)=\overline{\boldsymbol{a}}\).
+    \item Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\)
+    \textit{непрерывна} в точке \(t_0\), если
+    \(\displaystyle\lim_{t\to t_0}\overline{\boldsymbol{r}}(t)=\overline{\boldsymbol{r}}(t_0)\).
+    \item \textit{Приращение} вектор-функции в точке \(t_0\):
+    \[
+    \Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)
+    =\overline{\boldsymbol{r}}(t_0+\Delta t)-\overline{\boldsymbol{r}}(t_0).
+    \]
+    \item Если существует предел
+    \[
+    \lim_{\Delta t\to0}\frac{\Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)}{\Delta t},
+    \]
+    то его называют \textit{производной} вектор-функции в точке \(t_0\)
+    и обозначают \(\overline{\boldsymbol{r}}'(t_0)\).
+    \item \textit{Производная порядка} \(n\geq2\) в точке \(t_0\):
+    \[
+    \overline{\boldsymbol{r}}^{(n)}(t_0)
+    =\lim_{\Delta t\to0}\frac{\Delta\overline{\boldsymbol{r}}^{(n-1)}(t_0,\,\Delta t)}{\Delta t}.
+    \]
+    \item Вектор-функция \textit{дифференцируема} в точке \(t_0\), если ее приращение
+    представимо в виде
+    \[
+    \Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)
+    =\Delta t\cdot\overline{\boldsymbol{q}}+\Delta t\cdot\overline{\boldsymbol{p}}(\Delta t),
+    \]
+    где \(\overline{\boldsymbol{q}}\) не зависит от \(\Delta t\),
+    а \(\overline{\boldsymbol{p}}(\Delta t)\) бесконечно мала при \(\Delta t\to0\).
+    \item \textit{Дифференциалом} вектор-функции в точке \(t_0\) называют главную,
+    линейную относительно \(\Delta t\), часть приращения
+    \(d\overline{\boldsymbol{r}}(t_0)=\overline{\boldsymbol{q}}\,dt\), где \(dt=\Delta t\).
+\end{enumerate}
+\end{definition}
+
+\begin{notation}
+Из лемм ниже докажем только те, которые принципиально новые.
+Остальные либо следуют из определений и прошлых лемм (очевидные, короче),
+либо доказываются точь-в-точь как в случае обычных функций.
+\end{notation}
+
+\begin{lemma} \label{13:lemma_small}
+Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) бесконечно мала при
+\(t\to t_0\) тогда и только тогда, когда \(u(t),\,v(t),\,w(t)\) бесконечно малы при \(t\to t_0\).
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_limit}
+Вектор \(\overline{\boldsymbol{a}}=(a_1,\,a_2,\,a_3)\) является пределом
+вектор-функции \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) при \(t\to t_0\)
+тогда и только тогда, когда
+\[
+\lim_{t\to t_0}u(t)=a_1, \qquad
+\lim_{t\to t_0}v(t)=a_2, \qquad
+\lim_{t\to t_0}w(t)=a_3.
+\]
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_norm_limit}
+Если \(\displaystyle\lim_{t\to t_0}\overline{\boldsymbol{r}}(t)=\overline{\boldsymbol{a}}\), то
+\(\displaystyle\lim_{t\to t_0}|\overline{\boldsymbol{r}}(t)|=|\overline{\boldsymbol{a}}|\).
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_limit_operations}
+Справедливы следующие утверждения:
+\begin{enumerate}
+    \item Если \(\overline{\boldsymbol{r}}(t)\to\overline{\boldsymbol{a}}\) и \(f(t)\to b\) при
+    \(t\to t_0\), то \(f(t)\cdot\overline{\boldsymbol{r}}(t)\to b\cdot\overline{\boldsymbol{a}}\).
+\end{enumerate}
+Если \(\overline{\boldsymbol{r}}_1(t)\to\overline{\boldsymbol{a}}_1\) и
+\(\overline{\boldsymbol{r}}_2(t)\to\overline{\boldsymbol{a}}_2\) при \(t\to t_0\), то
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item \(\overline{\boldsymbol{r}}_1(t)+\overline{\boldsymbol{r}}_2(t)\to\overline{\boldsymbol{a}}_1
+    +\overline{\boldsymbol{a}}_2\);
+    \item \((\overline{\boldsymbol{r}}_1(t),
+    \,\overline{\boldsymbol{r}}_2(t))\to(\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{a}}_2)\);
+    \item \([\overline{\boldsymbol{r}}_1(t),
+    \,\overline{\boldsymbol{r}}_2(t)]\to[\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{a}}_2]\).
+\end{enumerate}
+
+\begin{proof}
+Обозначим \(\overline{\boldsymbol{p}}_j(t)=
+\overline{\boldsymbol{r}}_j(t)-\overline{\boldsymbol{a}}_j\), \(j=1,\,2\).
+По условию вектор-функции \(\overline{\boldsymbol{p}}_j(t)\) бесконечно малы при \(t\to t_0\).
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Воспользуемся свойствами скалярного произведения:
+    \[
+    (\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t))
+    -(\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{a}}_2)
+    \ = \ (\overline{\boldsymbol{p}}_1(t),\,\overline{\boldsymbol{a}}_2)
+    +(\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{p}}_2(t))
+    +(\overline{\boldsymbol{p}}_1(t),\,\overline{\boldsymbol{p}}_2(t)).
+    \]
+    По определению модуль скалярного произведения не может быть больше произведения
+    длин каждого из векторов. Как мы уже заметили выше, длины векторов
+    \(\overline{\boldsymbol{p}}_{1}(t)\) и \(\overline{\boldsymbol{p}}_{2}(t)\)
+    стремятся к нулю при \(t \to t_{0}\).
+    Следовательно, вся правая часть бесконечно мала при \(t\to t_0\), и тогда по определению
+    \(\lim\limits_{t \to t_{0}} (\overline{\boldsymbol{r}}_{1}(t), \,
+    \overline{\boldsymbol{r}}_{2}(t)) = (\overline{\boldsymbol{a}}_{1},
+    \, \overline{\boldsymbol{a}}_{2})\).
+    \item Аналогично для векторного произведения:
+    \[
+    [\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t)]
+    -[\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{a}}_2]
+    \ = \
+    [\overline{\boldsymbol{p}}_1(t),\,\overline{\boldsymbol{a}}_2]
+    +[\overline{\boldsymbol{a}}_1,\,\overline{\boldsymbol{p}}_2(t)]
+    +[\overline{\boldsymbol{p}}_1(t),\,\overline{\boldsymbol{p}}_2(t)].
+    \]
+    Из аналогичных рассуждений получаем, что \(\lim\limits_{t \to t_{0}}
+    [\overline{\boldsymbol{r}}_{1}(t), \, \overline{\boldsymbol{r}}_{2}(t)] =
+    [\overline{\boldsymbol{a}}_{1}, \, \overline{\boldsymbol{a}}_{2}]\).
+\end{enumerate}
+\end{proof}
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_cont_coords}
+Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) непрерывна в точке \(t_0\)
+тогда и только тогда, когда \(u(t),\,v(t),\,w(t)\) непрерывны в этой точке.
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_cont_increment}
+Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) непрерывна в точке \(t_0\)
+тогда и только тогда, когда \(\Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)\) бесконечно мала
+при \(\Delta t\to0\).
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_cont_operations}
+Если функции, входящие в каждое из следующих выражений, непрерывны в точке \(t_0\), то
+в той же точке непрерывны:
+\begin{enumerate}
+    \item \(f(t)\cdot\overline{\boldsymbol{r}}(t)\);
+    \item \(\overline{\boldsymbol{r}}_1(t)+\overline{\boldsymbol{r}}_2(t)\);
+    \item \((\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t))\);
+    \item \([\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t)]\).
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_diff_equiv}
+Вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\)
+дифференцируема в точке \(t_0\) тогда и только тогда, когда существует
+производная \(\overline{\boldsymbol{r}}'(t_0)\). При этом
+\[
+\Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)
+=\Delta t\cdot\overline{\boldsymbol{r}}'(t_0)+\Delta t\cdot\overline{\boldsymbol{p}}(\Delta t),
+\qquad d\overline{\boldsymbol{r}}(t_0)=\overline{\boldsymbol{r}}'(t_0)\,dt.
+\]
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_diff_cont}
+Если вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\)
+дифференцируема в точке \(t_0\), то она непрерывна в этой точке.
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_diff_operations}
+Если функция \(f=f(t)\) и вектор-функции
+\(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t),\,\overline{\boldsymbol{r}}_1=
+\overline{\boldsymbol{r}}_1(t),\,
+\overline{\boldsymbol{r}}_2=\overline{\boldsymbol{r}}_2(t)\) дифференцируемы в точке \(t\), то
+\begin{enumerate}
+    \item \((\overline{\boldsymbol{r}}_1(t)+\overline{\boldsymbol{r}}_2(t))'
+    =\overline{\boldsymbol{r}}'_1(t)+\overline{\boldsymbol{r}}'_2(t)\);
+    \item \((f(t)\cdot\overline{\boldsymbol{r}}(t))'
+    =f'(t)\cdot\overline{\boldsymbol{r}}(t)+f(t)\cdot\overline{\boldsymbol{r}}'(t)\);
+    \item \((\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t))'
+    =(\overline{\boldsymbol{r}}'_1(t),\,\overline{\boldsymbol{r}}_2(t))
+    +(\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}'_2(t))\);
+    \item \([\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t)]'
+    =[\overline{\boldsymbol{r}}'_1(t),\,\overline{\boldsymbol{r}}_2(t)]
+    +[\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}'_2(t)]\).
+\end{enumerate}
+
+\begin{proof}
+Докажем пункты 3 и 4 по определению производной, пользуясь
+леммой \ref{13:lemma_limit_operations}.
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item
+    \[
+    \begin{aligned}
+    \lim_{\Delta t\to0}\frac{(\overline{\boldsymbol{r}}_1(t+\Delta t),
+    \,\overline{\boldsymbol{r}}_2(t+\Delta t))
+    -(\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t))}{\Delta t} =\qquad & \\
+    =\lim_{\Delta t\to0}
+    \left(\frac{\overline{\boldsymbol{r}}_1(t+\Delta t)
+    -\overline{\boldsymbol{r}}_1(t)}{\Delta t},\,
+    \overline{\boldsymbol{r}}_2(t+\Delta t)\right)
+    +&\lim_{\Delta t\to0} \left(\overline{\boldsymbol{r}}_1(t),\,
+    \frac{\overline{\boldsymbol{r}}_2(t+\Delta t)
+    -\overline{\boldsymbol{r}}_2(t)}{\Delta t}\right) = \\[3pt]
+    & \qquad=(\overline{\boldsymbol{r}}'_1(t),\,\overline{\boldsymbol{r}}_2(t))
+    +(\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}'_2(t)).
+    \end{aligned}
+    \]
+    \item
+    \[
+    \begin{aligned}
+    \lim_{\Delta t\to0}\frac{[\overline{\boldsymbol{r}}_1(t+\Delta t),
+    \,\overline{\boldsymbol{r}}_2(t+\Delta t)]
+    -[\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}_2(t)]}{\Delta t} =\qquad & \\
+    =\lim_{\Delta t\to0}
+    \left[\frac{\overline{\boldsymbol{r}}_1(t+\Delta t)
+    -\overline{\boldsymbol{r}}_1(t)}{\Delta t},\,
+    \overline{\boldsymbol{r}}_2(t+\Delta t)\right]
+    + & \lim_{\Delta t\to0} \left[\overline{\boldsymbol{r}}_1(t),\,
+    \frac{\overline{\boldsymbol{r}}_2(t+\Delta t)
+    -\overline{\boldsymbol{r}}_2(t)}{\Delta t}\right] = \\
+    & \qquad=[\overline{\boldsymbol{r}}'_1(t),\,\overline{\boldsymbol{r}}_2(t)]
+    +[\overline{\boldsymbol{r}}_1(t),\,\overline{\boldsymbol{r}}'_2(t)].
+    \end{aligned}
+    \]
+Здесь пользовались линейностью скалярного и векторного произведений, а также
+в обоих случаях вычли и прибавили произведение
+\(\overline{\boldsymbol{r}}_{1}(t)\) и \(\overline{\boldsymbol{r}}_{2}(t + \Delta t)\).
+\end{enumerate}
+\end{proof}
+\end{lemma}
+
+\begin{lemma} \label{13:lemma_constant_norm}
+Если вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) дифференцируема на
+\([\alpha,\,\beta]\) и \(|\overline{\boldsymbol{r}}(t)|\equiv C=\operatorname{const}\),
+то \((\overline{\boldsymbol{r}}(t),\,\overline{\boldsymbol{r}}'(t))=0\)
+для всех \(t\in[\alpha,\,\beta]\).
+
+\begin{proof}
+Так как \((\overline{\boldsymbol{r}}(t),\,\overline{\boldsymbol{r}}(t))
+=|\overline{\boldsymbol{r}}(t)|^2=C^2\),
+по пункту 3 леммы \ref{13:lemma_diff_operations}
+\[
+(\overline{\boldsymbol{r}}(t),\,\overline{\boldsymbol{r}}(t))'
+=2\,(\overline{\boldsymbol{r}}(t),\,\overline{\boldsymbol{r}}'(t)) = (C^2)' = 0.
+\]
+\end{proof}
+\end{lemma}
+
+\Subsection{Теорема Лагранжа о среднем для вектор-функции, допустимая замена параметра}
+
+\begin{note}
+Для вектор-функций, вообще говоря, неверны теоремы о среднем в обычной форме,
+но можно сформулировать аналог теоремы Лагранжа в виде оценки.
+\end{note}
+
+\begin{theorem} \label{13:theorem_vector_Lagrange}
+Если вектор-функция \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) непрерывна на отрезке
+\([\alpha,\,\beta]\) и дифференцируема на интервале \((\alpha,\,\beta)\),
+то найдется \(t_0\in(\alpha,\,\beta)\), для которого
+\[
+|\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha)|
+\leq |\overline{\boldsymbol{r}}'(t_0)|\cdot(\beta-\alpha).
+\]
+
+\begin{proof}
+Рассмотрим функцию \(f(t)=(\overline{\boldsymbol{r}}(\beta)
+-\overline{\boldsymbol{r}}(\alpha),\,\overline{\boldsymbol{r}}(t))\).
+Она удовлетворяет условиям теоремы Лагранжа, поэтому для некоторого
+\(t_0\in(\alpha,\,\beta)\) имеем \(f(\beta)-f(\alpha)=f'(t_0)\cdot(\beta-\alpha)\).
+С одной стороны,
+\[
+f(\beta)-f(\alpha)
+=(\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha),
+\,\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha))
+=|\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha)|^2,
+\]
+с другой (по пункту 3 леммы \ref{13:lemma_diff_operations}),
+\[
+f'(t_0)=(\overline{\boldsymbol{r}}(\beta)
+-\overline{\boldsymbol{r}}(\alpha),\,\overline{\boldsymbol{r}}'(t_0)).
+\]
+Отсюда
+\[
+|\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha)|^2
+=(\overline{\boldsymbol{r}}(\beta)
+-\overline{\boldsymbol{r}}(\alpha),\,\overline{\boldsymbol{r}}'(t_0))\cdot(\beta-\alpha).
+\]
+При \(\overline{\boldsymbol{r}}(\beta)=\overline{\boldsymbol{r}}(\alpha)\)
+искомое неравенство очевидно (\(0 \leq \dots\)).
+В противном случае вспомним, что скалярное произведение не больше произведения длин его векторов.
+Итак, проведя оценку и сократив обе стороны на \(|\overline{\boldsymbol{r}}(\beta)
+- \overline{\boldsymbol{r}}(\alpha)|\),
+окончательно получаем
+\[
+|\overline{\boldsymbol{r}}(\beta)-\overline{\boldsymbol{r}}(\alpha)|
+\leq |\overline{\boldsymbol{r}}'(t_0)|\cdot(\beta-\alpha).
+\]
+\end{proof}
+\end{theorem}
+
+\begin{definition}
+Пусть кривая \(\Gamma\) задана уравнениями \(x=u(t),\,y=v(t),\,z=w(t)\) и
+\(\alpha\leq t\leq\beta\).
+Взаимно однозначную функцию \(t=\phi(\tau)\) называют
+\textit{допустимой заменой параметра}, если:
+\begin{enumerate}
+    \item \(\phi\) отображает отрезок \([\widetilde{\alpha},\,\widetilde{\beta}]\)
+    на отрезок \([\alpha,\,\beta]\);
+    \item \(\phi(\widetilde{\alpha})=\alpha,\quad
+    \phi(\widetilde{\beta})=\beta\);
+    \item новые координатные функции задаются равенствами
+    \[
+    \widetilde{u}(\tau)=u(\phi(\tau)),\quad
+    \widetilde{v}(\tau)=v(\phi(\tau)),\quad
+    \widetilde{w}(\tau)=w(\phi(\tau));
+    \]
+    \item \(\phi(\tau)\) непрерывно дифференцируема и \(\phi'(\tau)\ne0\)
+    на \([\widetilde{\alpha},\,\widetilde{\beta}]\).
+\end{enumerate}
+Полученные параметрические уравнения называют \textit{допустимой параметризацией} кривой.
+\end{definition}
+
+\begin{lemma} \label{13:lemma_chain}
+Если функция \(t=t(\tau)\) дифференцируема в точке \(\tau_0\), а вектор-функция
+\(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\) дифференцируема
+в точке \(t_0=t(\tau_0)\), то \(\overline{\boldsymbol{q}}(\tau)=\overline{\boldsymbol{r}}(t(\tau))\)
+дифференцируема в точке \(\tau_0\), причем
+\[
+\overline{\boldsymbol{q}}'(\tau_0)=t'(\tau_0)\cdot\overline{\boldsymbol{r}}'(t_0).
+\]
+\end{lemma}
+
+\begin{note}
+Доказательство абсолютно аналогично такому же утверждению для обычных функций,
+поэтому здесь его не приводим.
+\end{note}
+
+\Subsection{Длина кривой, натуральный параметр. Производная переменной длины дуги}
+
+\begin{definition}
+Пусть \(T=\{\,\alpha=t_0<t_1<\ldots<t_n=\beta\,\}\) --- разбиение
+отрезка \([\alpha,\,\beta]\), а \(\overrightarrow{\boldsymbol{OM}_j}
+=\overline{\boldsymbol{r}}(t_j)\).
+Ломаную \(L_T\), соединяющую последовательно точки \(M_0,\,M_1,\ldots,\,M_n\),
+называют \textit{вписанной} в кривую \(\Gamma\). Ее длина
+\[
+\sigma_T=\sum_{j=1}^n|\overline{\boldsymbol{r}}(t_j)-\overline{\boldsymbol{r}}(t_{j-1})|.
+\]
+Если существует конечная точная верхняя грань множества длин вписанных ломаных, то
+число \(\sigma=\sup (\sigma_T)\) называется \textit{длиной кривой},
+а сама кривая~--- \textit{спрямляемой}.
+\end{definition}
+
+\begin{definition}
+Если кривая спрямляема, то \textit{переменной длиной дуги} \(s=s(t)\) называют
+длину ее части, соответствующей отрезку \([\alpha,\,t]\), причем \(s(\alpha)=0\).
+Если допустима обратная замена \(t=t(s)\), то в параметризации
+\[
+\Gamma=\{\,\overline{\boldsymbol{p}}=\overline{\boldsymbol{p}}(s),\quad 0\leq s\leq\sigma\,\},
+\qquad \overline{\boldsymbol{p}}(s)=\overline{\boldsymbol{r}}(t(s))
+\]
+параметр \(s\) называется \textit{натуральным}.
+\end{definition}
+
+\begin{note}
+Физической аналогией переменной длины дуги является \textit{путь} тела. Иначе говоря,
+если мы будем двигаться по кривой вместе с увеличением параметра \(t\), то величина \(s(t)\)
+\textit{не убывает}. Например, если в какой-то момент мы достигнем особой точки
+кривой (<<остановимся>>), а затем начнем двигаться обратно ровно по той же дуге,
+по которой пришли в точку, то величина \(s(t)\) будет увеличиваться.
+\end{note}
+
+\begin{theorem} \label{13:theorem_rectifiable}
+Если кривая \(\Gamma=\{\,\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t),
+\quad\alpha\leq t\leq\beta\,\}\)
+непрерывно дифференцируема, то она спрямляема, причем
+\[
+\sigma\leq\max_{\alpha\leq t\leq\beta}|\overline{\boldsymbol{r}}'(t)|\cdot(\beta-\alpha).
+\]
+
+\begin{proof}
+Возьмем произвольное разбиение \(T=\{\,\alpha=t_0<t_1<\ldots<t_n=\beta\,\}\).
+По теореме \ref{13:theorem_vector_Lagrange} для каждого \((t_{j-1},\,t_j)\)
+найдется \(\tau_j\in(t_{j-1},\,t_j)\), для которого
+\[
+|\overline{\boldsymbol{r}}(t_j)-\overline{\boldsymbol{r}}(t_{j-1})|
+\leq|\overline{\boldsymbol{r}}'(\tau_j)|\cdot(t_j-t_{j-1}).
+\]
+Функция \(|\overline{\boldsymbol{r}}'(t)|\) непрерывна на отрезке \([\alpha,\,\beta]\), поэтому
+существует \(C=\displaystyle\max_{\alpha\leq t\leq\beta}|\overline{\boldsymbol{r}}'(t)|\).
+Суммируя неравенства по всем \(j\), получим
+\[
+\sigma_T=\sum_{j=1}^n|\overline{\boldsymbol{r}}(t_j)-\overline{\boldsymbol{r}}(t_{j-1})|
+\leq C\sum_{j=1}^n(t_j-t_{j-1})=C\cdot(\beta-\alpha).
+\]
+(Здесь воспользовались тем, что \(|\overline{\boldsymbol{r}}'(\tau_{j})| \leq C\).)
+Таким образом, длины всех вписанных ломаных ограничены сверху,
+а следовательно, существует их точная верхняя грань \(\sigma\leq C\cdot(\beta-\alpha)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem} \label{13:theorem_arc_derivative}
+Переменная длина дуги \(s=s(t)\) непрерывно дифференцируемой кривой
+дифференцируема на \([\alpha,\,\beta]\), причем
+\[
+s'(t)=|\overline{\boldsymbol{r}}'(t)|.
+\]
+
+\begin{proof}
+Пусть \(\overrightarrow{\boldsymbol{OM}_t}=\overline{\boldsymbol{r}}(t)\),
+\(\overrightarrow{\boldsymbol{OM}}=\overline{\boldsymbol{r}}(t+\Delta t)\), а \(\Delta\)~---
+(числовой) отрезок с концами \(t\) и \(t+\Delta t\).
+Обозначим \(\Delta s(t,\,\Delta t)=s(t+\Delta t)-s(t)\).
+
+Поскольку функция \(s(t)\) неубывающая, то
+\(\Delta s(t,\,\Delta t)\geq0\) при \(\Delta t>0\), и
+\(\Delta s(t,\,\Delta t)\leq0\) при \(\Delta t<0\).
+
+Длина хорды не превосходит длины дуги (т.к. прямая~--- это кратчайший путь между двумя точками),
+и вместе с тем по Теореме \ref{13:theorem_rectifiable}
+\[
+|\Delta\overline{\boldsymbol{r}}(t,\,\Delta t)|\leq|\Delta s(t,\,\Delta t)|
+\leq\max_{\xi\in\Delta}|\overline{\boldsymbol{r}}'(\xi)|\cdot|\Delta t|.
+\]
+Делим на \(|\Delta t|\):
+\[
+\left|\frac{\Delta\overline{\boldsymbol{r}}(t,\,\Delta t)}{\Delta t}\right|
+\leq\frac{\Delta s(t,\,\Delta t)}{\Delta t}
+\leq\max_{\xi\in\Delta}|\overline{\boldsymbol{r}}'(\xi)|.
+\]
+По непрерывности \(\overline{\boldsymbol{r}}'(t)\) на отрезке \(\Delta\) найдется такая точка
+\(\tau\), что \(\displaystyle\max_{\xi\in\Delta}|\overline{\boldsymbol{r}}'(\xi)|
+=|\overline{\boldsymbol{r}}'(\tau)|\) (Вторая теорема Вейерштрасса).
+При \(\Delta t\to0\) имеем \(\tau\to t\), поэтому пределы левой и правой частей неравенства
+одинаковы и равны \(|\overline{\boldsymbol{r}}'(t)|\). Тогда по Теореме о двух милиционерах
+\[
+s'(t)=\lim_{\Delta t\to0}\frac{\Delta s(t,\,\Delta t)}{\Delta t}
+=|\overline{\boldsymbol{r}}'(t)|.
+\]
+\end{proof}
+\end{theorem}
+
+\begin{note}
+Для гладкой кривой \(s'(t)=|\overline{\boldsymbol{r}}'(t)|>0\), следовательно \(s=s(t)\) возрастает
+на \([\alpha,\,\beta]\). На отрезке \([0,\,\sigma]\) существует возрастающая
+непрерывно дифференцируемая обратная функция \(t=t(s)\), причем
+\[
+t'(s)=\frac{1}{s'(t)}>0.
+\]
+Следовательно, \(t=t(s)\) является допустимой заменой параметра.
+\end{note}
+
+\Subsection{Гладкая кривая, касательная к гладкой кривой}
+
+\begin{definition}
+В векторной записи гладкость кривой (определение \ref{13:def_smooth}) означает, что
+\(\overline{\boldsymbol{r}}'(t)\) непрерывна и
+\(\overline{\boldsymbol{r}}'(t)\ne\overline{\boldsymbol{0}}\)
+для всех \(t\in[\alpha,\,\beta]\).
+Предельное положение секущей \(M_0M\), где \(M_0=M(t_0)\), \(M=M(t_0+\Delta t)\),
+при \(\Delta t\to0\) называют \textit{касательной} к кривой в точке \(M_0\).
+\end{definition}
+
+Так как \(\displaystyle\lim_{\Delta t\to0}
+\frac{\Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)}{\Delta t}
+=\overline{\boldsymbol{r}}'(t_0)\ne\overline{\boldsymbol{0}}\), то при достаточно малых
+ненулевых \(\Delta t\) точки \(M_0\) и \(M\) не совпадают в пространстве.
+
+Секущая \(L\) направлена <<вдоль>> (строго говоря, параллельно, а не вдоль) приращения
+вектор-функции \(\Delta \overline{\boldsymbol{r}}(t, \Delta t)\), а потому и параллельно вектору
+\(\displaystyle\overline{\boldsymbol{a}}(t_0,\,\Delta t)=
+\frac{\Delta\overline{\boldsymbol{r}}(t_0,\,\Delta t)}{\Delta t}\) и имеет уравнение
+\[
+\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t_0)
++\lambda\cdot\overline{\boldsymbol{a}}(t_0,\,\Delta t),
+\qquad \lambda\in\mathbb R.
+\]
+Переходя к пределу при \(\Delta t\to0\), получаем уравнение касательной:
+\[
+\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t_0)
++\lambda\cdot\overline{\boldsymbol{r}}'(t_0), \qquad
+\lambda\in\mathbb R.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35,>=stealth]
+    \coordinate (P) at (0,0);
+    \coordinate (Q) at (2,{.35*2+.32*2^2});
+    \draw[blue!65!black,thick,domain=-1:2.55,samples=60]
+        plot (\x,{.35*\x+.32*\x^2}) node[above right] {\(\Gamma\)};
+    \draw[orange!75!black,dashed] (-.52,-.515) -- (2.43,2.406)
+        node[right] {секущая};
+    \draw[black!65] (-1,-.35) -- (2.55,.8925) node[right] {касательная};
+    \draw[->,blue!65!black,thick,domain=1.63:.65,samples=30]
+        plot (\x,{.35*\x+.32*\x^2+.29});
+    \node[blue!65!black,above left] at (1.45,1.39) {\(\Delta t\to 0\)};
+    \fill (P) circle (1.5pt) node[below] {\(M_0\)};
+    \fill (Q) circle (1.5pt) node[above left] {\(M(t_0+\Delta t)\)};
+\end{tikzpicture}
+
+При \(\Delta t\to 0\) точка \(M(t_0+\Delta t)\) стремится к \(M_0\).
+\end{center}
+
+\Subsection{Сопровождающий трехгранник пространственной кривой}
+
+Пусть кривая \(\Gamma\) трижды дифференцируема и не имеет особых точек.
+Рассмотрим точку \(M_0=M(t_0)\), где
+\(\overrightarrow{\boldsymbol{OM}_0}=\overline{\boldsymbol{r}}(t_0)\).
+
+\begin{definition}
+Плоскость \(\Pi_1\), проходящая через \(M_0\) перпендикулярно касательной,
+называется \textit{нормальной плоскостью} кривой в точке \(M_0\).
+Любая прямая, проходящая через \(M_0\) и лежащая в этой плоскости,
+называется нормалью к кривой в точке \(M_0\).
+\end{definition}
+
+Пусть \(s_0=s(t_0)\), а \(t=t(s)\) --- функция, обратная к переменной длине дуги.
+Дифференцируя натуральное уравнение кривой \(\overline{\boldsymbol{p}}(s)
+=\overline{\boldsymbol{r}}(t(s))\)
+по лемме \ref{13:lemma_chain}, получим единичный касательный вектор
+\[
+\overline{\boldsymbol{\tau}}=\frac{d\overline{\boldsymbol{p}}}{ds}
+=t'(s_0)\cdot\overline{\boldsymbol{r}}'(t_0)
+=\frac{1}{s'(t_0)} \cdot \overline{\boldsymbol{r}}'(t_{0})
+=\frac{\overline{\boldsymbol{r}}'(t_0)}{|\overline{\boldsymbol{r}}'(t_0)|}.
+\]
+Здесь и далее производные берутся в точках \(s_0\) и \(t_{0}\), если речь идет об \(M_0\).
+
+\begin{definition}
+Поскольку \(|\overline{\boldsymbol{\tau}}|\equiv1\), по лемме \ref{13:lemma_constant_norm}
+вектор \(d\overline{\boldsymbol{\tau}}/ds\) ортогонален вектору \(\overline{\boldsymbol{\tau}}\).
+Если он ненулевой, то прямая, проходящая через \(M_0\) и параллельная вектору
+\(d\overline{\boldsymbol{\tau}}/ds\), называется \textit{главной нормалью}.
+
+Положим \(\displaystyle k(t_0)=\left|\frac{d\overline{\boldsymbol{\tau}}}{ds}\right|\).
+Число \(k(t_0)\) называют \textit{кривизной} кривой в точке \(M_0\).
+При \(k(t_0)\ne0\) введем единичный вектор \(\overline{\boldsymbol{\nu}}\),
+параллельный главной нормали и сонаправленный с \(d\overline{\boldsymbol{\tau}}/ds\):
+\[
+\frac{d\overline{\boldsymbol{\tau}}}{ds}=k(t_0)\,\overline{\boldsymbol{\nu}}.
+\]
+Плоскость \(\Pi_2\), проходящая через \(M_0\) перпендикулярно главной нормали,
+называется \textit{спрямляющей плоскостью}.
+\end{definition}
+
+Выразим производную \(\dfrac{d\overline{\boldsymbol{\tau}}}{ds}\) через
+производные вектор-функции и переменной длины дуги:
+\[
+k(t_{0}) \overline{\boldsymbol{\nu}} = \frac{d\overline{\boldsymbol{\tau}}}{ds} =
+\left( \frac{\overline{\boldsymbol{r}}'(t)}{s'(t)} \right)'(t_{0})
+\cdot t'(s_{0}) \ =
+\ \frac{s'(t_{0}) \cdot \overline{\boldsymbol{r}}''(t_{0}) - s''(t_{0}) \cdot
+\overline{\boldsymbol{r}}'(t_{0})}
+{(s'(t_{0}))^2} \frac{1}{s'(t_{0})}.
+\]
+
+\begin{definition}
+При \(k(t_0)\ne0\) введем вектор \(\overline{\boldsymbol{\beta}}
+=[\overline{\boldsymbol{\tau}},\,\overline{\boldsymbol{\nu}}]\).
+Прямую, проходящую через \(M_0\) параллельно вектору \(\overline{\boldsymbol{\beta}}\),
+называют \textit{бинормалью}.
+Плоскость \(\Pi_3\), проходящая через \(M_0\) перпендикулярно бинормали,
+называется \textit{соприкасающейся плоскостью}.
+\end{definition}
+
+Из определений получается, что нормальная плоскость \(\Pi_1\) проходит
+через главную нормаль и бинормаль, спрямляющая \(\Pi_2\) --- через касательную и бинормаль,
+а соприкасающаяся \(\Pi_3\) --- через касательную и главную нормаль.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.68,>=stealth]
+    \draw[->,gray] (0,0) -- (1.90526,-0.37622)
+        node[right] {\(x\)};
+    \draw[->,gray] (0,0) -- (1.2,0.71088)
+        node[right] {\(y\)};
+    \draw[->,gray] (0,0) -- (0,2.20828)
+        node[above] {\(z\)};
+    \fill[gray] (0,0) circle (.85pt);
+    \node[gray,above left] at (-.10,.06) {\(O\)};
+    \filldraw[fill=yellow!75!orange,fill opacity=.16,draw=yellow!75!orange]
+        (0.87656,-0.30025) -- (1.7039,0.96732) -- (0.10175,1.28369) -- (-0.72559,0.01612) -- cycle;
+    \filldraw[fill=violet,fill opacity=.16,draw=violet]
+        (1.41321,-0.31853) -- (-0.18893,-0.00216) -- (-0.60261,1.30768) -- (0.99954,0.99132)
+        -- cycle;
+    \filldraw[fill=cyan!70!black,fill opacity=.16,draw=cyan!70!black]
+        (0.36262,-0.72986) -- (1.18997,0.53771) -- (0.77629,1.84755) -- (-0.05105,0.57999) -- cycle;
+    \draw[black!75,thick,domain=-3.50:4.00,samples=100]
+        plot ({.86603*cos(deg(\x))+.5*sin(deg(\x))+(-0.32452)},
+              {-.17101*cos(deg(\x))+.29620*sin(deg(\x))+.46985*\x+(0.55571)});
+    \draw[->,blue!75!black,thick] (0.54151,0.3847) -- (1.23469,1.44671)
+        node[right] {\(\overline{\boldsymbol{\tau}}\)};
+    \draw[->,red!70!black,thick] (0.54151,0.3847) -- (-0.80083,0.64977)
+        node[left] {\(\overline{\boldsymbol{\nu}}\)};
+    \draw[->,green!45!black,thick] (0.54151,0.3847) -- (0.19492,1.48213)
+        node[left,xshift=-7pt,yshift=-4pt] {\(\overline{\boldsymbol{\beta}}\)};
+    \fill (0.54151,0.3847) circle (1.4pt) node[below right] {\(M_0\)};
+    \node[above left] at (-1.25,2.13) {\(\Gamma\)};
+\end{tikzpicture}
+
+{\small
+\textcolor{violet}{Нормальная \(\Pi_1\)}
+\((\overline{\boldsymbol{\nu}},\overline{\boldsymbol{\beta}})\),
+\textcolor{cyan!70!black}{спрямляющая \(\Pi_2\)}
+\((\overline{\boldsymbol{\tau}},\overline{\boldsymbol{\beta}})\),
+\textcolor{orange!70!black}{соприкасающаяся \(\Pi_3\)}
+\((\overline{\boldsymbol{\tau}},\overline{\boldsymbol{\nu}})\).}
+\end{center}
+
+Найдем уравнения трех плоскостей.
+\begin{enumerate}
+    \item Пусть \(M\) --- произвольная точка нормальной плоскости \(\Pi_1\),
+    \(\overrightarrow{\boldsymbol{OM}}=\overline{\boldsymbol{r}}\).
+    Вектор \(\overrightarrow{\boldsymbol{M_0M}}=\overline{\boldsymbol{r}}
+    -\overline{\boldsymbol{r}}(t_0)\)
+    ортогонален \(\overline{\boldsymbol{r}}'(t_0)\).
+    Условие ортогональности можно записать как равенство нулю
+    скалярного произведения векторов~--- следовательно, отсюда уравнение \(\Pi_1\):
+    \[
+    (\overline{\boldsymbol{r}}-\overline{\boldsymbol{r}}(t_0),\,\overline{\boldsymbol{r}}'(t_0))=0.
+    \]
+
+    \item Из полученных выше равенств выразим первую и вторую производные вектор-функции:
+    \[
+    \begin{gathered}
+    \overline{\boldsymbol{r}}'(t_0) = |\overline{\boldsymbol{r}}'(t_{0})|
+    \,\overline{\boldsymbol{\tau}} = s'(t_0)\,\overline{\boldsymbol{\tau}}, \\[3pt]
+    \overline{\boldsymbol{r}}''(t_0) = s''(t_{0})
+    \, \frac{\overline{\boldsymbol{r}}'(t_{0})}{s'(t_{0})} + k(t_{0}) \overline{\boldsymbol{\nu}}
+    \cdot (s'(t_{0}))^2
+    = s''(t_0)\,\overline{\boldsymbol{\tau}}+[s'(t_0)]^2 k(t_0)\,\overline{\boldsymbol{\nu}}.
+    \end{gathered}
+    \]
+    При \(k(t_0)\ne0\) векторы \(\overline{\boldsymbol{r}}'(t_0)\) и
+    \(\overline{\boldsymbol{r}}''(t_0)\) неколлинеарны и параллельны соприкасающейся плоскости.
+    Вектор \(\overline{\boldsymbol{r}}-\overline{\boldsymbol{r}}(t_0)\) параллелен этой плоскости
+    тогда и только тогда, когда он компланарен с векторами производных. Отсюда уравнение \(\Pi_3\):
+    \[
+    (\overline{\boldsymbol{r}}-\overline{\boldsymbol{r}}(t_0),
+    \,\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0))=0.
+    \]
+
+    \begin{note}
+    Здесь мы, на самом деле, промежуточно доказали еще две вещи:
+    \begin{enumerate}
+        \item Вектор \(\overline{\boldsymbol{r}}''(t_{0})\) параллелен соприкасающейся плоскости,
+        то есть не имеет проекции на бинормаль.
+        \item Если провести физическую аналогию и вспомнить, что кривизна и радиус кривизны~---
+        обратные величины, то равенства сверху предстают в более знакомой форме:
+        \[
+        \begin{gathered}
+        \overline{\boldsymbol{V}} = V \overline{\boldsymbol{\tau}}, \\[3pt]
+        \overline{\boldsymbol{a}} = a_{\tau} \overline{\boldsymbol{\tau}}
+        + a_{\nu} \overline{\boldsymbol{\nu}},
+        \end{gathered}
+        \]
+        то есть мы буквально разложили векторы скорости и ускорения на составляющие.
+    \end{enumerate}
+    \end{note}
+
+    \item Из прошлого пункта мы уже знаем, что векторы \(\overline{\boldsymbol{r}}'(t_{0})\) и
+    \(\overline{\boldsymbol{r}}''(t_{0})\) параллельны соприкасающейся плоскости, поэтому вектор
+    \([\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)]\) коллинеарен бинормали.
+    Следовательно, вектор
+    \[
+    [[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)],
+    \,\overline{\boldsymbol{r}}'(t_0)]
+    \]
+    коллинеарен главной нормали, то есть перпендикулярен плоскости \(\Pi_2\).
+    Тогда уравнение \(\Pi_{2}\) принимает вид:
+    \[
+    (\overline{\boldsymbol{r}}-\overline{\boldsymbol{r}}(t_0),
+    \,[[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)],\,
+    \overline{\boldsymbol{r}}'(t_0)])=0.
+    \]
+\end{enumerate}
+
+\begin{note}
+Векторы \(\overline{\boldsymbol{\tau}},\,\overline{\boldsymbol{\nu}},
+\,\overline{\boldsymbol{\beta}}\) образуют правую тройку:
+\[
+\overline{\boldsymbol{\beta}}=[\overline{\boldsymbol{\tau}},\,\overline{\boldsymbol{\nu}}],\qquad
+\overline{\boldsymbol{\tau}}=[\overline{\boldsymbol{\nu}},\,\overline{\boldsymbol{\beta}}],\qquad
+\overline{\boldsymbol{\nu}}=[\overline{\boldsymbol{\beta}},\,\overline{\boldsymbol{\tau}}].
+\]
+Через производные вектор-функции \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\)
+эти векторы выражаются так:
+\[
+\overline{\boldsymbol{\tau}}
+=\frac{\overline{\boldsymbol{r}}'(t_0)}{|\overline{\boldsymbol{r}}'(t_0)|},\qquad
+\overline{\boldsymbol{\beta}}
+=\frac{[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)]}
+{|[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)]|}, \qquad
+\overline{\boldsymbol{\nu}}
+=\frac{[[\overline{\boldsymbol{r}}'(t_0),
+\,\overline{\boldsymbol{r}}''(t_0)],\,\overline{\boldsymbol{r}}'(t_0)]}
+{|[[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)],
+\,\overline{\boldsymbol{r}}'(t_0)]|}.
+\]
+\end{note}
+
+\begin{center}
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>=stealth]
+    \path[use as bounding box] (-1.98,-1.39) rectangle (1.77,1.50);
+    \filldraw[fill=yellow!75!orange,fill opacity=.075,draw=yellow!75!orange,draw opacity=.22]
+        (0.2747,-0.5617) -- (0.9532,0.4777) --
+        (-0.3606,0.7372) -- (-1.0390,-0.3022) -- cycle;
+    \filldraw[fill=violet,fill opacity=.075,draw=violet,draw opacity=.22]
+        (0.7148,-0.5766) -- (-0.5990,-0.3172) --
+        (-0.9382,0.7568) -- (0.3756,0.4974) -- cycle;
+    \filldraw[fill=cyan!70!black,fill opacity=.075,draw=cyan!70!black,draw opacity=.22]
+        (-0.1467,-0.9139) -- (0.5317,0.1255) --
+        (0.1925,1.1995) -- (-0.4859,0.1601) -- cycle;
+    \draw[black!75,thick,domain=-2.5:2.4,samples=100]
+        plot ({.86603*cos(deg(\x))+.5*sin(deg(\x))+(-0.86603)},
+              {-.17101*cos(deg(\x))+.29620*sin(deg(\x))+.46985*\x+(0.17101)});
+    \draw[->,gray,thick] (0,0) -- (0.625,0.95756)
+        node[above right] {\(\overline{\boldsymbol{r}}'(t_0)\)};
+    \draw[->,blue!75!black,thick] (0,0) -- (0.39802,0.6098)
+        node[right] {\(\overline{\boldsymbol{\tau}}\)};
+    \fill (0,0) circle (1.3pt) node[below right] {\(M_0\)};
+\end{tikzpicture}}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>=stealth]
+    \path[use as bounding box] (-1.98,-1.39) rectangle (1.77,1.50);
+    \filldraw[fill=yellow!75!orange,fill opacity=.075,draw=yellow!75!orange,draw opacity=.22]
+        (0.2747,-0.5617) -- (0.9532,0.4777) --
+        (-0.3606,0.7372) -- (-1.0390,-0.3022) -- cycle;
+    \filldraw[fill=violet,fill opacity=.075,draw=violet,draw opacity=.22]
+        (0.7148,-0.5766) -- (-0.5990,-0.3172) --
+        (-0.9382,0.7568) -- (0.3756,0.4974) -- cycle;
+    \filldraw[fill=cyan!70!black,fill opacity=.075,draw=cyan!70!black,draw opacity=.22]
+        (-0.1467,-0.9139) -- (0.5317,0.1255) --
+        (0.1925,1.1995) -- (-0.4859,0.1601) -- cycle;
+    \draw[black!75,thick,domain=-2.5:2.4,samples=100]
+        plot ({.86603*cos(deg(\x))+.5*sin(deg(\x))+(-0.86603)},
+              {-.17101*cos(deg(\x))+.29620*sin(deg(\x))+.46985*\x+(0.17101)});
+    \draw[->,gray,thick] (0,0) -- (0.625,0.95756)
+        node[above right] {\(\overline{\boldsymbol{r}}'(t_0)\)};
+    \draw[->,orange!80!black,thick] (0,0) -- (-0.42691,0.35376)
+        node[left] {\(\overline{\boldsymbol{r}}''(t_0)\)};
+    \draw[->,green!45!black,thick] (0,0) -- (-0.26833,0.84963)
+        node[left,xshift=-3pt,yshift=-2pt] {\(\overline{\boldsymbol{\beta}}\)};
+    \fill (0,0) circle (1.3pt) node[below right] {\(M_0\)};
+\end{tikzpicture}}
+\end{minipage}\hfill%
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[>=stealth]
+    \path[use as bounding box] (-1.98,-1.39) rectangle (1.77,1.50);
+    \filldraw[fill=yellow!75!orange,fill opacity=.075,draw=yellow!75!orange,draw opacity=.22]
+        (0.2747,-0.5617) -- (0.9532,0.4777) --
+        (-0.3606,0.7372) -- (-1.0390,-0.3022) -- cycle;
+    \filldraw[fill=violet,fill opacity=.075,draw=violet,draw opacity=.22]
+        (0.7148,-0.5766) -- (-0.5990,-0.3172) --
+        (-0.9382,0.7568) -- (0.3756,0.4974) -- cycle;
+    \filldraw[fill=cyan!70!black,fill opacity=.075,draw=cyan!70!black,draw opacity=.22]
+        (-0.1467,-0.9139) -- (0.5317,0.1255) --
+        (0.1925,1.1995) -- (-0.4859,0.1601) -- cycle;
+    \draw[black!75,thick,domain=-2.5:2.4,samples=100]
+        plot ({.86603*cos(deg(\x))+.5*sin(deg(\x))+(-0.86603)},
+              {-.17101*cos(deg(\x))+.29620*sin(deg(\x))+.46985*\x+(0.17101)});
+    \draw[->,gray,thick] (0,0) -- (0.625,0.95756)
+        node[above right] {\(\overline{\boldsymbol{r}}'(t_0)\)};
+    \draw[->,orange!80!black,thick] (0,0) -- (-0.42691,0.35376)
+        node[above left] {\(\overline{\boldsymbol{r}}''(t_0)\)};
+    \draw[->,red!70!black,thick] (0,0) -- (-0.96995,0.19153)
+        node[left] {\(\overline{\boldsymbol{\nu}}\)};
+    \fill (0,0) circle (1.3pt) node[below right] {\(M_0\)};
+\end{tikzpicture}}
+\end{minipage}%
+
+Длины стрелок условны.
+\end{center}
+
+Эти формулы выводятся следующим образом: в процессе нахождения уравнений плоскостей мы между
+делом доказали, что \(\overline{\boldsymbol{\tau}}\) сонаправлен с
+\(\overline{\boldsymbol{r}}'(t_{0})\), а \(\overline{\boldsymbol{\beta}}\) коллинеарен с
+\([\overline{\boldsymbol{r}}'(t_{0}), \, \overline{\boldsymbol{r}}''(t_{0})]\).
+Чтобы показать, что последняя пара векторов не просто коллинеарна, а сонаправлена, надо расписать
+\(\overline{\boldsymbol{r}}'(t_{0})\) и \(\overline{\boldsymbol{r}}''(t_{0})\) по формулам выше:
+\[
+\begin{aligned}
+[\overline{\boldsymbol{r}}'(t_{0}), \, \overline{\boldsymbol{r}}''(t_{0})] =
+[s'(t_{0}) \overline{\boldsymbol{\tau}}, \, s''(t_{0})
+\, \overline{\boldsymbol{\tau}} + (s'(t_{0}))^2 k(t_{0}) \overline{\boldsymbol{\nu}}]
+&= \qquad \\[3pt]
+\qquad = & [s'(t_{0})]^3 k(t_{0}) [\overline{\boldsymbol{\tau}}, \, \overline{\boldsymbol{\nu}}] =
+[s'(t_{0})]^3 k(t_{0}) \overline{\boldsymbol{\beta}}.
+\end{aligned}
+\]
+Здесь воспользовались свойством правой тройки. По определению и потому, что мы выше договорились
+считать кривую без особых точек, получаем, что \(s'(t_{0}) > 0\) и \(k(t_{0}) > 0\),
+и поэтому действительно
+\([\overline{\boldsymbol{r}}'(t_{0}), \, \overline{\boldsymbol{r}}''(t_{0})]\)
+сонаправлен с \(\overline{\boldsymbol{\beta}}\).
+Направление мы нашли, а чтобы получить единичную длину, достаточно поделить
+сонаправленные векторы на их же длину. Равенство для \(\overline{\boldsymbol{\nu}}\)
+следует из того, что наши векторы образуют правую тройку (конкретней~---
+\(\overline{\boldsymbol{\nu}} = [\overline{\boldsymbol{\beta}}, \,\overline{\boldsymbol{\tau}}]\)).
+
+\begin{definition}
+Тетраэдр с вершиной в точке \(M_0\) кривой \(\Gamma\) и тремя выходящими из нее
+единичными ребрами, сонаправленными с \(\overline{\boldsymbol{\tau}},
+\,\overline{\boldsymbol{\nu}},\,\overline{\boldsymbol{\beta}}\),
+называется \textit{сопровождающим трехгранником Френе}.
+Нормальная, спрямляющая и соприкасающаяся плоскости содержат его грани,
+прилегающие к \(M_0\).
+\end{definition}
+
+\Subsection{Формулы Френе}
+
+\begin{theorem}[Формулы Френе] \label{13:theorem_Frenet}
+Если для трижды дифференцируемой кривой точка \(M_0\) не является особой
+и ее кривизна в этой точке не равна нулю, то справедливы равенства
+\[
+\frac{d\overline{\boldsymbol{\tau}}}{ds}=k\,\overline{\boldsymbol{\nu}},\qquad
+\frac{d\overline{\boldsymbol{\nu}}}{ds}=-k\,\overline{\boldsymbol{\tau}}
++\kappa\,\overline{\boldsymbol{\beta}},\qquad
+\frac{d\overline{\boldsymbol{\beta}}}{ds}=-\kappa\,\overline{\boldsymbol{\nu}}.
+\]
+
+\begin{proof}
+Первое равенство было получено при определении главной нормали.
+Докажем третье. Дифференцируя \(\overline{\boldsymbol{\beta}}
+=[\overline{\boldsymbol{\tau}},\,\overline{\boldsymbol{\nu}}]\),
+по пункту 4 леммы \ref{13:lemma_diff_operations} получаем
+\[
+\frac{d\overline{\boldsymbol{\beta}}}{ds}
+=\left[\frac{d\overline{\boldsymbol{\tau}}}{ds},\,\overline{\boldsymbol{\nu}}\right]
++\left[\overline{\boldsymbol{\tau}},\,\frac{d\overline{\boldsymbol{\nu}}}{ds}\right]
+=\left[k\overline{\boldsymbol{\nu}},\,\overline{\boldsymbol{\nu}}\right]
++\left[\overline{\boldsymbol{\tau}},\,\frac{d\overline{\boldsymbol{\nu}}}{ds}\right]
+=\left[\overline{\boldsymbol{\tau}},\,\frac{d\overline{\boldsymbol{\nu}}}{ds}\right].
+\]
+Так как \(d\overline{\boldsymbol{\nu}}/ds\) ортогонален \(\overline{\boldsymbol{\nu}}\)
+(лемма \ref{13:lemma_constant_norm}), то \(\overline{\boldsymbol{\tau}}\)
+и \(d\overline{\boldsymbol{\nu}}/ds\)
+лежат в спрямляющей плоскости, перпендикулярной \(\overline{\boldsymbol{\nu}}\)
+(если непонятно~--- лучше обратитесь к картинкам выше и представьте это все визуально).
+Значит, их векторное произведение коллинеарно \(\overline{\boldsymbol{\nu}}\), и
+\(d\overline{\boldsymbol{\beta}}/ds=-\kappa\,\overline{\boldsymbol{\nu}}\)
+для некоторого числа \(\kappa\) (<<каппа>>).
+
+Наконец, пользуясь равенством \(\overline{\boldsymbol{\nu}}
+=[\overline{\boldsymbol{\beta}},\,\overline{\boldsymbol{\tau}}]\),
+получим вторую формулу:
+\[
+\frac{d\overline{\boldsymbol{\nu}}}{ds}
+=\left[\frac{d\overline{\boldsymbol{\beta}}}{ds},\,\overline{\boldsymbol{\tau}}\right]
++\left[\overline{\boldsymbol{\beta}},\,\frac{d\overline{\boldsymbol{\tau}}}{ds}\right]
+=-\kappa\,[\overline{\boldsymbol{\nu}},\,\overline{\boldsymbol{\tau}}]
++k\,[\overline{\boldsymbol{\beta}},\,\overline{\boldsymbol{\nu}}]
+=-k\,\overline{\boldsymbol{\tau}}+\kappa\,\overline{\boldsymbol{\beta}}.
+\]
+Здесь также воспользовались равенствами правой тройки.
+\end{proof}
+\end{theorem}
+
+\begin{definition}
+Число \(\kappa\) во второй и третьей формулах Френе называется \textit{кручением}
+кривой в точке \(M_0\). Из третьей формулы следует
+\(\displaystyle|\kappa|=\left|\frac{d\overline{\boldsymbol{\beta}}}{ds}\right|\).
+\end{definition}
+
+\Subsection{Кривизна кривой, формулы для ее вычисления}
+
+В точках \(M_0=M(s_0)\) и \(M=M(s_0+\Delta s)\), \(\Delta s>0\), рассмотрим
+единичные касательные векторы \(\overline{\boldsymbol{\tau}}_0\)
+и \(\overline{\boldsymbol{\tau}}\).
+Пусть \(\Delta\phi\) --- угол между этими векторами.
+Назовем угол \(\Delta\phi\) \textit{полной кривизной} дуги \(M_0M\),
+отношение \(\Delta\phi/\Delta s\) --- \textit{средней кривизной} этой дуги,
+а предел этого отношения при \(\Delta s\to +0\) --- \textit{кривизной}
+кривой в точке \(M_0\).
+
+Убедимся, что это определение соответствует тому, как мы определили кривизну ранее. Обозначим
+\(\Delta\overline{\boldsymbol{\tau}}=\Delta\overline{\boldsymbol{\tau}}(s_0,\,\Delta s)
+=\overline{\boldsymbol{\tau}}-\overline{\boldsymbol{\tau}}_0\).
+Так как касательные векторы единичны,
+\[
+|\Delta\overline{\boldsymbol{\tau}}|=2\sin\frac{\Delta\phi}{2},
+\qquad
+\lim_{\Delta\phi\to0}\frac{\Delta\phi}{2\sin(\Delta\phi/2)}=1.
+\]
+(Геометрия, первый замечательный предел.) Следовательно,
+\[
+k(s_0)=\lim_{\Delta s\to +0}\frac{\Delta\phi}{\Delta s}
+=\lim_{\Delta s\to +0}\frac{\Delta\phi}{|\Delta\overline{\boldsymbol{\tau}}|}
+\cdot\lim_{\Delta s\to +0}\frac{|\Delta\overline{\boldsymbol{\tau}}|}{\Delta s}
+=\left|\frac{d\overline{\boldsymbol{\tau}}}{ds}\right|.
+\]
+Если вдруг \(\Delta\phi=0\) (вектор \(\overline{\boldsymbol{\tau}}\) не повернулся вообще),
+то первый множитель полагаем равным \(1\) по непрерывности.
+Таким образом, кривизна всегда неотрицательна.
+
+\begin{theorem} \label{13:theorem_curvature}
+Кривизна гладкой трижды дифференцируемой кривой в точке \(M_0=M(t_0)\) равна
+\[
+k(t_0)=\frac{|[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)]|}
+{|\overline{\boldsymbol{r}}'(t_0)|^3}.
+\]
+
+\begin{proof}
+Так как \(d\overline{\boldsymbol{\tau}}/ds\) ортогонален \(\overline{\boldsymbol{\tau}}\) и
+\(|\overline{\boldsymbol{\tau}}|=1\), то
+\[
+k(t_0)=\left|\frac{d\overline{\boldsymbol{\tau}}}{ds}\right|
+=\left|\left[\frac{d\overline{\boldsymbol{\tau}}}{ds},\,\overline{\boldsymbol{\tau}}\right]\right|.
+\]
+Подставим выражения для \(\overline{\boldsymbol{\tau}}\) и \(d\overline{\boldsymbol{\tau}}/ds\)
+через производные \(\overline{\boldsymbol{r}}=\overline{\boldsymbol{r}}(t)\):
+\[
+\begin{aligned}
+k(t_0)&=\left|\left[
+\frac{s'(t_0)\cdot\overline{\boldsymbol{r}}''(t_0)-s''(t_0)\cdot\overline{\boldsymbol{r}}'(t_0)}
+{[s'(t_0)]^3},\,\frac{\overline{\boldsymbol{r}}'(t_0)}{s'(t_0)}
+\right]\right| = \\
+&= \left| \frac{[\overline{\boldsymbol{r}}''(t_{0}),
+\, \overline{\boldsymbol{r}}'(t_{0})]}{[s'(t_{0})]^3}
+- \frac{s''(t_{0})}{[s'(t_{0})]^4} [\overline{\boldsymbol{r}}'(t_{0}),
+\, \overline{\boldsymbol{r}}'(t_{0})] \right| =
+\frac{|[\overline{\boldsymbol{r}}''(t_0),\,\overline{\boldsymbol{r}}'(t_0)]|}{[s'(t_0)]^3}
+=\frac{|[\overline{\boldsymbol{r}}'(t_0),\,\overline{\boldsymbol{r}}''(t_0)]|}
+{|\overline{\boldsymbol{r}}'(t_0)|^3}.
+\end{aligned}
+\]
+Здесь использовали равенство \(s'(t_{0}) = |\overline{\boldsymbol{r}}'(t_{0})|\).
+\end{proof}
+\end{theorem}
+
+В частности, для плоской кривой \(x=u(t),\,y=v(t)\) и для графика функции \(y=f(x)\)
+соответственно получаем
+\[
+k(t_0)=\frac{|u'(t_0)v''(t_0)-u''(t_0)v'(t_0)|}
+{[(u'(t_0))^2+(v'(t_0))^2 \,]^{3/2}},\qquad
+k(x_0)=\frac{|f''(x_0)|}{[1+(f'(x_0))^2 \,]^{3/2}}.
+\]
