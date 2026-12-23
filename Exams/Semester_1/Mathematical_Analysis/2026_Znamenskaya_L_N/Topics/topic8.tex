@@ -7,7 +7,7 @@
 Функции, заданные параметрически, их дифференцирование}
 
 \Subsection{Производная функции одного переменного. Односторонние производные.
-Непрерывность функции, имеющей производную. Дифференцируемость функции в точке, дифференциал.}
+Непрерывность функции, имеющей производную. Дифференцируемость функции в точке, дифференциал}
 
 \begin{definition}
 Если для функции \(f(x)\), определенной в некоторой окрестности точки \(x_{0}\),
@@ -42,14 +42,14 @@ f'(x_{0}) = \lim_{ \Delta x \to 0 } \frac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta
 \]
 \end{note}
 
-\begin{statement}
+\begin{statement} \label{8:statement_side_derivatives}
 Если существуют и равны односторонние производные функции \(f(x)\) в точке \(x_{0}\),
 то существует также и производная \(f(x)\) в точке \(x_{0}\), равная односторонним производным.
 
 \begin{proof}
 По определению существуют левый и правый предел выражения
 \(\dfrac{f(x_{0} + \Delta x) - f(x_{0})}{\Delta x}\).
-Тогда по Предложению \ref{statement_side_lims} существует также предел,
+Тогда по Утверждению \ref{statement_side_lims} существует также предел,
 равный односторонним пределам. Тогда по определению производная существует
 и равна односторонним производным.
 \end{proof}
@@ -155,7 +155,7 @@ df(x_{0}) = f'(x_{0}) \Delta x
 f'(x_{0}) = \frac{df(x_{0})}{dx}.
 \]
 
-\Subsection{Геометрический смысл производной и дифференциала.}
+\Subsection{Геометрический смысл производной и дифференциала}
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1, >=stealth]
@@ -218,7 +218,7 @@ f'(x_{0}) = \frac{df(x_{0})}{dx}.
 приращение функции касательной в этой точке.
 \end{enumerate}
 
-\Subsection{Производная суммы, произведения и частного двух функций.}
+\Subsection{Производная суммы, произведения и частного двух функций}
 \begin{theorem}
 Если функции \(f(x)\) и \(g(x)\) имеют производные в точке \(x_{0}\), то функции
 \(f(x) \pm g(x), f(x) \cdot g(x), \dfrac{f(x)}{g(x)}\) также имеют производные в точке \(x_{0}\),
@@ -289,8 +289,8 @@ f'(x_{0}) \cdot g(x_{0}) + f(x_{0}) \cdot g'(x_{0})
 \end{proof}
 \end{theorem}
 
-\Subsection{Производная сложной функции. Производная обратной функции.}
-\begin{theorem}[Теорема о производной сложной функции.] \label{8:theorem_complex_function}
+\Subsection{Производная сложной функции. Производная обратной функции}
+\begin{theorem}[Теорема о производной сложной функции] \label{8:theorem_complex_function}
 Если функция \(y = f(x)\) дифференцируема в точке \(x_{0}\), а функция \(z = g(y)\)
 дифференцируема в точке \(y_{0} = f(x_{0})\), то суперпозиция функций \(h = g \circ f\)
 дифференцируема в точке \(x_{0}\), причем справедлива следующая формула:
@@ -319,7 +319,7 @@ h'(x_{0}) = \lim_{\Delta x \to 0} \frac{\Delta z}{\Delta x} = (g'(y_{0}) + 0) \c
 \end{proof}
 \end{theorem}
 
-\begin{theorem}[Теорема о производной обратной функции.] \label{8:theorem_inverse_derivative}
+\begin{theorem}[Теорема о производной обратной функции] \label{8:theorem_inverse_derivative}
 Пусть функция \(y = f(x)\) непрерывна и строго монотонна в некоторой \(\delta\)-окрестности
 точки \(x_{0}\), а также имеет в этой точке ненулевую производную.
 Тогда обратная функция \(x = f^{-1}(y)\) имеет производную в точке \(y_{0} = f(x_{0})\),
@@ -348,36 +348,22 @@ h'(x_{0}) = \lim_{\Delta x \to 0} \frac{\Delta z}{\Delta x} = (g'(y_{0}) + 0) \c
 \end{proof}
 \end{theorem}
 
-\Subsection{Производные элементарных функций.}
+\Subsection{Производные элементарных функций}
 \begin{enumerate}
 \item \textit{Константа.}
 \[
 (C)' = \lim_{\Delta x \to 0} \frac{C - C}{\Delta x} = 0.
 \]
 
-Для нахождения следующих трех производных нам поможет несколько модификаций второго замечательного
-предела, которые мы представим в виде цепочки пределов, в которой каждый предел следует из предыдущего:
+Для доказательства следующих трех производных напомним
+некоторые модификации второго замечательного предела:
 \[
-\begin {gathered}
-\lim_{x \to \infty} \left( 1 + \frac{1}{x} \right)^{x} =
-\lim_{t \to 0} (1 + t)^{\frac{1}{t}} = e \, \Rightarrow \,
-\lim_{t \to 0} \frac{\ln(1 + t)}{t} = 1\, \Rightarrow \,
-\lim_{y \to 1} \frac{y - 1}{\ln y} = 1 \, \Rightarrow \\[4pt]
-\Rightarrow \lim_{x \to 0} \frac{a^x - 1}{x} =
-\lim_{y \to 1} \frac{y - 1}{\ln y / \ln a} =
-\ln a \cdot \lim_{y \to 1} \frac{y - 1}{\ln y} = \ln a \, \Rightarrow \\[4pt]
-\lim_{x \to 0} \frac{(1 + x)^{\beta} - 1}{x} =
-\lim_{x \to 0} \frac{e^{\beta \ln(1 + x)} - 1}{x} =
-\lim_{x \to 0} \frac{e^{\beta \ln(1 + x)} - 1}{\beta \ln(1 + x)} \cdot
-\beta \frac{\ln(1 + x)}{x} = 1 \cdot \beta \cdot 1 = \beta.
-\end{gathered}
+\begin{aligned}
+&\lim_{x \to 0} \frac{\ln(1 + t)}{t} = 1, \\[3pt]
+&\lim_{x \to 0} \frac{a^x - 1}{x} = \ln a, \\[3pt]
+&\lim_{x \to 0} \frac{(1 + x)^{\beta} - 1}{x} = \beta.
+\end{aligned}
 \]
-Здесь мы последовательно сделали замену \(t = \dfrac{1}{x}\) (1), затем, пользуясь непрерывностью
-функции \(\ln x\), прологарифмировали обе части равенства (2). Затем мы сделали замену
-\(y = 1 + t\) и перевернули дроби в обеих частях равенства (3). На средней строчке
-мы сделали замену \(y = a^x \, (a \neq 1)\), что равносильно \(x = \dfrac{\ln y}{\ln a}\) (4). Наконец,
-на последней строчке мы перешли от числа к экспоненте (5), а затем разделили и умножили
-выражение на одно и то же число, получив прежде найденные пределы (6).
 
 \item \textit{Степенная функция.} \(x > 0, \, \beta \neq 0\)
 \[
@@ -458,9 +444,9 @@ a^x \cdot \lim_{\Delta x \to 0} \frac{a^{\Delta x} - 1}{\Delta x} = a^x \ln a.
 \begingroup
 \setlength{\tabcolsep}{0pt}
 \newcommand{\derivativecell}[1]{%
-    \parbox[c][1.1cm][c]{3cm}{\centering $\displaystyle #1$}%
+    \parbox[c][1.1cm][c]{0.15\linewidth}{\centering $\displaystyle #1$}%
 }
-\begin{tabular}{|c|c|}
+\begin{tabular}[t]{|c|c|}
     \hline
     \derivativecell{f(x)} & \derivativecell{f'(x)} \\ \hline
     \derivativecell{C} & \derivativecell{0} \\ \hline
@@ -469,12 +455,22 @@ a^x \cdot \lim_{\Delta x \to 0} \frac{a^{\Delta x} - 1}{\Delta x} = a^x \ln a.
     \derivativecell{\log_a x} & \derivativecell{\frac{1}{x \ln a}} \\ \hline
     \derivativecell{\sin x} & \derivativecell{\cos x} \\ \hline
     \derivativecell{\cos x} & \derivativecell{-\sin x} \\ \hline
+\end{tabular}%
+\hfill
+\begin{tabular}[t]{|c|c|}
+    \hline
+    \derivativecell{f(x)} & \derivativecell{f'(x)} \\ \hline
     \derivativecell{\tg x} & \derivativecell{\frac{1}{\cos^2 x}} \\ \hline
     \derivativecell{\ctg x} & \derivativecell{-\frac{1}{\sin^2 x}} \\ \hline
     \derivativecell{\arcsin x} & \derivativecell{\frac{1}{\sqrt{1-x^2}}} \\ \hline
     \derivativecell{\arccos x} & \derivativecell{-\frac{1}{\sqrt{1-x^2}}} \\ \hline
     \derivativecell{\arctg x} & \derivativecell{\frac{1}{1+x^2}} \\ \hline
     \derivativecell{\arcctg x} & \derivativecell{-\frac{1}{1+x^2}} \\ \hline
+\end{tabular}%
+\hfill
+\begin{tabular}[t]{|c|c|}
+    \hline
+    \derivativecell{f(x)} & \derivativecell{f'(x)} \\ \hline
     \derivativecell{\sh x} & \derivativecell{\ch x} \\ \hline
     \derivativecell{\ch x} & \derivativecell{\sh x} \\ \hline
     \derivativecell{\th x} & \derivativecell{\frac{1}{\ch^2 x}} \\ \hline
@@ -486,9 +482,9 @@ a^x \cdot \lim_{\Delta x \to 0} \frac{a^{\Delta x} - 1}{\Delta x} = a^x \ln a.
 \end{enumerate}
 
 \Subsection{Инвариантность формы первого дифференциала относительно замены переменного.
-Функции, заданные параметрически, их дифференцирование.}
+Функции, заданные параметрически, их дифференцирование}
 
-\begin{theorem}[Теорема об инвариантности формы первого дифференциала.]
+\begin{theorem}[Теорема об инвариантности формы первого дифференциала]
 Независимо от того, является ли \(y\) независимой переменной или функцией другой переменной,
 дифференциал \(dz\) функции \(z = g(y)\), дифференцируемой в точке \(y_{0}\),
 в этой точке определяется как \(dz = g'(y_{0})dy\).
@@ -496,7 +492,7 @@ a^x \cdot \lim_{\Delta x \to 0} \frac{a^{\Delta x} - 1}{\Delta x} = a^x \ln a.
 \begin{proof}
 Если \(y\)~--- независимая переменная, то из равенства \(g'(y_{0}) = \dfrac{dz}{dy}\) сразу следует
 доказываемое равенство. \\
-Теперь пусть \(y = f(x)\), \(y_{0} = f(x_{0})\) и \(f(x)\) дифференцируема в\(x_{0}\)
+Теперь пусть \(y = f(x)\), \(y_{0} = f(x_{0})\) и \(f(x)\) дифференцируема в \(x_{0}\)
 (то есть \(y\) является функцией другой независимой переменной).
 Тогда функция \(z = g(y) = g(f(x))\) является суперпозицией функций \(f\) и \(g\),
 а отсюда по Теореме о производной сложной функции (\ref{8:theorem_complex_function}) получаем:
