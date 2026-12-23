@@ -1,6 +1,7 @@
 \documentclass[a4paper,12pt]{article}
 \usepackage[T2A]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[normalem]{ulem}
 
 \usepackage[russian]{babel}
 
@@ -53,6 +54,9 @@
 \newcommand{\Boxedrightarrow}{\raisebox{0.3ex}{\(\boxed{\Rightarrow}\)}\;}
 \newcommand{\Boxedleftarrow}{\raisebox{0.3ex}{\(\boxed{\Leftarrow}\)}\;}
 
+% micro topic
+\newenvironment{mtopic}[1]{\textbf{#1}\par\vspace{4pt}}{\par\vspace{4pt}}
+
 \newtheoremstyle{main}
     {4pt}                                        % расстояние до
     {4pt}                                        % расстояние после
@@ -66,6 +70,8 @@
 
 \newtheorem{definition}{Определение}[section]
 
+\newtheorem{statement}{Утверждение}[section]
+
 \newtheorem{lemma}{Лемма}[section]
 
 \newtheorem{theorem}{Теорема}[section]
@@ -75,7 +81,6 @@
 \renewcommand{\qedsymbol}{\(\blacksquare\)}
 
 \newtheorem*{corollary}{Следствие}
-\newtheorem*{statement}{Утверждение}
 \newtheorem*{addition}{Дополнение}
 \newtheorem*{note}{Замечание}
 \newtheorem*{anote}{Замечание автора}
