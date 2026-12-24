@@ -45,9 +45,9 @@
 
     Обозначим полюса \(f\) как \(b_1, \dots, b_s\) и их порядки как \(p_1, \dots, p_s\), тогда
     \(\sum\limits_{l = 1}^s p_l = P\). В проколотой окрестности \(\mathring{B}(b_l)\) имеем
-    \(f(z) = (z - b_l)^{-p_l} h(z)\), где \(h(z)\) регулярна в \(B(b_l)\) и \(h(b_l) \ne 0\), а
-    значит, \(F(z) = \dfrac{-p_l}{z - b_l} + \dfrac{h'(z)}{h(z)}\). Тогда \(\res\limits_{z = b_l}
-    F(z) = -p_l\).
+    \(f(z) = (z - b_l)^{-p_l} h_l(z)\), где \(h_l(z)\) регулярна в \(B(b_l)\) и \(h_l(b_l) \ne 0\),
+    а значит, \(F(z) = \dfrac{-p_l}{z - b_l} + \dfrac{h_l'(z)}{h_l(z)}\). Тогда
+    \(\res\limits_{z = b_l} F(z) = -p_l\).
 
     По теореме Коши о вычетах (утверждение \ref{24:th_koshi_residue}) \(\int\limits_{\partial G}
     F(z) \, dz = 2 \pi i \sum \res F(z) = 2\pi i (N-P)\), а значит (замечание
