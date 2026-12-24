@@ -1,1 +1,261 @@
 \Section{Функция Жуковского и её свойства: 1) конформность; 2) образы лучей и окружностей}
+
+\begin{definition}\label{36:def_zhukovsky}
+\textit{Функцией Жуковского} называется отображение \(w = f_{\text{Ж}}(z)\), заданное в расширенной
+комплексной плоскости \(\oCo\) формулой:
+\begin{equation}\label{36_eq:zhukovsky}
+    w = f_{\text{Ж}}(z) = \dfrac{1}{2}\left(z + \dfrac{1}{z}\right), \qquad
+    f_{\text{Ж}}(0) = \infty, \quad f_{\text{Ж}}(\infty) = \infty.
+\end{equation}
+\end{definition}
+
+Непосредственной подстановкой проверяется ключевое свойство симметрии функции Жуковского:
+\begin{equation}\label{36_eq:zhukovsky_sym}
+    f_{\text{Ж}}\left(\dfrac{1}{z}\right) \equiv f_{\text{Ж}}(z), \qquad z \in \oCo.
+\end{equation}
+
+\begin{statement}[Условие однолистности функции Жуковского]\label{36:zhukovsky_univalent}
+Функция Жуковского \(f_{\text{Ж}}(z)\) однолистна в области \(D \subset \oCo\) тогда и только тогда,
+когда \(D\) не содержит ни одной пары различных точек \(z_1, z_2 \in D\) таких, что \(z_1 z_2 = 1\)
+(и не содержит одновременно точек \(0\) и \(\infty\)).
+\end{statement}
+
+\begin{proof}
+Для конечных ненулевых точек \(z_1, z_2 \in \Co \setminus \{0\}\) имеем:
+\[
+    f_{\text{Ж}}(z_1) = f_{\text{Ж}}(z_2)
+    \iff z_1 + \dfrac{1}{z_1} = z_2 + \dfrac{1}{z_2}
+    \iff (z_1 - z_2)\left(1 - \dfrac{1}{z_1 z_2}\right) = 0,
+\]
+откуда \(z_1 = z_2\) либо \(z_1 z_2 = 1\). Кроме того, значение \(w = \infty\) принимается функцией
+\eqref{36_eq:zhukovsky} ровно в двух точках \(z = 0\) и \(z = \infty\). Следовательно, две различные
+точки \(z_1, z_2 \in D\) имеют одинаковые образы тогда и только тогда, когда \(z_1 z_2 = 1\) или
+\(\{z_1, z_2\} = \{0, \infty\}\).
+\end{proof}
+
+\begin{statement}[Конформность функции Жуковского]\label{36:zhukovsky_conformal} \leavevmode
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item Функция \(f_{\text{Ж}}(z)\) конформна во всех точках \(\oCo \setminus \{-1, 1\}\) и не
+    конформна в точках \(z = \pm 1\).
+\item Функция \(f_{\text{Ж}}(z)\) конформна в области \(D \subset \oCo\) тогда и только тогда, когда
+    она однолистна в \(D\) (то есть \(D\) не содержит пар различных точек с \(z_1 z_2 = 1\), а также
+    одновременно точек \(0\) и \(\infty\)).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item Проверим условия конформности в точке:
+    \begin{itemize}
+        \item при \(z \in \Co \setminus \{0\}\) функция \(f_{\text{Ж}}(z)\) регулярна и её
+            производная равна
+            \[
+                f_{\text{Ж}}'(z) = \dfrac{1}{2}\left(1 - \dfrac{1}{z^2}\right) =
+                \dfrac{z^2 - 1}{2z^2},
+            \]
+            откуда \(f_{\text{Ж}}'(z) = 0 \iff z = \pm 1\). Значит, \(f_{\text{Ж}}\) конформна во
+            всех \(z \in \Co \setminus \{0, -1, 1\}\) и не конформна в точках \(z = \pm 1\).
+        \item в точке \(z = 0\) главная часть ряда Лорана \(f_{\text{Ж}}(z)\) равна
+            \(\dfrac{1}{2z}\), то есть \(z = 0\)~--- полюс первого порядка, а значит,
+            \(f_{\text{Ж}}\) конформна в \(0\);
+        \item в точке \(z = \infty\) имеем \(f_{\text{Ж}}\left(\dfrac{1}{\zeta}\right) =
+            \dfrac{1}{2}\left(\zeta + \dfrac{1}{\zeta}\right)\), что имеет полюс первого порядка при
+            \(\zeta = 0\) (утверждение \ref{23:ISP_of_1/z}), следовательно, \(z = \infty\)~--- полюс
+            первого порядка и \(f_{\text{Ж}}\) конформна в \(\infty\).
+    \end{itemize}
+\item Если \(f_{\text{Ж}}\) конформна в области \(D\), то она однолистна в \(D\) по определению.
+    Обратно, пусть \(f_{\text{Ж}}\) однолистна в области \(D\). Покажем, что \(\pm 1 \notin D\).
+    Действительно, если бы \(1 \in D\), то в силу открытости \(D\) нашлась бы окрестность
+    \(B_\epsilon(1) \subset D\), которая при достаточно малом \(t > 0\) содержала бы две различные
+    точки \(z_1 = 1 + t\) и \(z_2 = \dfrac{1}{1 + t}\), удовлетворяющие условию \(z_1 z_2 = 1\), что
+    противоречит утверждению \ref{36:zhukovsky_univalent}. Аналогично \(-1 \notin D\) (беря
+    \(z_1 = -(1 + t)\) и \(z_2 = -\dfrac{1}{1 + t}\)). Значит,
+    \(D \subset \oCo \setminus \{-1, 1\}\), откуда \(f_{\text{Ж}}\) конформна в каждой точке \(D\),
+    а с учётом однолистности~--- конформна в области \(D\).
+\end{enumerate}
+\end{proof}
+
+\begin{statement}\label{36:zhukovsky_inv_sym}
+Пусть:
+\begin{enumerate}[wide=20pt, label=\asbuk*., itemsep=0ex]
+\item \(f_{\text{Ж}}(z) = \dfrac{1}{2}\left(z + \dfrac{1}{z}\right)\) конформна в области \(D
+    \subset \oCo\);
+\item отображение \(g(z) = \dfrac{1}{z}\) переводит \(D\) в область \(D_1 = g(D)\).
+\end{enumerate}
+Тогда \(f_{\text{Ж}}(\zeta)\) конформна в области \(D_1\), причём \(f_{\text{Ж}}(D_1) =
+f_{\text{Ж}}(D)\).
+\end{statement}
+
+\begin{proof}
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}
+Отображение \(g(\zeta) = \dfrac{1}{\zeta}\) является дробно-линейным, поэтому конформно в \(\oCo\)
+(утверждение \ref{33:dlo_conf}) и взаимно однозначно отображает \(D_1\) на \(D\) (так как
+\(g^{-1} = g\)). Рассмотрим суперпозицию \(f_{\text{Ж}}(g(\zeta))\) в области \(D_1\): как
+композиция конформных отображений \(g \colon D_1 \to D\) и \(f_{\text{Ж}} \colon D \to
+f_{\text{Ж}}(D)\), она конформна в \(D_1\) (утверждение
+\ref{32:inverse_and_superposition_conformal_map} и замечание к нему). В силу тождества
+\eqref{36_eq:zhukovsky_sym} имеем \(f_{\text{Ж}}(g(\zeta)) \equiv f_{\text{Ж}}(\zeta)\) в \(\oCo\),
+следовательно, \(f_{\text{Ж}}\) конформна в \(D_1\) и \(f_{\text{Ж}}(D_1) = f_{\text{Ж}}(g(D_1)) =
+f_{\text{Ж}}(D)\).
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.36\textwidth}
+    \vspace{-6pt}
+    \centering
+    \begin{tikzpicture}[scale=0.82, >=stealth, thick]
+        % Оси для верхней области D
+        \draw[->] (-1.3, 1.3) -- (2.2, 1.3);
+        \draw[->] (0, 0.5) -- (0, 2.7);
+        \draw[fill=blue!8] plot [smooth cycle, tension=0.7] coordinates {
+            (0.4, 1.7) (1.2, 1.65) (1.5, 2.2) (0.9, 2.55) (0.3, 2.3)
+        };
+        \node at (0.9, 2.1) {\(D\)};
+
+        % Оси для нижней области D_1
+        \draw[->] (-1.3, -1.6) -- (2.2, -1.6);
+        \draw[->] (0, -2.5) -- (0, -0.3);
+        \draw[fill=blue!8] plot [smooth cycle, tension=0.7] coordinates {
+            (0.4, -1.2) (1.1, -1.25) (1.45, -0.75) (0.85, -0.45) (0.25, -0.7)
+        };
+        \node at (0.85, -0.85) {\(D_1\)};
+
+        % Стрелки отображения g = 1/z в обе стороны
+        \draw[->, bend left=32] (1.35, 1.65) to node[right] {\(g = \frac{1}{z}\)} (1.35, -0.65);
+        \draw[->, bend left=32] (0.35, -0.65) to (0.35, 1.65);
+    \end{tikzpicture}
+\end{minipage}
+\end{proof}
+
+Перейдём к исследованию образов окружностей и лучей. Запишем \(z = r e^{i\phi}\) (\(r > 0\)),
+\(w = u + iv\):
+\[
+    w = \dfrac{1}{2}\left(r e^{i\phi} + \dfrac{1}{r} e^{-i\phi}\right) =
+    \dfrac{1}{2}\left(r + \dfrac{1}{r}\right)\cos\phi +
+    i\,\dfrac{1}{2}\left(r - \dfrac{1}{r}\right)\sin\phi,
+\]
+то есть
+\begin{equation}\label{36_eq:zhukovsky_uv}
+    u = \dfrac{1}{2}\left(r + \dfrac{1}{r}\right)\cos\phi, \qquad
+    v = \dfrac{1}{2}\left(r - \dfrac{1}{r}\right)\sin\phi.
+\end{equation}
+
+\begin{statement}[Образы окружностей и лучей]\label{36:zhukovsky_circles_rays} \leavevmode
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item \textbf{Образ окружности \(|z| = r\) (\(r > 0\)):}
+    \begin{itemize}
+        \item при \(r = 1\) единичная окружность \(|z| = 1\) отображается на отрезок \([-1, 1]\)
+            вещественной оси (проходимый дважды: верхняя полуокружность \(0 \le \phi \le \pi\)
+            переходит в \([-1, 1]\) от \(1\) к \(-1\), нижняя \(\pi \le \phi \le 2\pi\)~--- от
+            \(-1\) к \(1\));
+        \item при \(r \ne 1\) окружность \(|z| = r\) отображается на эллипс с полуосями
+            \(a = \dfrac{1}{2}\left(r + \dfrac{1}{r}\right)\),
+            \(b = \dfrac{1}{2}\left|r - \dfrac{1}{r}\right|\) и фокусами в точках \(\pm 1\):
+            \[
+                \dfrac{u^2}{a^2} + \dfrac{v^2}{b^2} = 1.
+            \]
+            При этом окружности \(|z| = r\) и \(|z| = \dfrac{1}{r}\) переходят в один и тот же
+            эллипс (при \(r > 1\) он обходится против часовой стрелки, при \(0 < r < 1\)~--- по
+            часовой стрелке).
+    \end{itemize}
+\item \textbf{Образ луча \(\arg z = \phi_0\) (\(r \in (0, +\infty)\)):}
+    \begin{itemize}
+        \item при \(\phi_0 = 0\)~--- луч \([1, +\infty)\) вещественной оси (проходится дважды); при
+            \(\phi_0 = \pi\)~--- луч \((-\infty, -1]\) (проходится дважды);
+        \item при \(\phi_0 = \pm\dfrac{\pi}{2}\)~--- вся мнимая ось \(u = 0\) (проходится один раз);
+        \item при \(\phi_0 \ne \dfrac{\pi k}{2}\) (\(k \in \Z\))~--- одна ветвь гиперболы с фокусами
+            в точках \(\pm 1\):
+            \[
+                \dfrac{u^2}{\cos^2\phi_0} - \dfrac{v^2}{\sin^2\phi_0} = 1
+            \]
+            (правая ветвь при \(\cos\phi_0 > 0\) и левая при \(\cos\phi_0 < 0\)). Полулуч \(r > 1\)
+            (или \(0 < r < 1\)) отображается на половину этой ветви, лежащую в одном квадранте.
+    \end{itemize}
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Все формулы непосредственно следуют из \eqref{36_eq:zhukovsky_uv}.
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item При \(r = 1\) получаем \(u = \cos\phi \in [-1, 1]\), \(v = 0\). При \(r \ne 1\) имеем
+    \(a = \frac{1}{2}(r + 1/r) > 1\), \(b = \frac{1}{2}|r - 1/r| > 0\), откуда
+    \(\frac{u^2}{a^2} + \frac{v^2}{b^2} = \cos^2\phi + \sin^2\phi = 1\), а фокусное расстояние
+    равно \(c = \sqrt{a^2 - b^2} = \sqrt{\frac{1}{4}(r + 1/r)^2 - \frac{1}{4}(r - 1/r)^2} = 1\).
+    Знак \(v\) при \(\phi \in (0, \pi)\) положителен при \(r > 1\) и отрицателен при \(0 < r < 1\),
+    что задаёт направление обхода.
+\item При \(\phi_0 = 0\) и \(\phi_0 = \pi\) имеем \(v = 0\) и \(|u| = \frac{1}{2}(r + 1/r) \ge 1\).
+    При \(\phi_0 = \pm\frac{\pi}{2}\) получаем \(u = 0\) и \(v = \pm\frac{1}{2}(r - 1/r)\), что
+    монотонно пробегает \(\R\) при \(r \in (0, +\infty)\). При \(\phi_0 \ne \frac{\pi k}{2}\)
+    исключаем \(r\) с помощью тождества \(\frac{1}{4}(r + 1/r)^2 - \frac{1}{4}(r - 1/r)^2 = 1\):
+    \[
+        \dfrac{u^2}{\cos^2\phi_0} - \dfrac{v^2}{\sin^2\phi_0} = 1,
+    \]
+    причём \(c = \sqrt{\cos^2\phi_0 + \sin^2\phi_0} = 1\), а знак \(u\) совпадает со знаком
+    \(\cos\phi_0\).
+\end{enumerate}
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85, >=stealth, thick]
+    % Левая плоскость z
+    \begin{scope}[shift={(0,0)}]
+        \draw[->] (-2.4, 0) -- (2.5, 0) node[right] {\(x\)};
+        \draw[->] (0, -2.4) -- (0, 2.5) node[above] {\(y\)};
+
+        % Единичная окружность и окружность радиуса r > 1
+        \draw[very thick] (0,0) circle (1.0);
+        \draw[blue, dashed] (0,0) circle (1.75);
+
+        % Луч под углом \phi_0
+        \draw[red] (0,0) -- (42:2.35) node[above right] {\(\phi_0\)};
+
+        % Точки -1 и 1
+        \fill (1,0) circle (1.6pt) node[below right] {\(1\)};
+        \fill (-1,0) circle (1.6pt) node[below left] {\(-1\)};
+        \node[blue, above left] at (130:1.75) {\(|z|=r\)};
+    \end{scope}
+
+    % Стрелка отображения
+    \draw[->] (3.1, 0) -- node[above] {\(w = f_{\text{Ж}}(z)\)} (5.3, 0);
+
+    % Правая плоскость w
+    \begin{scope}[shift={(8.6,0)}]
+        \draw[->] (-2.7, 0) -- (2.8, 0) node[right] {\(u\)};
+        \draw[->] (0, -2.2) -- (0, 2.3) node[above] {\(v\)};
+
+        % Отрезок [-1, 1]
+        \draw[very thick] (-1.1, 0) -- (1.1, 0);
+        \fill (1.1,0) circle (1.6pt) node[below right] {\(1\)};
+        \fill (-1.1,0) circle (1.6pt) node[below left] {\(-1\)};
+
+        % Софокусный эллипс с фокусами \pm 1.1
+        \draw[blue, dashed] (0,0) ellipse (2.05 and 1.73);
+
+        % Ветвь софокусной гиперболы (правая ветвь для \phi_0 = 42^\circ)
+        \draw[red, domain=-1.35:1.35, samples=60]
+            plot ({0.82*cosh(\x)}, {0.74*sinh(\x)});
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Приведём перечень основных областей, конформно отображаемых функцией Жуковского (с учётом
+утверждений \ref{36:zhukovsky_conformal}, \ref{36:zhukovsky_inv_sym} и
+\ref{36:zhukovsky_circles_rays}):
+\begin{enumerate}[wide=20pt, label=\arabic*., itemsep=0ex]
+\item Внешность единичного круга \(\{|z| > 1\} \cup \{\infty\}\) и внутренность единичного круга
+    \(\{|z| < 1\}\) конформно отображаются на расширенную плоскость с разрезом по отрезку
+    \(\oCo \setminus [-1, 1]\) (при этом \(\infty\) и \(0\) переходят в \(\infty\)).
+\item Верхняя полуплоскость \(\{\im z > 0\}\) и нижняя полуплоскость \(\{\im z < 0\}\) конформно
+    отображаются на плоскость с разрезами вдоль двух лучей
+    \(\Co \setminus ((-\infty, -1] \cup [1, +\infty))\).
+\item Верхний единичный полукруг \(\{|z| < 1, \, \im z > 0\}\) отображается на нижнюю полуплоскость
+    \(\{\im w < 0\}\), а нижний единичный полукруг \(\{|z| < 1, \, \im z < 0\}\)~--- на верхнюю
+    полуплоскость \(\{\im w > 0\}\).
+\item Внешность единичного круга в верхней полуплоскости \(\{|z| > 1, \, \im z > 0\}\) отображается
+    на верхнюю полуплоскость \(\{\im w > 0\}\), а в нижней полуплоскости \(\{|z| > 1, \, \im z <
+    0\}\)~--- на нижнюю полуплоскость \(\{\im w < 0\}\).
+\item Кольцо \(\{1 < r_1 < |z| < r_2\}\) (а также \(\{\frac{1}{r_2} < |z| < \frac{1}{r_1}\}\))
+    отображается на кольцевую область между двумя софокусными эллипсами с фокусами в точках
+    \(\pm 1\); внешность круга \(\{|z| > r\} \cup \{\infty\}\) (\(r > 1\)) и круг
+    \(\{|z| < \frac{1}{r}\}\)~--- на внешность соответствующего эллипса.
+\end{enumerate}
